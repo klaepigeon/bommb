@@ -19,6 +19,14 @@ Open the folder in Godot 4.7 and press Play, or: `godot --path put_a_sock_in_it`
 
 Android: install `dist/PutASockInIt.apk` (rebuild with `tools/build_apk.sh`).
 
+PC: unzip `dist/PutASockInIt-Windows.zip` and run `PutASockInIt.exe`, or unzip
+`dist/PutASockInIt-Linux.zip` and run `PutASockInIt.x86_64` (x86_64, OpenGL 3.3; Windows falls
+back to Direct3D 11 through ANGLE). Rebuild both with `tools/build_pc.sh`, which also boots the
+Linux export headless through every chapter level (`-- --smoke`) and fails if any won't load.
+On PC the game starts full screen (F11 / Alt+Enter or Pause to change, with vsync beside it),
+pauses when the window loses focus, and shows the touch buttons only if the screen is actually
+touched (or they're switched on in Pause). See `docs/PC_README.txt` (shipped in the zips).
+
 ## Controls
 
 | | Keyboard / mouse | Gamepad | Touch |

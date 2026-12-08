@@ -58,7 +58,8 @@ var shotgun := {"have": false, "loaded": 0, "drawn": false}
 var level_id := ""
 var level: Node = null
 var settings := {"sensitivity": 1.0, "invert_y": false, "touch_scale": 1.0, "touch_opacity": 0.55,
-	"force_touch": false, "volume": 0.8, "post_fx": true, "shadows": true, "reduce_flashing": true, "wobble": 0.0, "sway": true, "hitstop": true, "settings_rev": 2}
+	"force_touch": false, "volume": 0.8, "post_fx": true, "shadows": true, "reduce_flashing": true, "wobble": 0.0, "sway": true, "hitstop": true, "settings_rev": 2,
+	"fullscreen": true, "vsync": true}
 var busy := false               # a level change is under way
 
 var _loading: CanvasLayer
@@ -71,11 +72,30 @@ var _dots: Label
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_settings()
+	if not OS.has_feature("editor"): apply_display()   # the tools and Play-in-editor keep their window
 	_build_loading()
 	_setup_input()
 	var dj = JSON.parse_string(FileAccess.get_file_as_string("res://data/demo.json")) if FileAccess.file_exists("res://data/demo.json") else null
 	demo = dj if typeof(dj) == TYPE_DICTIONARY else {}
 	apply_wobble.call_deferred()     # the title scene, once it's in
+	if OS.get_cmdline_user_args().has("--smoke"): _smoke.call_deferred()
+
+## `<game> --headless -- --smoke` (tools/build_pc.sh): the exported build loads every chapter level
+## in turn, runs each for a few seconds, prints SMOKE OK and quits. Catches what only breaks in an
+## export (a resource left out, a path that only resolved in the editor).
+func _smoke() -> void:
+	for id in ["flat47", "flesh47", "flat48", "lobby", "cathedral"]:
+		await get_tree().create_timer(0.5).timeout
+		while busy: await get_tree().process_frame
+		change_level(id, {"card": false, "fade": 0.05})
+		await get_tree().process_frame
+		while busy: await get_tree().process_frame
+		if not (level and is_instance_valid(level) and level_id == id):
+			print("SMOKE FAIL ", id); get_tree().quit(1); return
+		for i in 240: await get_tree().process_frame
+		print("SMOKE level ", id, " ok")
+	print("SMOKE OK")
+	get_tree().quit(0)
 
 ## Kurt's numbers, as the skill trees have changed them (1.0: as he is). Read by melee and the
 ## rest; the trees set `stats`.
@@ -167,8 +187,39 @@ func take_item(id: String, n := 1) -> bool:
 func count(id: String) -> int:
 	return inventory.get(id, 0)
 
+## Phones always; on PC only when chosen in Pause, or while the last thing touched was the screen
+## (a touchscreen laptop shows the buttons once it's touched, and drops them at the next key, click
+## or pad press). Merely having a touchscreen used to put them up and stop the mouse being captured.
 func uses_touch() -> bool:
-	return settings.force_touch or DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+	return settings.force_touch or OS.has_feature("mobile") or _touched
+
+var _touched := false
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch or e is InputEventScreenDrag:
+		_touched = true
+	elif _touched and (e is InputEventKey or e is InputEventMouseButton or e is InputEventJoypadButton) and e.is_pressed():
+		_touched = false
+	if e is InputEventKey and e.pressed and not e.echo and not OS.has_feature("mobile"):
+		if e.keycode == KEY_F11 or (e.keycode == KEY_ENTER and e.alt_pressed):
+			settings.fullscreen = not bool(settings.fullscreen); apply_display(); save_settings()
+			get_viewport().set_input_as_handled()
+
+## PC: losing the window (alt-tab, a notification stealing focus) pauses the game, as leaving the
+## app does on a phone, so he isn't caught while nobody's looking.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		if level and is_instance_valid(level) and not busy and "pause" in level and level.pause and not level.pause.visible:
+			if not ("cutscene" in level and level.cutscene):
+				level.pause.open()
+
+## Window mode and vsync (desktop only; a phone is always full screen).
+func apply_display() -> void:
+	if OS.has_feature("mobile") or DisplayServer.get_name() == "headless": return
+	var want := DisplayServer.WINDOW_MODE_FULLSCREEN if bool(settings.get("fullscreen", true)) else DisplayServer.WINDOW_MODE_WINDOWED
+	if DisplayServer.window_get_mode() != want:
+		DisplayServer.window_set_mode(want)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(settings.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)
 
 # ------------------------------------------------------------------ new game, continue, save
 func new_game() -> void:

@@ -6,6 +6,7 @@ extends CanvasLayer
 var touch: TouchControls
 var _root: Control
 var _box: VBoxContainer
+var _checks := {}
 
 func _ready() -> void:
 	layer = 60
@@ -31,6 +32,9 @@ func _ready() -> void:
 	_slider("PS1 wobble", 0.0, 1.0, "wobble")
 	_check("Film effects (grain, dither)", "post_fx")
 	_check("Shadows", "shadows")
+	if not OS.has_feature("mobile"):
+		_check("Fullscreen (F11)", "fullscreen", Game.apply_display)
+		_check("Vsync", "vsync", Game.apply_display)
 	_slider("Button size", 0.6, 1.8, "touch_scale")
 	_slider("Button opacity", 0.15, 1.0, "touch_opacity")
 	_button("Move buttons", func(): close(); if touch: touch.editing = true)
@@ -61,14 +65,18 @@ func _slider(t: String, lo: float, hi: float, key: String) -> void:
 	s.value_changed.connect(func(v): Game.settings[key] = v; Game.save_settings())
 	h.add_child(l); h.add_child(s); _box.add_child(h)
 
-func _check(t: String, key: String) -> void:
+func _check(t: String, key: String, then := Callable()) -> void:
 	var c := CheckButton.new(); c.text = t; c.button_pressed = bool(Game.settings[key])
 	c.add_theme_font_size_override("font_size", 22); c.custom_minimum_size = Vector2(0, 52)
-	c.toggled.connect(func(v): Game.settings[key] = v; Game.save_settings())
+	c.toggled.connect(func(v):
+		Game.settings[key] = v; Game.save_settings()
+		if then.is_valid(): then.call())
+	_checks[key] = c
 	_box.add_child(c)
 
 func open() -> void:
 	if Game.busy: return
+	for k in _checks: _checks[k].set_pressed_no_signal(bool(Game.settings[k]))   # F11 changes one behind its back
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
