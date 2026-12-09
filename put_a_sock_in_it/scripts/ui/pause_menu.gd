@@ -32,13 +32,17 @@ func _ready() -> void:
 	_slider("PS1 wobble", 0.0, 1.0, "wobble")
 	_check("Film effects (grain, dither)", "post_fx")
 	_check("Shadows", "shadows")
+	_slider("Field of view", 60.0, 100.0, "fov")
+	_slider("Resolution (lower: chunkier)", 0.25, 1.0, "render_scale", Game.apply_render)
 	if not OS.has_feature("mobile"):
 		_check("Fullscreen (F11)", "fullscreen", Game.apply_display)
 		_check("Vsync", "vsync", Game.apply_display)
+		_fps_cap()
 	_slider("Button size", 0.6, 1.8, "touch_scale")
 	_slider("Button opacity", 0.15, 1.0, "touch_opacity")
 	_button("Move buttons", func(): close(); if touch: touch.editing = true)
 	_button("Reset buttons", func(): if touch: touch.reset_layout())
+	if not OS.has_feature("mobile"): _controls()
 	_button("Restart from checkpoint", func(): close(); Game.restart_level())
 	_button("Quit to title", func(): close(); Game.to_title())
 	var help := Label.new()
@@ -57,12 +61,14 @@ func _button(t: String, cb: Callable) -> void:
 	b.add_theme_font_size_override("font_size", 24)
 	b.pressed.connect(cb); _box.add_child(b)
 
-func _slider(t: String, lo: float, hi: float, key: String) -> void:
+func _slider(t: String, lo: float, hi: float, key: String, then := Callable()) -> void:
 	var h := HBoxContainer.new()
 	var l := Label.new(); l.text = t; l.custom_minimum_size = Vector2(260, 0); l.add_theme_font_size_override("font_size", 22)
 	var s := HSlider.new(); s.min_value = lo; s.max_value = hi; s.step = 0.01; s.value = float(Game.settings[key])
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL; s.custom_minimum_size = Vector2(0, 48)
-	s.value_changed.connect(func(v): Game.settings[key] = v; Game.save_settings())
+	s.value_changed.connect(func(v):
+		Game.settings[key] = v; Game.save_settings()
+		if then.is_valid(): then.call())
 	h.add_child(l); h.add_child(s); _box.add_child(h)
 
 func _check(t: String, key: String, then := Callable()) -> void:
@@ -73,6 +79,49 @@ func _check(t: String, key: String, then := Callable()) -> void:
 		if then.is_valid(): then.call())
 	_checks[key] = c
 	_box.add_child(c)
+
+const FPS_CAPS := [0, 30, 60, 120, 144, 240]
+
+func _fps_cap() -> void:
+	var h := HBoxContainer.new()
+	var l := Label.new(); l.text = "Frame rate cap"; l.custom_minimum_size = Vector2(260, 0); l.add_theme_font_size_override("font_size", 22)
+	var o := OptionButton.new(); o.add_theme_font_size_override("font_size", 22); o.custom_minimum_size = Vector2(200, 48)
+	for c in FPS_CAPS: o.add_item("None" if c == 0 else str(c))
+	o.selected = maxi(0, FPS_CAPS.find(int(Game.settings.get("max_fps", 0))))
+	o.item_selected.connect(func(i): Game.settings.max_fps = FPS_CAPS[i]; Game.save_settings(); Game.apply_render())
+	h.add_child(l); h.add_child(o); _box.add_child(h)
+
+## Keyboard: one row per action, click its key, press the new one (Esc cancels).
+var _key_btns := {}
+var _waiting := ""
+
+func _controls() -> void:
+	var l := Label.new(); l.text = "Keys (click one, then press the new key; Esc cancels)"
+	l.add_theme_font_size_override("font_size", 22); l.add_theme_color_override("font_color", Color("d8cdb4"))
+	_box.add_child(l)
+	var g := GridContainer.new(); g.columns = 4; g.add_theme_constant_override("h_separation", 16)
+	for a in Game.REBINDABLE:
+		var n := Label.new(); n.text = Game.ACTION_NAMES[a]; n.add_theme_font_size_override("font_size", 20)
+		n.custom_minimum_size = Vector2(220, 0)
+		var b := Button.new(); b.custom_minimum_size = Vector2(150, 44); b.add_theme_font_size_override("font_size", 20)
+		b.pressed.connect(func(): _waiting = a; _refresh_keys(); b.text = "..."); b.name = "Key_" + a
+		_key_btns[a] = b
+		g.add_child(n); g.add_child(b)
+	_box.add_child(g)
+	_button("Default keys", func(): Game.reset_keys(); _refresh_keys())
+	_refresh_keys()
+
+func _refresh_keys() -> void:
+	for a in _key_btns:
+		_key_btns[a].text = OS.get_keycode_string(Game.key_for(a))
+
+func _input(e: InputEvent) -> void:
+	if _waiting == "" or not visible: return
+	if e is InputEventKey and e.pressed and not e.echo:
+		var k: int = e.physical_keycode if e.physical_keycode != KEY_NONE else e.keycode
+		if k != KEY_ESCAPE and k != KEY_P and k != KEY_F11: Game.bind_key(_waiting, k)
+		_waiting = ""; _refresh_keys()
+		get_viewport().set_input_as_handled()
 
 func open() -> void:
 	if Game.busy: return
@@ -86,6 +135,7 @@ func close() -> void:
 	get_tree().paused = false
 
 func _unhandled_input(e: InputEvent) -> void:
+	if _waiting != "": return
 	if e.is_action_pressed("pause"):
 		if touch and touch.editing: touch.editing = false; touch._save_layout(); return
 		if visible: close()

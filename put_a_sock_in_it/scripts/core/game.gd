@@ -59,7 +59,16 @@ var level_id := ""
 var level: Node = null
 var settings := {"sensitivity": 1.0, "invert_y": false, "touch_scale": 1.0, "touch_opacity": 0.55,
 	"force_touch": false, "volume": 0.8, "post_fx": true, "shadows": true, "reduce_flashing": true, "wobble": 0.0, "sway": true, "hitstop": true, "settings_rev": 2,
-	"fullscreen": true, "vsync": true}
+	"fullscreen": true, "vsync": true, "fov": 72.0, "render_scale": 0.5, "max_fps": 0, "keys": {}}
+
+## Keyboard actions a player can rebind in Pause > Controls, in the order they're listed.
+const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "interact",
+	"torch", "reload", "throw", "holster", "power", "skills", "lean_left", "lean_right", "hold_breath", "inspect", "skip"]
+const ACTION_NAMES := {"move_forward": "Forward", "move_back": "Back", "move_left": "Left", "move_right": "Right",
+	"sprint": "Run", "crouch": "Crouch", "interact": "Use", "torch": "Torch", "reload": "Reload", "throw": "Throw",
+	"holster": "Holster / change gun", "power": "Power", "skills": "Skills", "lean_left": "Lean left",
+	"lean_right": "Lean right", "hold_breath": "Hold breath", "inspect": "Turn over", "skip": "Hurry dialogue"}
+var _default_keys := {}
 var busy := false               # a level change is under way
 
 var _loading: CanvasLayer
@@ -72,7 +81,8 @@ var _dots: Label
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_settings()
-	if not OS.has_feature("editor"): apply_display()   # the tools and Play-in-editor keep their window
+	if not OS.has_feature("editor"): apply_display()
+	apply_render()   # the tools and Play-in-editor keep their window
 	_build_loading()
 	_setup_input()
 	var dj = JSON.parse_string(FileAccess.get_file_as_string("res://data/demo.json")) if FileAccess.file_exists("res://data/demo.json") else null
@@ -127,6 +137,8 @@ func _setup_input() -> void:
 			var jb := InputEventJoypadButton.new(); jb.button_index = pad[a]; InputMap.action_add_event(a, jb)
 		if axes.has(a):
 			var ja := InputEventJoypadMotion.new(); ja.axis = axes[a][0]; ja.axis_value = axes[a][1]; InputMap.action_add_event(a, ja)
+	for a in REBINDABLE: _default_keys[a] = keys[a][0]
+	apply_keys()
 	var lmb := InputEventMouseButton.new(); lmb.button_index = MOUSE_BUTTON_LEFT; InputMap.action_add_event("fire", lmb)
 	var rmb := InputEventMouseButton.new(); rmb.button_index = MOUSE_BUTTON_RIGHT; InputMap.action_add_event("inspect", rmb)
 	var mmb := InputEventMouseButton.new(); mmb.button_index = MOUSE_BUTTON_MIDDLE; InputMap.action_add_event("throw", mmb)
@@ -213,6 +225,30 @@ func _notification(what: int) -> void:
 			if not ("cutscene" in level and level.cutscene):
 				level.pause.open()
 
+## The key on an action: the player's own, else the default. Only the first key is rebound
+## (arrows, Ctrl and the like stay as second keys).
+func key_for(a: String) -> int:
+	return int(settings.keys.get(a, _default_keys.get(a, KEY_NONE)))
+
+func bind_key(a: String, k: int) -> void:
+	# a key does one thing: whatever had it gets this action's old key
+	var old := key_for(a)
+	for b in REBINDABLE:
+		if b != a and key_for(b) == k: settings.keys[b] = old
+	settings.keys[a] = k
+	apply_keys(); save_settings()
+
+func reset_keys() -> void:
+	settings.keys = {}; apply_keys(); save_settings()
+
+func apply_keys() -> void:
+	for a in REBINDABLE:
+		if not InputMap.has_action(a) or not _default_keys.has(a): continue
+		var first: InputEventKey = null
+		for ev in InputMap.action_get_events(a):
+			if ev is InputEventKey: first = ev; break
+		if first: first.physical_keycode = key_for(a) as Key
+
 ## Window mode and vsync (desktop only; a phone is always full screen).
 func apply_display() -> void:
 	if OS.has_feature("mobile") or DisplayServer.get_name() == "headless": return
@@ -220,6 +256,11 @@ func apply_display() -> void:
 	if DisplayServer.window_get_mode() != want:
 		DisplayServer.window_set_mode(want)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(settings.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)
+
+## Render scale and the frame cap (every platform; a phone keeps 0.5 unless changed).
+func apply_render() -> void:
+	get_viewport().scaling_3d_scale = clampf(float(settings.get("render_scale", 0.5)), 0.25, 1.0)
+	Engine.max_fps = int(settings.get("max_fps", 0))
 
 # ------------------------------------------------------------------ new game, continue, save
 func new_game() -> void:

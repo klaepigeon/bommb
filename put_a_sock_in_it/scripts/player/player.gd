@@ -297,7 +297,7 @@ func _physics_process(delta: float) -> void:
 	head.position = Vector3(_lean_off, _head_h + _land * (0.5 if sway_on else 0.15), 0) + bob + sh + br
 	# field of view: wider at a run, punched in by a blow or a fright
 	fov_kick = move_toward(fov_kick, 0.0, delta * 20.0)
-	cam.fov = lerpf(cam.fov, FOV + (5.0 if running and sp > 2.5 else 0.0) - fov_kick, 1.0 - exp(-6.0 * delta))
+	cam.fov = lerpf(cam.fov, float(Game.settings.get("fov", FOV)) + (5.0 if running and sp > 2.5 else 0.0) - fov_kick, 1.0 - exp(-6.0 * delta))
 	_viewmodel(delta, sp)
 	# an old man who's been running: you hear it
 	_pant = clampf(_pant + (delta * 0.5 if running else -delta * 0.15), 0.0, 1.0)

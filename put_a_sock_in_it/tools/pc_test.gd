@@ -42,8 +42,31 @@ func _initialize() -> void:
 	_check(F.pause._checks.has("fullscreen") and F.pause._checks.fullscreen.button_pressed == fs0, "the pause menu shows it")
 	F.pause.close()
 	game.settings.fullscreen = fs0; game.save_settings()
+	# field of view, resolution, frame cap
+	game.settings.fov = 95.0; await _wait(1.0)
+	_check(F.player.cam.fov > 90.0, "field of view follows the setting (%.0f)" % F.player.cam.fov)
+	game.settings.fov = 72.0
+	game.settings.render_scale = 0.8; game.settings.max_fps = 60; game.apply_render()
+	_check(is_equal_approx(root.scaling_3d_scale, 0.8) and Engine.max_fps == 60, "resolution and frame cap apply")
+	game.settings.render_scale = 0.5; game.settings.max_fps = 0; game.apply_render()
+	# rebinding: torch onto J, then J lights it and F doesn't
+	game.bind_key("torch", KEY_J)
+	_check(_pressed("torch", KEY_J) and not _pressed("torch", KEY_F), "torch rebound to J")
+	game.bind_key("torch", KEY_E)
+	_check(game.key_for("interact") == KEY_J, "taking Use's key gives Use the old one")
+	F.pause.open(); await process_frame
+	F.pause._key_btns.reload.pressed.emit()
+	var r := InputEventKey.new(); r.physical_keycode = KEY_Y; r.pressed = true
+	F.pause._input(r)
+	_check(game.key_for("reload") == KEY_Y, "the pause menu rebinds by key press")
+	F.pause.close()
+	game.reset_keys()
+	_check(_pressed("torch", KEY_F) and _pressed("interact", KEY_E), "default keys come back")
 	print("PC_TEST fails=%d" % fails)
 	quit()
+func _pressed(action: String, k: int) -> bool:
+	var e := InputEventKey.new(); e.physical_keycode = k; e.pressed = true
+	return InputMap.event_is_action(e, action, true)
 func _check(ok: bool, what: String) -> void:
 	print(("  ok   " if ok else "  FAIL ") + what)
 	if not ok: fails += 1

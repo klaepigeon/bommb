@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	mat.set_shader_parameter("time_k", _t)
 	var vp := get_viewport().get_visible_rect().size
-	var s: float = ProjectSettings.get_setting("rendering/scaling_3d/scale", 1.0)
+	var s: float = get_viewport().scaling_3d_scale
 	mat.set_shader_parameter("res", vp * s)
 	for k in base:
 		var v: float = base[k]
