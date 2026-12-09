@@ -26,6 +26,10 @@ const LEVELS := {
 	"lab_still": {"scene": "res://scenes/levels/lab/lab_still.tscn", "title": "Still", "sub": "the Lab"},
 	"lab_through": {"scene": "res://scenes/levels/lab/lab_through.tscn", "title": "Through", "sub": "the Lab"},
 	"lab_breath": {"scene": "res://scenes/levels/lab/lab_breath.tscn", "title": "Breath", "sub": "the Lab"},
+	"lab_dark": {"scene": "res://scenes/levels/lab/lab_dark.tscn", "title": "Dark", "sub": "the Lab"},
+	"lab_long": {"scene": "res://scenes/levels/lab/lab_long.tscn", "title": "Long", "sub": "the Lab"},
+	"lab_late": {"scene": "res://scenes/levels/lab/lab_late.tscn", "title": "Late", "sub": "the Lab"},
+	"lab_stairs": {"scene": "res://scenes/levels/lab/lab_stairs.tscn", "title": "Stairs", "sub": "the Lab"},
 }
 const SAVE_PATH := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"

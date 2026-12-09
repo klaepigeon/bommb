@@ -319,12 +319,18 @@ func _physics_process(delta: float) -> void:
 	if held: _carry(delta)
 
 ## A footstep (and a landing, `hard` > 0): the sound for what he's on, and the noise she hears.
+## (A level can take his footsteps over: step_hook(sound, db, where, loudness) is called instead
+## of playing them and making the noise. The Lab's LATE plays them back later.)
+var step_hook: Callable
+
 func _footstep(hard: float) -> void:
 	var loud := 0.06 if crouching else (0.55 if running else 0.18)
 	loud = maxf(loud, hard * 0.7)
 	var surf := _surface()
 	var db := -20.0 if crouching else (-8.0 if running else -14.0)
 	if hard > 0.0: db = lerpf(-12.0, -3.0, hard)
+	if step_hook.is_valid():
+		step_hook.call("step_" + surf, db, global_position, loud * noise_mult * Game.stat("noise")); return
 	Sfx.play("step_" + surf, db, randf_range(0.9, 1.1) * (0.85 if hard > 0.4 else 1.0))
 	if hard > 0.4: Sfx.play("thud", lerpf(-18.0, -8.0, hard), 1.2)
 	if surf == "wood" and randf() < 0.12: Sfx.play("board_creak", -16.0, randf_range(0.8, 1.2))

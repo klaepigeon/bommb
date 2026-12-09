@@ -15,7 +15,7 @@ func _initialize() -> void:
 	game = root.get_node("Game"); D = root.get_node("Dialogue")
 	# ---- the hub
 	var L = await _go("lab")
-	for ex in ["lab_sandbox", "lab_echo", "lab_mirror", "lab_still", "lab_through", "lab_breath"]:
+	for ex in ["lab_sandbox", "lab_echo", "lab_mirror", "lab_still", "lab_through", "lab_breath", "lab_dark", "lab_long", "lab_late", "lab_stairs"]:
 		_check(L.world.get_node_or_null("Go_" + ex) != null, "the Lab has a door to " + ex)
 	_shot("lab.png")
 	# ---- the sandbox
@@ -173,8 +173,101 @@ func _initialize() -> void:
 	await _wait(0.3)
 	await _until(func(): return not L._caught, 6.0)
 	_check(L.close == 0.0 and not L.opened, "closed all the way: it lets him go, the valves undone")
+	await _dark(); await _long(); await _late(); await _stairs()
 	printerr("LAB_TEST fails=%d" % fails)
 	quit()
+
+# ---- dark: only there in the dark, and only in the beam
+func _dark() -> void:
+	var L = await _go("lab_dark")
+	var P = L.player
+	var door: Dictionary = L.things.back()
+	P.global_position = Vector3(0, 0, 2.0); P.set_view(0.0, 0.05)
+	await _wait(0.3)
+	_check(not door.node.visible and L.world.get_node("Out").get_prompt() == "", "lamps on: an empty room, no door")
+	_shot("dark_lit.png")
+	L.set_lamps(false); P.toggle_torch(true)
+	await _wait(0.5)
+	_check(door.node.visible and L.world.get_node("Out").get_prompt() != "", "lamps off, the torch on it: the door's there")
+	_shot("dark_torch.png")
+	var table: Dictionary = L.things[0]
+	var td: Vector3 = table.at - P.cam.global_position
+	P.set_view(atan2(-td.x, -td.z), atan2(td.y, Vector2(td.x, td.z).length())); await _wait(0.2)
+	_check(table.solid and not table.solid.disabled, "  and what the beam's on is solid")
+	P.set_view(PI, 0.0); await _wait(0.2)
+	_check(table.solid.disabled, "  and not when it isn't")
+	# the one sitting: on them, away, back: a chair nearer
+	var c0: int = L.chair_i
+	P.global_position = Vector3(-1.0, 0, 3.6)
+	var d: Vector3 = L.sitter.global_position + Vector3(0, 0.9, 0) - P.cam.global_position
+	P.set_view(atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
+	await _wait(0.3)
+	_check(L.sitter.visible, "the one sitting shows in the beam")
+	_shot("dark_sitter.png")
+	P.set_view(atan2(-d.x, -d.z) + PI, 0.0); await _wait(0.3)
+	_check(L.chair_i != c0, "looked away: they're in a nearer chair (%d -> %d)" % [c0, L.chair_i])
+	P.toggle_torch(false)
+
+# ---- long: 20 m out, 100 m back
+func _long() -> void:
+	var L = await _go("lab_long")
+	var P = L.player
+	P.set_view(-PI * 0.5, 0.0)
+	await _walk(P, L, 1.0, L.FAR + 1.5)
+	_check(L.skips == 1 and absf(L.walked - 20.0) < 3.0, "the way out is about 20 m (%.1f, %d skip)" % [L.walked, L.skips])
+	_shot("long.png")
+	await _walk(P, L, -1.0, -1.0)
+	_check(L.holds == 0 and P.global_position.x < 0.0, "  and back to the start")
+	_check(L._back_m > 90.0, "the way back is about 100 m (%.1f)" % L._back_m)
+
+func _walk(P, L, dir: float, to_x: float) -> void:
+	var t0 := Time.get_ticks_msec()
+	while (P.global_position.x - to_x) * dir < 0.0 and Time.get_ticks_msec() - t0 < 40000:
+		P.global_position.x += dir * 0.25
+		P.global_position.z = 0.0
+		await process_frame
+
+# ---- late: his steps heard later, from where he was
+func _late() -> void:
+	var L = await _go("lab_late")
+	var P = L.player
+	var p0: int = L.played
+	L._step("step_tile", -14.0, Vector3(5, 0, 5), 0.3)
+	await _wait(1.0)
+	_check(L.played == p0, "a step isn't heard at once")
+	await _wait(2.5)
+	_check(L.played == p0 + 1, "  but three seconds later")
+	L.listener.global_position = Vector3(-5, 0, -2)
+	for i in 4: L._step("step_tile", -8.0, Vector3(-2.0, 0, 4.0), 0.55)
+	await _wait(3.4)
+	_check(L.listener._noise_t > 0.0 and L.listener._noise_at.distance_to(Vector3(-2.0, 0, 4.0)) < 0.2, "the listener goes where he was, not where he is")
+	_shot("late.png")
+	for i in 3:
+		_check(L.world.get_node("Go_lab").get_prompt() == "Locked", "  door shut before bell %d" % i)
+		L.ring(i)
+	_check(L.world.get_node("Go_lab").get_prompt().begins_with("Go"), "three bells: the door's open")
+
+# ---- stairs: the numbers don't add up; 9 is below 5
+func _stairs() -> void:
+	var L = await _go("lab_stairs")
+	var P = L.player
+	_check(L.number(0) == 1 and L.number(1) == 2 and L.number(-1) == 0, "start on 1: 2 above, 0 below")
+	_check(L.up(8) == 1 and L.down(5) == 9 and L.down(0) == 0, "  above 8 is 1; below 5 is 9; below 0 is 0")
+	_shot("stairs.png")
+	# walk up a flight for real: to the half-landing and on to the landing above
+	var route := [Vector3(1.0, 0, 1.0), Vector3(5.6, 1.6, 1.0), Vector3(5.6, 1.6, 3.0), Vector3(1.0, 3.1, 3.0)]
+	for i in range(1, route.size()):
+		var a: Vector3 = route[i - 1]; var b: Vector3 = route[i]
+		for k in 30:
+			if L.climbs > 0: break
+			P.global_position = a.lerp(b, (k + 1) / 30.0); await process_frame
+	await _wait(0.3)
+	_check(L.n == 2 and P.global_position.y < 1.0, "up a floor: on 2, and back on the middle landing (n %d, y %.2f)" % [L.n, P.global_position.y])
+	_check(L.world.get_node("Door2").get_prompt() == "Locked", "  floor 2's door is locked")
+	L.n = 5; L._relabel()
+	_check(L.number(-1) == 9, "from 5, the floor below reads 9")
+	P.global_position = Vector3(1.0, -2.8, 1.0); await _wait(0.2)
+	_check(L.n == 9 and L.world.get_node("Door2").get_prompt().begins_with("Out"), "down from 5: floor 9, and the door out")
 
 func _go(id: String):
 	await _until(func(): return not game.busy, 30.0)

@@ -11,7 +11,7 @@ Test: `tools/lab_test.gd` (each room loads; sandbox spawns and aggro; Echo's cli
 hearing; the mirror's camera, layers and the figure's approach and reset).
 
 ## The hub
-A bare room with six doors to the experiments (three on each long wall, each with a line
+A bare room with ten doors to the experiments (five on each long wall, each with a line
 saying what it is), and one back to the title. Doors can be gated (`LabKit.portal(..., gate)`):
 a shut one says Locked and rattles.
 
@@ -91,9 +91,32 @@ bulge. Three valves open the door, and turning one means standing still for 2.5 
 all the way it lets him go: back at the door, the valves undone. Only the shape moves; the light
 on it doesn't.
 
+## Dark
+A bedroom-sized box with a light switch by the way in. Lamps on: an empty room. Lamps off, the
+torch finds a table, a wardrobe, a sofa, five chairs, someone sitting, and a door in the far
+wall, and only what's in the beam exists at all: it's drawn, and solid, only while lit (you walk
+into the table you can see). Each time the beam leaves the one sitting, they're in the chair
+nearest him when it comes back. The door that's only there in the dark is the way out.
+
+## Long
+A 40 m corridor of identical 5 m bays (two doors, a radiator, a stain, a lamp each) between a
+START room and an END room, in fog thick enough to see two bays. Going out, two bays in, it
+moves him four bays on: 20 m. Coming back, two bays from START, it moves him four bays back,
+three times: 100 m. Every move is whole bays with both ends lost in the fog, so nothing on
+screen jumps. The HUD says how far each way was.
+
+## Late
+A hall with low walls, three bells and a blind listener. His footsteps (`Player.step_hook`) are
+held back three seconds and then played, and made as noise, from where he stood. It hunts the
+late ones, so it follows where he's been: keep moving and it's always behind. Each bell is a
+noise now, where the bell is. Three rings open the door.
+
+## Stairs
+Five floors of a switchback stair, built the same; arriving on the landing above or below puts
+him back on the middle one, seamlessly, and the painted numbers move on by the stair's rules:
+up is one more except above 8 is 1; down is one less (never below 0) except below 5 is 9. The
+door out is on floor 9, which is only ever below him, below 5. The numbers on the floors above
+and below can be seen from the half-landings, so the rule can be worked out.
+
 ## Ideas for more rooms
-- A corridor that's longer walking one way than the other (27's nave already loops one way).
-- A room that's only there in the dark: lights on, it's an empty box; lights off, the torch
-  shows furniture, a door, someone sitting.
-- Sound that comes from where he was standing a few seconds ago.
-- A stairwell where the floor numbers don't add up.
+- (The four listed here before are built: Dark, Long, Late, Stairs.)
