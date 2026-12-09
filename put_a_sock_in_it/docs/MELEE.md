@@ -81,3 +81,13 @@ harder. Every blow shoves her back by the weapon's shove.
 
 So: fists alone (6 a jab) can't stun her before her poise comes back; a hammer takes three
 quick blows; one heavy axe blow (54) does it outright.
+
+## Reaching for things
+
+`Hands.reach(kind, point)`, called from `Player._interact`: the right hand goes out to where the
+look ray met the thing (no further than 0.62 m from the eye), the fingers opening on the way
+(0.2 s), takes a pose for what it is (0.22 s) and comes back (0.28 s). Doors (a `Door` or
+`ExportDoor`, or a prompt about a door): turned on its side, a grip, a push. Drawers: over the
+handle, a grip, a pull. Taking something: down on to it, fingers closing (`pinch`). Anything else
+(switches, valves, buttons, the lift): a flat press. Not while a gun's in that hand. A blow can't
+start until the hand's back. `tools/reach_test.gd`.

@@ -74,6 +74,53 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_released("fire"):
 		_pressed = false
 
+# ------------------------------------------------------------------ reaching for things
+## Using something, his hand goes to it: out to where he's looking (as far as his arm goes), the
+## fingers opening on the way, then a pose for what it is ("door" and "drawer": a grip on the
+## handle and a pull or a push; "take": fingers closing on it; "press": a flat press), and back.
+## Not with a gun in that hand. `world_pt` is where the look ray met the thing.
+const REACH_OUT := 0.2
+const REACH_HOLD := 0.22
+const REACH_BACK := 0.28
+var _reach_to := Vector3.ZERO   # camera space
+var _reach_kind := ""
+var reaches := 0                # (the test counts them)
+
+func reach(kind: String, world_pt: Vector3) -> void:
+	if not player or state != "idle" or (Game.gun_out() != "" and not player.held): return
+	var p: Vector3 = player.cam.global_transform.affine_inverse() * world_pt
+	# within his arm: no further than 0.62 m from the eye, in front, a little right of the look
+	if p.length() > 0.62: p = p.normalized() * 0.62
+	p.z = minf(p.z, -0.3); p.x = maxf(p.x, -0.12)
+	_reach_to = p; _reach_kind = kind
+	state = "reach"; _t = 0.0; _from = _wrist
+	arm.pose_name = "reach"
+	reaches += 1
+
+func _reach_pose(k: float) -> Transform3D:
+	var dir := (_reach_to - SHOULDER).normalized()
+	var at := _reach_to - dir * 0.06
+	match _reach_kind:
+		"door": return _pose(at + Vector3(0, 0, -0.04 * k), dir, -1.2)                   # turned on its side, the handle, a push
+		"drawer": return _pose(at + Vector3(0, 0, 0.09 * k), dir + Vector3(0, -0.3, 0), -0.1)   # over the handle, a pull
+		"take": return _pose(at + Vector3(0, -0.03 * k, 0), dir + Vector3(0, -0.6, 0), -0.3)     # down on to it
+	return _pose(at + Vector3(0, 0, -0.03 * k), dir, -0.4)                                # a flat press
+
+func _reach_step(dt: float) -> void:
+	_t += dt
+	if _t < REACH_OUT:
+		var k := _ease(_t / REACH_OUT)
+		_wrist = _from.interpolate_with(_reach_pose(0.0), k)
+	elif _t < REACH_OUT + REACH_HOLD:
+		arm.pose_name = {"door": "grip", "drawer": "grip", "take": "pinch"}.get(_reach_kind, "flat")
+		_wrist = _reach_pose(_ease((_t - REACH_OUT) / REACH_HOLD))
+		_from = _wrist
+	elif _t < REACH_OUT + REACH_HOLD + REACH_BACK:
+		if player.held: arm.pose_name = "hold"
+		_wrist = _from.interpolate_with(_rest_pose(), _ease((_t - REACH_OUT - REACH_HOLD) / REACH_BACK))
+	else:
+		state = "idle"; _idle_t = 0.0
+
 # ------------------------------------------------------------------ the blow
 func _begin() -> void:
 	_prof = Weapons.profile(player.held)
@@ -114,6 +161,8 @@ func _process(delta: float) -> void:
 	if not player: return
 	var dt := delta
 	match state:
+		"reach":
+			_reach_step(dt)
 		"windup":
 			_t += dt
 			_pressed = _pressed and Input.is_action_pressed("fire")     # (polled: any device's release counts)

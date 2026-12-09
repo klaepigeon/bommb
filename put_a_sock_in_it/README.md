@@ -40,7 +40,7 @@ touched (or they're switched on in Pause). See `docs/PC_README.txt` (shipped in 
 | Turn over what you hold, inspect the pistol | right mouse / Q | LT | TURN |
 | Reload | R | X | RLD |
 | Hurry the dialogue | Space | Y | » |
-| Pause (settings, move/resize touch buttons) | Esc | Start | II |
+| Pause (settings, move/resize touch buttons; on PC also field of view, resolution, frame cap, keys) | Esc | Start | II |
 
 ## The chapter
 
@@ -51,6 +51,9 @@ touched (or they're switched on in Pause). See `docs/PC_README.txt` (shipped in 
 2. **Flat 47, again.** Three copies of the flat, each further gone to meat, joined by tears in the
    picture: out of the hole into the first; its front door into the bathroom of the second, where
    Marta hunts on her feet; its balcony into the bedroom of the third, whose front door is real.
+
+Then Flat 48, and Chapter 2: the lobby (docs/CHAPTER2.md), its optional basement under the lift
+(docs/BASEMENT.md), and Flat 27 (docs/CATHEDRAL.md). The Lab (docs/LAB.md) is development only.
 
 Levels are separate scenes with a loading card between them; the cutscene at the end of a level
 (crawling into the hole) runs into the black the next level loads behind.

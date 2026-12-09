@@ -471,11 +471,24 @@ func _interact() -> void:
 			target.interact(self); interacted.emit(target); return
 		_drop(); return
 	if target:
+		_reach_for(target)
 		if target is RigidBody3D and target.get_prompt().begins_with("Pick up"):
 			_pick(target)
 		elif target.has_method("interact"):
 			target.interact(self)
 		interacted.emit(target)
+
+## His right hand goes to what he's using (Hands.reach): what kind of thing it is, and where.
+func _reach_for(t: Node) -> void:
+	var h = cam.get_node_or_null("Hands")
+	if not h or not h.has_method("reach"): return
+	var pt: Vector3 = ray.get_collision_point() if ray.is_colliding() else (t as Node3D).global_position if t is Node3D else cam.global_position - cam.global_transform.basis.z * 0.5
+	var pr: String = String(t.get_prompt()).to_lower()
+	var kind := "press"
+	if t is Door or t is ExportDoor or pr.contains("door") or pr.begins_with("open") or pr.begins_with("close"): kind = "door"
+	if t is Drawer or t is ExportDrawer or pr.contains("drawer"): kind = "drawer"
+	if t is RigidBody3D or pr.begins_with("take") or pr.begins_with("pick"): kind = "take"
+	h.reach(kind, pt)
 
 func _pick(b: RigidBody3D) -> void:
 	if b.has_method("wake"): b.wake()

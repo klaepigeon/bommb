@@ -11,8 +11,9 @@ What actually works, checked by the tools in `tools/` (run with
 | `hunt_test.gd` | Marta (in copy B): hears and investigates, gives up, sees standing / not crouched at range, stunned by a bullet, hunts again more suspicious, searches and returns to patrol | 0 fails |
 | `build_apk.sh` | exports and verifies the signed APK | signed |
 | `basement_test.gd` | the basement: the chain and the winch, the gauges, the dark room's crank, the pump and the water, the hangers (a noise, a man under one, a shot), the late steps, the store, Handy and Gills, back up into the lobby's lift | 0 fails |
+| `reach_test.gd` | Kurt's hand goes to what he uses: takes a brick, presses a valve, grips a door; not with a gun out | 0 fails |
 | `build_pc.sh` | exports Windows and Linux (x86_64) to `dist/*.zip`; boots the Linux export headless through all five chapter levels | SMOKE OK |
-| `pc_test.gd` | PC behaviour: no touch buttons unless touched, a key puts them away, focus loss pauses, F11 / Alt+Enter, the pause menu's Fullscreen box | 0 fails |
+| `pc_test.gd` | PC behaviour: no touch buttons unless touched, a key puts them away, focus loss pauses, F11 / Alt+Enter, the pause menu's Fullscreen box; field of view, resolution, frame cap, rebinding keys | 0 fails |
 | `touch_test.gd` | stick walks, right-half drag looks, both at once, USE presses interact | 0 fails |
 | `melee_test.gd` | through the real inputs: a punch shoves a loose thing; blows cost stamina; hold for a heavy blow; a hammer wears a hit at a time; a jar breaks into a shard he keeps; a chair breaks into a leg; throw; pistol drawn shoots, holstered punches; blows take Marta's poise, she comes for him, a heavy axe blow stuns her | 0 fails |
 | `skills_test.gd` | the one pool and the lean; prerequisites; Memory nodes open the memory branches; Sinew, Lungs; telekinesis pulls a thing into his hand; the choice UI (greyed locked options, [Memory] / [Telepathy] tags, picking); telepathy; the skills screen; Breach through a cracked wall (not without it); the shove; Coup de Grace, and her coming back further along in the next copy | 0 fails |
@@ -133,7 +134,7 @@ What actually works, checked by the tools in `tools/` (run with
 
 - **Writing.** Every placeholder ("neenor neenor…") is the authors' to write. That covers the Memory nodes' texts, Flat 48, and some of Flat 47. Chapter 2's and 27's lines are drafts in the script's voice, for Jules and ki to rewrite.
 - **Voices** are synthesised babble under subtitles, not recordings. Every sound is synthesised and baked.
-- **Kurt's body:** there are no contextual hand animations for doors and drawers.
+- **Kurt's body:** his right hand now reaches for what he uses (`Hands.reach`: a grip and push on doors, a grip and pull on drawers, fingers closing on what he takes, a flat press on switches, valves and buttons), but there is no full-body animation for climbing, crawling or ladders.
 - **Inhabitants' faces:** they're masks (docs/PEOPLE.md). The jaw moves with speech, but there's no lip shape.
 - Marta can't be killed outright, by design: she reforms in the next copy.
 
