@@ -156,4 +156,4 @@ func on_player_down() -> void:
 func begin() -> void:
 	set_cutscene(false)
 	await Game.fade(0.0, 0.6)
-	hud.hint("They only move while nothing sees them. The switch is at the far end. F: torch.", 6.0)
+	hud.hint("They only move while nothing sees them. The switch is at the far end. %s: torch." % Game.key_name("torch"), 6.0)

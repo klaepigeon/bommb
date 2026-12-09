@@ -318,7 +318,7 @@ func _open_safe(h: Hotspot) -> void:
 	var grip := MeshInstance3D.new(); grip.mesh = Build.box_mesh(Vector3(0.04, 0.16, 0.05)); grip.material_override = Tex.mat("wood", 10.0, {"tint": Color(0.55, 0.32, 0.2)})
 	grip.position = Vector3(0, -0.16, 0.02); grip.rotation.x = 0.4; g.add_child(grip)
 	var gcs := CollisionShape3D.new(); var gsh := BoxShape3D.new(); gsh.size = Vector3(0.3, 0.6, 0.3); gcs.shape = gsh; g.add_child(gcs)
-	g.taken.connect(func(_p): _line_once("f48_shotgun"); hud.hint("H / D-pad up: change gun. R: reload." if not Game.uses_touch() else "GUN: change gun. RLD: reload.", 6.0))
+	g.taken.connect(func(_p): _line_once("f48_shotgun"); hud.hint("%s / D-pad up: change gun. %s: reload." % [Game.key_name("holster"), Game.key_name("reload")] if not Game.uses_touch() else "GUN: change gun. RLD: reload.", 6.0))
 	var s := Pickup.new(); s.item = "shells"; s.amount = 10; s.label = "box of shells"
 	world.add_child(s); s.position = SAFE_AT + Vector3(0.08, 0.58, 0.02)
 	var bx := MeshInstance3D.new(); bx.mesh = Build.box_mesh(Vector3(0.12, 0.06, 0.08)); bx.material_override = Tex.mat("cardboard", 8.0, {"tint": Color(0.8, 0.5, 0.35)})

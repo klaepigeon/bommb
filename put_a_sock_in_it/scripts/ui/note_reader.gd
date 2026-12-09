@@ -47,7 +47,7 @@ func _build(text: String, opts: Dictionary) -> void:
 	lb.add_theme_color_override("font_color", opts.get("ink", Color("4a4650")))
 	lb.add_theme_constant_override("line_spacing", 4)
 	paper.add_child(lb)
-	var hint := Label.new(); hint.text = "[E] Put it down"
+	var hint := Label.new(); hint.text = "[%s] Put it down" % Game.key_name("interact")
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.6)); hint.add_theme_font_size_override("font_size", 16)
 	add_child(hint)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM); hint.offset_top = -44; hint.offset_bottom = -20

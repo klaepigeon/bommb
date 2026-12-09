@@ -106,4 +106,4 @@ func _process(delta: float) -> void:
 func begin() -> void:
 	set_cutscene(false)
 	await Game.fade(0.0, 0.6)
-	hud.hint("An empty room. It's only there in the dark: the switch is by the door. F: torch.", 6.0)
+	hud.hint("An empty room. It's only there in the dark: the switch is by the door. %s: torch." % Game.key_name("torch"), 6.0)

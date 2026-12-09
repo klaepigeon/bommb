@@ -89,7 +89,7 @@ func _process(delta: float) -> void:
 	var p := player.prompt() if player.controls or player.hidden_in else ""
 	_prompt.text = p
 	var touch := Game.uses_touch()
-	if p != "" and not touch: _prompt.text = "[E]  " + p
+	if p != "" and not touch: _prompt.text = "[%s]  %s" % [Game.key_name("interact"), p]
 	_dot.visible = player.controls
 	if not _strain:
 		_strain = ProgressBar.new(); _strain.show_percentage = false; _strain.max_value = 1.0

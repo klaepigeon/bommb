@@ -119,7 +119,7 @@ static func award(kind: String, n := 1, why := "") -> void:
 	Game.points += n
 	var lv = Game.level
 	var what: String = {"memory": "something comes back", "infection": "it grows", "feed": "it feeds"}.get(kind, "")
-	if lv and lv.get("hud"): lv.hud.hint("+%d %s%s  ·  %s%s  ·  SKILLS: Tab" % [n, POINT, "" if n == 1 else "s", what, ("  ·  " + why if why != "" else "")], 4.0)
+	if lv and lv.get("hud"): lv.hud.hint("+%d %s%s  ·  %s%s  ·  SKILLS: %s" % [n, POINT, "" if n == 1 else "s", what, ("  ·  " + why if why != "" else ""), ("the SK button" if Game.uses_touch() else Game.key_name("skills"))], 4.0)
 
 ## The numbers everything else reads (Game.stat).
 static func apply() -> void:

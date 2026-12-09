@@ -525,7 +525,7 @@ func _marta() -> void:
 	marta_head = Node3D.new(); marta.add_child(marta_head); marta_head.position.y = 1.7
 	marta.caught_player.connect(_on_caught)
 	marta.listening.connect(func(_sp):
-		hud.hint("She's at the doors. Hold your breath: hold BREATH." if Game.uses_touch() else "She's at the doors. Hold your breath: hold B.", 5.0))
+		hud.hint("She's at the doors. Hold your breath: hold BREATH." if Game.uses_touch() else "She's at the doors. Hold your breath: hold %s." % Game.key_name("hold_breath"), 5.0))
 	marta.spotted_player.connect(_on_spotted)
 	marta.state_changed.connect(func(s): if s == "stunned": Game.run.stuns += 1)
 	marta.state_changed.connect(func(s): if s == "stunned" and not Game.flag("first_stun"): Game.set_flag("first_stun"); Skills.award("infection", 1, "you hurt her"))
@@ -581,7 +581,7 @@ func begin() -> void:
 	if at < 0: Dialogue.play("enter_maze")
 	if not Game.flag("torch_hint"):
 		Game.set_flag("torch_hint")
-		hud.hint("LIGHT / F: torch. She'll see it too." if Game.uses_touch() else "F: torch. She'll see it too.")
+		hud.hint("LIGHT / F: torch. She'll see it too." if Game.uses_touch() else "%s: torch. She'll see it too." % Game.key_name("torch"))
 
 func _facing_door(c: Vector2i) -> float:
 	for n in maze.neighbours(c):

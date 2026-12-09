@@ -54,6 +54,8 @@ func _initialize() -> void:
 	_check(_pressed("torch", KEY_J) and not _pressed("torch", KEY_F), "torch rebound to J")
 	game.bind_key("torch", KEY_E)
 	_check(game.key_for("interact") == KEY_J, "taking Use's key gives Use the old one")
+	F.pause.open(); await process_frame; F.pause.close()
+	_check(game.key_name("interact") == "J" and F.pause._help.text.contains("J use"), "  hints and the help name the new key")
 	F.pause.open(); await process_frame
 	F.pause._key_btns.reload.pressed.emit()
 	var r := InputEventKey.new(); r.physical_keycode = KEY_Y; r.pressed = true

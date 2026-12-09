@@ -98,8 +98,11 @@ func _ready() -> void:
 ## `<game> --headless -- --smoke` (tools/build_pc.sh): the exported build loads every chapter level
 ## in turn, runs each for a few seconds, prints SMOKE OK and quits. Catches what only breaks in an
 ## export (a resource left out, a path that only resolved in the editor).
+var _smoking := false
+
 func _smoke() -> void:
-	for id in ["flat47", "flesh47", "flat48", "lobby", "cathedral"]:
+	_smoking = true
+	for id in ["flat47", "flesh47", "flat48", "lobby", "basement", "cathedral"]:
 		await get_tree().create_timer(0.5).timeout
 		while busy: await get_tree().process_frame
 		change_level(id, {"card": false, "fade": 0.05})
@@ -235,6 +238,10 @@ func _notification(what: int) -> void:
 func key_for(a: String) -> int:
 	return int(settings.keys.get(a, _default_keys.get(a, KEY_NONE)))
 
+## What to call an action's key in a hint ("E", "F", "Tab"): the player's own binding.
+func key_name(a: String) -> String:
+	return OS.get_keycode_string(key_for(a))
+
 func bind_key(a: String, k: int) -> void:
 	# a key does one thing: whatever had it gets this action's old key
 	var old := key_for(a)
@@ -314,6 +321,7 @@ var _checkpoint := {}
 ## Called by a level once its opening has played: what a restart returns to.
 func checkpoint() -> void:
 	_checkpoint = _snapshot()
+	if _smoking: return              # (the build's boot check never touches a real save)
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f: f.store_string(JSON.stringify(_checkpoint))
 

@@ -146,4 +146,4 @@ func on_player_down() -> void:
 func begin() -> void:
 	set_cutscene(false)
 	await Game.fade(0.0, 0.6)
-	hud.hint("Dark. POWER (T) clicks: you see by sound, and it hears you.", 6.0)
+	hud.hint("Dark. POWER (%s) clicks: you see by sound, and it hears you." % Game.key_name("power"), 6.0)

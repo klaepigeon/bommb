@@ -7,6 +7,8 @@ var touch: TouchControls
 var _root: Control
 var _box: VBoxContainer
 var _checks := {}
+var _help: Label
+var _help_pad := ""
 
 func _ready() -> void:
 	layer = 60
@@ -45,8 +47,9 @@ func _ready() -> void:
 	if not OS.has_feature("mobile"): _controls()
 	_button("Restart from checkpoint", func(): close(); Game.restart_level())
 	_button("Quit to title", func(): close(); Game.to_title())
-	var help := Label.new()
-	help.text = "Keyboard: WASD move · mouse look · E use / drop · Shift run · C crouch · F torch · LMB hit / fire (hold: heavy) · G or MMB throw · H holster · T power · Tab skills · RMB or Q turn over · Z / X lean · B hold breath · R reload · Space hurry dialogue · 1-4 choose · Esc pause\nGamepad: sticks · A use · B crouch · X reload · Y hurry · RB torch · RT hit / fire · LB throw · D-pad up holster · D-pad down power · Back skills · LT turn over · L3 run · R3 hold breath · D-pad left / right lean · Start pause"
+	var help := Label.new(); _help = help
+	_help_pad = "Gamepad: sticks · A use · B crouch · X reload · Y hurry · RB torch · RT hit / fire · LB throw · D-pad up holster · D-pad down power · Back skills · LT turn over · L3 run · R3 hold breath · D-pad left / right lean · Start pause"
+	_help_text()
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.add_theme_font_size_override("font_size", 16); help.add_theme_color_override("font_color", Color("9a917e"))
 	_box.add_child(help)
@@ -114,6 +117,16 @@ func _controls() -> void:
 func _refresh_keys() -> void:
 	for a in _key_btns:
 		_key_btns[a].text = OS.get_keycode_string(Game.key_for(a))
+	_help_text()
+
+## The keyboard line of the help, from the keys as bound now.
+func _help_text() -> void:
+	if not _help: return
+	var k := func(a): return Game.key_name(a)
+	var mv := "%s%s%s%s" % [k.call("move_forward"), k.call("move_left"), k.call("move_back"), k.call("move_right")]
+	_help.text = ("Keyboard: %s move · mouse look · %s use / drop · %s run · %s crouch · %s torch · LMB hit / fire (hold: heavy) · %s or MMB throw · %s holster · %s power · %s skills · RMB or %s turn over · %s / %s lean · %s hold breath · %s reload · %s hurry dialogue · 1-4 choose · Esc pause\n" % [
+		mv, k.call("interact"), k.call("sprint"), k.call("crouch"), k.call("torch"), k.call("throw"), k.call("holster"), k.call("power"),
+		k.call("skills"), k.call("inspect"), k.call("lean_left"), k.call("lean_right"), k.call("hold_breath"), k.call("reload"), k.call("skip")]) + _help_pad
 
 func _input(e: InputEvent) -> void:
 	if _waiting == "" or not visible: return
@@ -125,7 +138,8 @@ func _input(e: InputEvent) -> void:
 
 func open() -> void:
 	if Game.busy: return
-	for k in _checks: _checks[k].set_pressed_no_signal(bool(Game.settings[k]))   # F11 changes one behind its back
+	for k in _checks: _checks[k].set_pressed_no_signal(bool(Game.settings[k]))
+	_refresh_keys()   # F11 changes one behind its back
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
