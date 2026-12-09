@@ -41,6 +41,8 @@ const NODES := {
 		"effect": "Out of danger, crouched and still, he patches himself up four times faster."},
 	"m_3":        {"tree": "memory", "name": "Memory III", "cost": 2, "req": ["m_2"], "tier": 3, "col": 2,
 		"effect": "Kurt remembers more. Unlocks [Memory] choices that need three memories.", "memory": PLACEHOLDER},
+	"m_handy":    {"tree": "memory", "name": "Handy", "cost": 1, "req": ["m_3"], "tier": 4, "col": 2,
+		"effect": "Valves, winches and cranks go twice as fast, and he can read a gauge at a glance (the numbers show)."},
 	"m_locks":    {"tree": "memory", "name": "Locksmith", "cost": 2, "req": ["m_training"], "tier": 4, "col": 1,
 		"effect": "He can work a lock open with what's in his pockets. Slow, but quiet, where a crowbar is loud."},
 	# ---------------------------------------------------------------- Infection
@@ -68,6 +70,8 @@ const NODES := {
 		"effect": "Out of the light, eyes slide off him: they see him half as far."},
 	"s_voice":    {"tree": "infection", "name": "Throw Voice", "cost": 2, "req": ["s_telepathy"], "tier": 3, "col": 2,
 		"effect": "POWER while crouched: a sound where he's looking (up to 20 m). Whatever listens goes to look."},
+	"s_gills":    {"tree": "infection", "name": "Gills", "cost": 1, "req": ["s_regrow"], "tier": 4, "col": 0,
+		"effect": "Water hardly slows him, and wading he makes no more noise than on a dry floor."},
 	"s_reaper":   {"tree": "infection", "name": "Coup de Grace", "cost": 3, "req": ["s_sinew2", "s_shove"], "tier": 4, "col": 1,
 		"effect": "A heavy blow with a blade or an axe kills outright anything that's reeling, or that hasn't seen him and has its back to him."},
 }
@@ -132,4 +136,6 @@ static func apply() -> void:
 	s["regen"] = 2.5 if has("s_regrow") else 1.0
 	s["regen_delay"] = 4.0 if has("s_regrow") else 9.0
 	s["seen_dark"] = 0.5 if has("s_shade") else 1.0
+	s["work_speed"] = 2.0 if has("m_handy") else 1.0
+	s["wade_ease"] = 0.8 if has("s_gills") else 0.0
 	Game.stats = s

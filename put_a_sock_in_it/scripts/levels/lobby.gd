@@ -76,6 +76,12 @@ func build() -> void:
 		d.tried.connect(_on_door_tried)
 	player.position = START
 	player.set_view(0.0, 0.0)
+	if Game.flag("ch2_from_basement"):
+		# back up from the basement: in the lift, on the ground floor, doors to the corridor
+		Game.flags.erase("ch2_from_basement")
+		player.position = Vector3(lift.position.x, 0.05, lift.position.z)
+		player.set_view(PI, 0.0)          # facing the doors
+		_from_basement = true
 	socko.visible = true
 
 func ao_area() -> Array:
@@ -304,7 +310,19 @@ func _lift() -> void:
 	var down := Use.make(lift.car, lift.car.global_position + Vector3(0.85, 1.0, -0.8), Vector3(0.15, 0.25, 0.3),
 		func(): return "Down" if lift.at > 0 and not lift.moving else "",
 		func(_p): _ride(lift.at - 1))
+	# B: the basement (docs/BASEMENT.md), its own level, from the ground floor
+	var b := Use.make(lift.car, lift.car.global_position + Vector3(0.85, 0.75, -0.8), Vector3(0.15, 0.25, 0.3),
+		func(): return "B: the basement" if lift.at == 0 and not lift.moving else "",
+		func(_p): _to_basement())
+	b.name = "LiftB"
 	lift.arrived.connect(func(f): if f == 2: _reached_second())
+
+func _to_basement() -> void:
+	if not lift.is_powered():
+		Sfx.play("switch", -6.0, 1.3); return
+	set_cutscene(true)
+	Sfx.play("lift_grind", -4.0, 0.8)
+	Game.change_level("basement", {"card": true})
 
 func _ride_call(f: int) -> void:
 	if not lift.is_powered():
@@ -317,8 +335,29 @@ func _ride(f: int) -> void:
 	if not lift.is_powered():
 		Sfx.play("switch", -6.0, 1.3); return
 	set_cutscene(true)
+	if randf() < 0.4 or not Game.flag("ch2_lift_knock"): _lift_knock()
 	await lift.ride(f)
 	set_cutscene(false)
+
+## Between floors, now and then: the car's bulb browns out, and something on the roof of the car
+## knocks, three times, and walks off it. (The first ride always; after that, sometimes.)
+func _lift_knock() -> void:
+	Game.set_flag("ch2_lift_knock")
+	await get_tree().create_timer(1.4).timeout
+	if not is_inside_tree() or not lift.moving: return
+	var bulb := lift.car.get_node("Bulb") as OmniLight3D
+	var tw := create_tween(); tw.tween_property(bulb, "light_energy", 0.12, 0.8).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+	var roof := lift.car.global_position + Vector3(0, 2.4, 0)
+	for i in 3:
+		if not is_inside_tree(): return
+		Sfx.play_at("knock", roof + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3)), -2.0, 0.7)
+		await get_tree().create_timer(0.55).timeout
+	Game.fear = minf(1.0, Game.fear + 0.2)
+	await get_tree().create_timer(0.6).timeout
+	if not is_inside_tree(): return
+	Sfx.play_at("step_above", roof, -4.0, 0.8)
+	if lift.moving: create_tween().tween_property(bulb, "light_energy", 0.9, 1.2).set_trans(Tween.TRANS_SINE)
 
 func _ladder() -> void:
 	for f in 3:
@@ -748,6 +787,7 @@ func begin() -> void:
 	_update_lights()
 	Game.chapter = 2
 	await Game.fade(0.0, 1.2)
+	if _from_basement: lift.call_to(0)       # (back from the basement: the doors open on the corridor)
 	if Game.flag("ch2_talked"):
 		_talked = true
 		_after_talk()
@@ -966,6 +1006,7 @@ func _enter_27() -> void:
 	Game.checkpoint()
 	Game.change_level("cathedral")
 var _ending := false
+var _from_basement := false
 
 ## Draw calls: the walls, slabs, stairs and furniture boxes merged into one mesh per material per
 ## floor per 6 m square (small enough that each still gets its own lights). Not the bulbs (they're

@@ -213,6 +213,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		running = false; stamina = minf(stamina_max(), stamina + delta * (0.6 if want_run else 1.0))
 	var speed := CROUCH * Game.stat("crouch_speed") if crouching else (RUN if running else WALK)
+	speed *= lerpf(1.0, 0.5, wade * (1.0 - Game.stat("wade_ease")))
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y))
 	var hv := Vector3(velocity.x, 0, velocity.z)
 	hv = hv.lerp(dir * speed, 1.0 - exp(-(10.0 if dir.length() > 0.1 else 14.0) * delta))
@@ -322,6 +323,8 @@ func _physics_process(delta: float) -> void:
 ## (A level can take his footsteps over: step_hook(sound, db, where, loudness) is called instead
 ## of playing them and making the noise. The Lab's LATE plays them back later.)
 var step_hook: Callable
+## 0 dry .. 1 waist-deep: the level sets it; water slows him (Gills: not so much).
+var wade := 0.0
 
 func _footstep(hard: float) -> void:
 	var loud := 0.06 if crouching else (0.55 if running else 0.18)

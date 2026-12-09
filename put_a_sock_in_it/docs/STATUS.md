@@ -10,6 +10,7 @@ What actually works, checked by the tools in `tools/` (run with
 | `playthrough.gd` | the whole chapter beat by beat, with screenshots: knock, door, "Christ", seeing Marta, her lines, the throw, waking, Socko, the locked door, the wardrobe, cross-eyes, the pistol and firing it, the balcony, a random conversation, crawling in, the loading card, level 2's arrival, the encounter, the hunt, being caught and the restart, the exit and the card | 0 fails |
 | `hunt_test.gd` | Marta (in copy B): hears and investigates, gives up, sees standing / not crouched at range, stunned by a bullet, hunts again more suspicious, searches and returns to patrol | 0 fails |
 | `build_apk.sh` | exports and verifies the signed APK | signed |
+| `basement_test.gd` | the basement: the chain and the winch, the gauges, the dark room's crank, the pump and the water, the hangers (a noise, a man under one, a shot), the late steps, the store, Handy and Gills, back up into the lobby's lift | 0 fails |
 | `build_pc.sh` | exports Windows and Linux (x86_64) to `dist/*.zip`; boots the Linux export headless through all five chapter levels | SMOKE OK |
 | `pc_test.gd` | PC behaviour: no touch buttons unless touched, a key puts them away, focus loss pauses, F11 / Alt+Enter, the pause menu's Fullscreen box | 0 fails |
 | `touch_test.gd` | stick walks, right-half drag looks, both at once, USE presses interact | 0 fails |
@@ -152,6 +153,13 @@ to 47's balcony and stuck on "outside", outside becomes the building's lobby, an
 ## The Lab (development only)
 - A hub and six experiments: Still (figures that move only unseen, honest sight checks, lamp sags and the torch), Through (both doorways open on the same room, seamless, with someone one room along), Breath (a meat room that closes in while he stands still: shaders/breath.gdshader). The first three: reached from the title's Lab (dev) button in debug/--dev builds only: AI Sandbox (spawn any inhabitant, toggle hostility, lights, time, freeze), Echo (a dark maze seen only by sound, a blind listener hunting it), Mirror (a reflected camera and render layers: a figure only in the mirror, Kurt with no reflection). See docs/LAB.md; tools/lab_test.gd passes.
 - tools/parse_all.gd now walks every folder under scripts/ (it used to miss chapter2/, ai/ and lab/).
+
+## The Basement (optional, Chapter 2)
+
+docs/BASEMENT.md: the lift's B button. Two new kinds of thing (the tethered one on its chain, the
+hangers in the tunnel ceiling), three puzzles (the gauges, the winch, the pump and the water), the
+Lab's Dark and Late used in earnest, a scare in the lobby lift, two new skill nodes (Handy, Gills).
+Placeholder writing.
 
 ## Known issues
 

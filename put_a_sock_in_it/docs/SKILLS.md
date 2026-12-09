@@ -51,6 +51,7 @@ memory branches test (`"if": "memories >= 1"`).
 | Old Training | 2 | Memory II | heavy blows wind up in half the time; crouched, he moves a third faster |
 | First Aid | 1 | Memory II | out of danger (unhurt for 5 s), crouched and still, he heals four times as fast |
 | Memory III | 2 | Memory II | memories +1 |
+| Handy | 1 | Memory III | valves, winches and cranks twice as fast; gauges show their numbers (docs/BASEMENT.md) |
 | Locksmith | 2 | Old Training | locked doors he could crowbar (in the lobby: maintenance, the ladder's closet, flats 1, 2 and 16), he can pick instead: four seconds working at it, then it gives. Quiet (a little noise, nothing like the crowbar). Picking the super's flat makes him a little more suspicious. |
 
 ### Infection
@@ -67,6 +68,7 @@ What the thing in him can do.
 | Telekinetic Shove | 2 | Telekinesis | POWER at her, or at any of the building's people, ≤ 8 m: its stance broken (Marta: half her poise; the inhabitants: reeling 1.6 s), thrown back (strain 0.5) |
 | Breach | 2 | Sinew | a heavy blow, fist or blunt, goes through a cracked wall |
 | Regrowth | 1 | Lungs | heals 2.5× as fast, starting after 4 s unhurt instead of 9 |
+| Gills | 1 | Regrowth | water slows him a fifth as much; wading is no louder than walking (docs/BASEMENT.md) |
 | Telepathy | 2 | Telekinesis | [Telepathy] choices; POWER with nothing in reach: for 3 s he sees everything alive within 25 m through the walls (her, and the building's people) (strain 0.5) |
 | Feed | 2 | Sinew II | a kill heals him (+0.35) and gives back half his strain |
 | Shade | 1 | Soft Tread | out of the light (and with his torch off), the inhabitants see him half as far |
