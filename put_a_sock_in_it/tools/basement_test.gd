@@ -103,9 +103,53 @@ func _initialize() -> void:
 	_check(L._echoes.size() == e0 + 1, "a step in the tunnel is heard again later")
 	await _wait(2.8)
 	_check(L._echoes.size() == e0, "  two and a half seconds later")
+	_check(L.echo_noises > 0, "  and it's a noise again: the ceiling hears it")
 	# ---- the store
 	for k in ["fuse", "shells", "battery"]: L.world.get_node("Take_" + k).interact(P)
 	_check(game.count("fuse") == 1 and game.count("shells") == 2, "the store: a fuse, shells, a battery")
+	# ---- the wrench
+	var W = L.world.get_node_or_null("Wrench")
+	var WP = load("res://scripts/combat/weapons.gd")
+	_check(W != null and WP.class_of(W.label, W.mass) == "tool", "a pipe wrench in the hall: a tool to hit with")
+	# ---- the coal cellar
+	_check(L.still_figs.size() == 4, "the cellar: four of them among the coal")
+	P.global_position = Vector3(36.0, 0, 6.0); P.set_view(0.0, 0.0)   # facing north, away from them
+	L.cellar_k = 1.0; L._sag_t = 99.0
+	var m0: float = L.still_moved
+	await _wait(0.6)
+	_check(L.still_moved > m0 + 0.3, "  his back to them: they come (%.2f m)" % (L.still_moved - m0))
+	P.set_view(PI, 0.0)
+	await _wait(0.15)
+	var seen_at := {}
+	for f in L.still_figs: if L.still_seen(f): seen_at[f] = f.global_position
+	await _wait(0.5)
+	var moved_seen := 0.0
+	for f in seen_at: if L.still_seen(f): moved_seen = maxf(moved_seen, (f.global_position as Vector3).distance_to(seen_at[f]))
+	_shot("cellar.png")
+	_check(seen_at.size() > 0, "  turned round: he sees %d of them" % seen_at.size())
+	_check(moved_seen < 0.01, "  and what he sees doesn't move (%.3f m)" % moved_seen)
+	L.cellar_k = 0.1
+	var m2: float = L.still_moved
+	await _wait(0.4)
+	_check(L.still_moved > m2 + 0.2, "  the lamp sags: in the dark they come anyway")
+	L.cellar_k = 1.0
+	var F0 = L.still_figs[0]
+	F0.global_position = P.global_position + Vector3(0, 0, 0.5)
+	P.set_view(0.0, 0.0)
+	await _until(func(): return L._still_reset, 2.0)
+	_check(L._still_reset, "  one reaches him: knocked down")
+	await _until(func(): return not L._still_reset, 4.0)
+	_check(P.global_position.z < 5.0 and (L.still_figs[0].global_position as Vector3).distance_to(L.CELLAR_START[0]) < 0.1, "  and back to the door, and they're back where they were")
+	P.global_position = Vector3(36.0, 0, 15.0)
+	L.world.get_node("Take_rounds").interact(P)
+	_check(game.count("ammo") >= 4, "the far end: a box of rounds")
+	var pts1: int = game.points
+	L.world.get_node("Shoe").interact(P)
+	await _wait(0.2)
+	game._black.visible = false
+	for c in L.get_children(): if c.has_method("close"): c.close()
+	_check(game.points == pts1 + 1 and game.flag("bm_cellar_done") and L.still_figs.is_empty(), "  a child's shoe: a point, and they're done")
+	P.global_position = Vector3(36.0, 0, 3.0)
 	# ---- the nodes
 	game.points = 10
 	for id in ["m_1", "m_2", "m_3", "m_handy", "s_lungs", "s_regrow", "s_gills"]: S.unlock(id)

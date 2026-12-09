@@ -13,6 +13,8 @@ extends Level
 ##      with the pump's crank on it, chairs, a photograph, someone sitting
 ##   D  the tunnel (x 16..34, z 0.8..3.2), waist-deep until the pump's run; three hangers
 ##   E  the storeroom (x 34..38, z -1..5)
+##   F  the coal cellar (x 31..41, z 5..16), through E: figures that only move while nothing sees
+##      them (the Lab's Still); a lamp that sags; a box of rounds and something of his at the far end
 ##
 ## Puzzles: the gauges (each valve turns a quarter at a time, three positions; each gauge reads
 ## two valves added; all three in the green opens C); the chain (the winch takes it in, two
@@ -49,6 +51,7 @@ var _sit_chairs := [Vector3(5.2, 0, 12.2), Vector3(8.2, 0, 11.6), Vector3(6.8, 0
 var _sit_i := 0
 var _sit_lit := false
 var _echoes: Array = []         # [{t, at}] late steps in the tunnel
+var echo_noises := 0
 var _t := 0.0
 var _drip_t := 2.0
 
@@ -74,6 +77,8 @@ func build() -> void:
 	for x in [5.0, 9.0, 13.0]:
 		Build.box(world, Vector3(x, CEIL - 0.25, 2.0), Vector3(0.18, 0.18, 12.0), Tex.mat("gunmetal", 3.0), false)     # pipes overhead
 	_panel()
+	var wr := Prop.make(world, Vector3(5.0, 0.05, -3.2), Vector3(0.36, 0.05, 0.08), Tex.mat("gunmetal", 2.0), "pipe wrench", 1.6, 0.6)
+	wr.name = "Wrench"
 	_winch()
 	_pump()
 	# C's door, held shut by the pressure
@@ -88,9 +93,10 @@ func build() -> void:
 	_dark_room()
 	# D, the tunnel, and E, the store
 	_tunnel(floor_m, wallm)
-	_room(34, 38, -1, 5, floor_m, ceil_m, wallm, {"w": [2.0, 2.4]})
+	_room(34, 38, -1, 5, floor_m, ceil_m, wallm, {"w": [2.0, 2.4], "s": [36.0, 1.0]})
 	LabKit.lamp(world, Vector3(36, CEIL - 0.15, 2), Color("ffd9a8"), 0.7, 5.0)
 	_store()
+	_cellar(wallm, ceil_m)
 	LabKit.bake_nav(world)
 	_people()
 	_restore()
@@ -361,6 +367,142 @@ func _store() -> void:
 				Sfx.play("pickup", -4.0); mi.queue_free())
 		u.name = "Take_" + key
 
+# ------------------------------------------------------------------ F: the coal cellar
+## Four figures among the coal heaps, and they only move while nothing sees them: not in his view,
+## behind a heap or a pillar, or unlit (the cellar's one lamp sags every so often, over a second
+## and a half, never a flicker; the torch is the other light). Seen, they're stone. Unseen, a new
+## pose and nearer. One that reaches him knocks him down and they all go back.
+const CELLAR_START := [Vector3(33.0, 0, 13.5), Vector3(39.0, 0, 14.0), Vector3(33.5, 0, 9.0), Vector3(39.5, 0, 8.5)]
+const STILL_POSES := [
+	{"sh_l": Vector3(1.3, 0, -0.2), "sh_r": Vector3(1.3, 0, 0.2), "head": Vector3(0.1, 0, 0)},
+	{"sh_r": Vector3(2.6, 0, 0.3), "el_r": Vector3(0.6, 0, 0), "head": Vector3(-0.3, 0.4, 0.2)},
+	{"head": Vector3(0.5, 0, 0.6), "neck": Vector3(0.3, 0, 0.3), "sh_l": Vector3(0, 0, -1.2), "sh_r": Vector3(0, 0, 1.2)},
+	{"spine": Vector3(0.6, 0, 0), "sh_l": Vector3(1.6, 0, 0), "sh_r": Vector3(1.6, 0, 0), "kn_l": Vector3(-0.5, 0, 0), "kn_r": Vector3(-0.5, 0, 0)},
+]
+var still_figs: Array = []
+var _cellar_lamp: OmniLight3D
+var _cellar_lamp2: OmniLight3D
+const CELLAR_E := 2.4
+var cellar_k := 1.0
+var _sag_t := 8.0
+var _still_path := {}
+var _still_repath := {}
+var still_moved := 0.0
+var _still_reset := false
+
+func _cellar(wallm: Material, ceil_m: Material) -> void:
+	var fm := Tex.mat("concrete", 0.5, {"tint": Color(0.55, 0.52, 0.5)})
+	_room(31, 41, 5, 16, fm, ceil_m, wallm, {"n": [36.0, 1.0]})
+	var coal := Tex.mat("black", 1.0)
+	for h in [[Vector3(33.5, 0.45, 11.0), Vector3(2.4, 0.9, 1.6)], [Vector3(38.5, 0.55, 11.5), Vector3(2.0, 1.1, 2.2)], [Vector3(36.0, 0.35, 8.5), Vector3(1.6, 0.7, 1.2)]]:
+		Build.box(world, h[0], h[1], coal)
+	for x in [34.0, 38.0]: Build.box(world, Vector3(x, CEIL * 0.5, 13.0), Vector3(0.5, CEIL, 0.5), Tex.mat("concrete", 0.5))
+	_cellar_lamp = LabKit.lamp(world, Vector3(36.0, CEIL - 0.15, 8.5), Color("ffd9a8"), CELLAR_E, 7.5)
+	_cellar_lamp2 = LabKit.lamp(world, Vector3(36.0, CEIL - 0.15, 13.8), Color("ffcf98"), CELLAR_E, 7.5)
+	# at the far end: a box of rounds, and something of his
+	if not Game.flag("bm_took_rounds"):
+		var mi := Build.box(world, Vector3(36.0, 0.08, 15.4), Vector3(0.14, 0.08, 0.1), Tex.mat("cardboard", 1.0), false)
+		var u := Use.make(world, Vector3(36.0, 0.15, 15.4), Vector3(0.4, 0.3, 0.4), func(): return "" if Game.flag("bm_took_rounds") else "Take the box of rounds",
+			func(_p): Game.set_flag("bm_took_rounds"); Game.add_item("ammo", 4); Sfx.play("pickup", -4.0); mi.queue_free())
+		u.name = "Take_rounds"
+	var sh := Build.box(world, Vector3(36.7, 0.06, 15.4), Vector3(0.12, 0.1, 0.24), Tex.mat("wood", 1.0), false)
+	var su := Use.make(world, Vector3(36.7, 0.15, 15.4), Vector3(0.4, 0.3, 0.4), func(): return "A shoe, a child's", func(_p): _shoe())
+	su.name = "Shoe"
+	sh.name = "ShoeMesh"
+	if Game.flag("bm_cellar_done"): return
+	for i in CELLAR_START.size():
+		var f := FleshBody.new({"model": ["caretaker", "laundress", "rearranger", "cook"][i], "height": 1.85})
+		world.add_child(f); f.snap = 0.0
+		still_figs.append(f)
+	_still_place()
+
+func _still_place() -> void:
+	for i in still_figs.size():
+		var f: FleshBody = still_figs[i]
+		f.position = CELLAR_START[i]; f.rotation.y = randf() * TAU
+		f.pose = STILL_POSES[i % STILL_POSES.size()].duplicate()
+		_still_path.erase(f)
+
+func _shoe() -> void:
+	if not Game.flag("bm_shoe"):
+		Game.set_flag("bm_shoe"); Game.run.memories += 1
+		Skills.award("memory", 1, "a child's shoe")
+		# what took it doesn't need to be quiet now
+		Game.set_flag("bm_cellar_done")
+		for f in still_figs:
+			var tw := create_tween(); tw.tween_property(f, "scale", Vector3(1, 0.02, 1), 2.5).set_trans(Tween.TRANS_SINE)
+		still_figs = []
+	Sfx.play("paper", -4.0)
+	NoteReader.open(self, Skills.PLACEHOLDER, {"ink": Color("2a2a2a"), "font_size": 24})
+
+## The cellar's lamps: lit enough to see by within 6 m of one, unless they've sagged.
+func cellar_lit(p: Vector3) -> bool:
+	if cellar_k < 0.45: return false
+	return p.distance_to(_cellar_lamp.global_position) < 6.0 or p.distance_to(_cellar_lamp2.global_position) < 6.0
+
+func in_cellar(p: Vector3) -> bool:
+	return p.x > 31.0 and p.x < 41.0 and p.z > 5.0 and p.z < 16.0
+
+## Is any of it in his view, not behind something, and lit?
+func still_seen(f: FleshBody) -> bool:
+	var cam := player.cam
+	for hgt in [0.3, 1.0, 1.7]:
+		var pt := f.global_position + Vector3(0, hgt, 0)
+		if not cam.is_position_in_frustum(pt): continue
+		var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.global_position, pt, 1, [player.get_rid()]))
+		if not hit.is_empty(): continue
+		if cellar_lit(pt) or in_beam(pt): return true
+	return false
+
+func _still(delta: float) -> void:
+	_sag_t -= delta
+	if _sag_t <= 0.0:
+		_sag_t = randf_range(10.0, 16.0)
+		var tw := create_tween()
+		tw.tween_property(self, "cellar_k", 0.12, 1.5).set_trans(Tween.TRANS_SINE)
+		tw.tween_interval(2.5)
+		tw.tween_property(self, "cellar_k", 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	_cellar_lamp.light_energy = CELLAR_E * cellar_k
+	_cellar_lamp2.light_energy = CELLAR_E * cellar_k
+	if still_figs.is_empty() or _still_reset or cutscene: return
+	var me := player.global_position * Vector3(1, 0, 1)
+	if not in_cellar(me): return             # (they wait for him)
+	for f in still_figs:
+		var fig: FleshBody = f
+		if still_seen(fig):
+			fig.snap = 0.0; _still_path.erase(fig); continue
+		if randf() < delta * 1.5: fig.pose = STILL_POSES[randi() % STILL_POSES.size()].duplicate()
+		fig.snap = 40.0
+		_still_repath[fig] = float(_still_repath.get(fig, 0.0)) - delta
+		if not _still_path.has(fig) or _still_repath[fig] <= 0.0:
+			_still_repath[fig] = 0.4
+			_still_path[fig] = NavigationServer3D.map_get_path(get_world_3d().navigation_map, fig.global_position, me, true)
+		var at := fig.global_position * Vector3(1, 0, 1)
+		var nxt := me
+		for q in _still_path[fig]:
+			if (q * Vector3(1, 0, 1)).distance_to(at) > 0.3: nxt = q * Vector3(1, 0, 1); break
+		var d := nxt - at
+		if d.length() > 0.01:
+			var st := d.normalized() * minf(2.4 * delta, d.length())
+			fig.global_position += st; still_moved += st.length()
+			fig.rotation.y = atan2(-(me - at).x, -(me - at).z)
+		if fig.global_position.distance_to(me) < 0.9: _still_caught(fig)
+
+func _still_caught(f: FleshBody) -> void:
+	if _still_reset: return
+	_still_reset = true
+	player.hurt(0.3, f.global_position)
+	Sfx.play("thud", -2.0, 0.8)
+	set_cutscene(true)
+	await Game.fade(1.0, 0.8)
+	if not is_inside_tree(): return
+	_still_place()
+	player.global_position = Vector3(36.0, 0, 3.5); player.set_view(PI, 0.0)
+	await Game.fade(0.0, 0.8)
+	if not is_inside_tree(): return
+	set_cutscene(false)
+	_still_reset = false
+
 # ------------------------------------------------------------------ who's down here
 func _people() -> void:
 	if not Game.flag("bm_dead_tethered"):
@@ -404,7 +546,8 @@ func _step(sound: String, db: float, at: Vector3, loud: float) -> void:
 		Sfx.play(sound, db, randf_range(0.9, 1.1))
 	Game.make_noise(at, loud)
 	# in the tunnel, the same steps again two and a half seconds later, from where he was
-	if in_tunnel(at): _echoes.append({"t": _t + 2.5, "at": at, "wet": wet, "sound": sound, "db": db})
+	# (and it's a real noise again: what's in the ceiling hears it, after he's gone by)
+	if in_tunnel(at): _echoes.append({"t": _t + 2.5, "at": at, "wet": wet, "sound": sound, "db": db, "loud": loud})
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -412,6 +555,8 @@ func _process(delta: float) -> void:
 	while not _echoes.is_empty() and float(_echoes[0].t) <= _t:
 		var e: Dictionary = _echoes.pop_front()
 		Sfx.play_at("squelch" if e.wet else String(e.sound), e.at, float(e.db) - 2.0, randf_range(0.75, 0.85), 12.0)
+		echo_noises += 1
+		Game.make_noise(e.at, float(e.get("loud", 0.2)) * 0.8)
 	if _water_mesh:
 		_water_mesh.position.y = water
 		_water_mesh.visible = water > 0.08
@@ -422,6 +567,7 @@ func _process(delta: float) -> void:
 		_drip_t = randf_range(1.5, 4.0)
 		Sfx.play_at("drip", Vector3(randf_range(5, 33), CEIL - 0.1, randf_range(-3, 7)), -10.0, randf_range(0.8, 1.3))
 	_dark_update()
+	if _cellar_lamp: _still(delta)
 
 func _dark_update() -> void:
 	for d in dark_things:
@@ -442,7 +588,8 @@ func _dark_update() -> void:
 
 func lit(p: Vector3) -> bool:
 	if p.x < 16.0 and p.z < 8.0: return true          # the hall and the lift are lit
-	if in_tunnel(p) or p.x > 34.0: return true
+	if in_tunnel(p) or (p.x > 34.0 and p.z < 5.0): return true
+	if in_cellar(p): return cellar_lit(p)
 	return false
 
 func leave() -> void:
