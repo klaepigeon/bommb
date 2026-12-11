@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-07-04 13:04+0000\n"
+"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/super-tux-party/"
+"minigamesescape_from_lava_1v3/ta/>\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+msgid "MINIGAME_NAME"
+msgstr "லாவாவிலிருந்து தப்பிக்க"
+
+msgid "MINIGAME_ACTION_DOWN"
+msgstr "கீழே செல்லுங்கள்"
+
+msgid "ESCAPE_FROM_LAVA_FINISH_MSG"
+msgstr "முடிக்க!"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr ""
+"லாவா கீழே உயர்ந்து கொண்டிருக்கும்போது, வீரர்கள் ஒருவருக்கொருவர் எதிராக ஓடுகிறார்கள்.\n"
+" அவர்கள் பல கதவுகளைக் கடந்து செல்ல வேண்டும். இந்தக் கதவுகளில் ஒவ்வொன்றிலும் ஒன்று "
+"தடுக்கப்பட்டு திறக்கப்படாது.\n"
+" முதலிடம் பெறும் முதல் வீரர் செய் பெறுகிறார்!"
+
+msgid "MINIGAME_ACTION_UP"
+msgstr "மேலே செல்லுங்கள்"
+
+msgid "MINIGAME_ACTION_LEFT"
+msgstr "இடதுபுறம் நகர்த்தவும்"
+
+msgid "MINIGAME_ACTION_RIGHT"
+msgstr "வலதுபுறம் நகர்த்தவும்"
+
+msgid "MINIGAME_ACTION_OBSTRUCT"
+msgstr "கதவைத் தடுக்கிறது"
+
+msgid "MINIGAME_ACTION_OBSTRUCT_TWO"
+msgstr "கதவு 2 ஐத் தடுக்கிறது - தனி வீரர் மட்டுமே"
+
+msgid "MINIGAME_ACTION_OBSTRUCT_THREE"
+msgstr "கதவு 3 ஐத் தடுக்கிறது - தனி வீரர் மட்டுமே"

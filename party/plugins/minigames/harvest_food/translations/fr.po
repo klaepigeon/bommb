@@ -1,0 +1,38 @@
+# Translations template for Super Tux Party.
+# Copyright (C) 2019 Super Tux Party Contributors
+# This file is distributed under the same license as the Super Tux Party project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 0.7\n"
+"PO-Revision-Date: 2026-09-18 16:51+0000\n"
+"Last-Translator: Cash Ozawa <louissaitomaloberti@gmail.com>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/super-tux-party/"
+"minigamesharvest_food/fr/>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+"X-Generator: Weblate 2026.10.dev0\n"
+
+msgid "HARVEST_FOOD_SELECT_ROTTEN_PLANT_MSG"
+msgstr "{player} a choisi la plante pourrie !"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr ""
+"Des citrouilles poussent dans le champ. Rapportes-les dans ta zone pour "
+"marquer des points.\n"
+"Plus la citrouille est grosse, plus elle rapporte de points ! Les "
+"citrouilles dorées rapportent deux fois plus de points!\n"
+"\n"
+"Le joueur qui a le plus des points gagne.\n"
+
+msgid "MINIGAME_ACTION_JUMP"
+msgstr "Sauter"
+
+msgid "MINIGAME_NAME"
+msgstr "Récolter de la nourriture"
+
+msgid "MINIGAME_ACTION_PICKUP"
+msgstr "Ramasser ou jeter la citrouille"

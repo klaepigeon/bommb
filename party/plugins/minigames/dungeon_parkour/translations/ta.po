@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-07-04 13:04+0000\n"
+"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/super-tux-party/"
+"minigamesdungeon_parkour/ta/>\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+msgid "MINIGAME_ACTION_RIGHT"
+msgstr "வலதுபுறம் நகர்த்தவும்"
+
+msgid "MINIGAME_ACTION_JUMP"
+msgstr "தாவு"
+
+msgid "MINIGAME_ACTION_UP"
+msgstr "மேலே செல்லுங்கள்"
+
+msgid "MINIGAME_ACTION_DOWN"
+msgstr "கீழே செல்லுங்கள்"
+
+msgid "MINIGAME_ACTION_LEFT"
+msgstr "இடதுபுறம் நகர்த்தவும்"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "குதித்து முடிவிற்கு உங்கள் வழியில் ஓடவும்"
+
+msgid "MINIGAME_NAME"
+msgstr "நிலவறை பூங்கா"

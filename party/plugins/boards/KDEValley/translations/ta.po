@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-03-06 02:51+0000\n"
+"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/super-tux-party/"
+"boards-KDEValley/ta/>\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.10.3-dev\n"
+
+msgid "KDE_VALLEY_TAKE_TO_CAKE"
+msgstr "நான் உங்களை கேக்கிற்கு அழைத்துச் செல்ல விரும்புகிறீர்களா?"
+
+msgid "KDE_VALLEY_DRAGON_NAME"
+msgstr "எங்கே டிராகன்"

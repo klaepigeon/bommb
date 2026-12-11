@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-06-18 16:01+0000\n"
+"Last-Translator: arkeelin <kwalenkoag@gmail.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/super-tux-"
+"party/minigameshaunted_dreams/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.7.dev0\n"
+
+msgid "MINIGAME_ACTION_UP"
+msgstr "Вгору"
+
+msgid "MINIGAME_ACTION_DOWN"
+msgstr "Вниз"
+
+msgid "MINIGAME_ACTION_LEFT"
+msgstr "Ліворуч"
+
+msgid "MINIGAME_ACTION_RIGHT"
+msgstr "Праворуч"
+
+msgid "MINIGAME_NAME"
+msgstr "Нав'язливі сни"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Гравці мають захистити дитяче ліжко від привидів."

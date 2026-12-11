@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-03-07 03:03+0000\n"
+"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/super-tux-party/"
+"minigamesboat_rally/ta/>\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.10.3-dev\n"
+
+msgid "MINIGAME_NAME"
+msgstr "படகு பேரணி"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "வீரர்கள் ஒரு குண்டால் தாக்கப்படாமல், பூச்சுக் கோட்டை அடைய வேண்டும்"
+
+msgid "MINIGAME_ACTION_PADDLE"
+msgstr "துடுப்பு"

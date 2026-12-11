@@ -1,0 +1,629 @@
+# Translations template for Super Tux Party.
+# Copyright (C) 2019 Super Tux Party Contributors
+# This file is distributed under the same license as the Super Tux Party project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 0.7\n"
+"PO-Revision-Date: 2026-07-03 04:01+0000\n"
+"Last-Translator: arkeelin <kwalenkoag@gmail.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/super-tux-"
+"party/super-tux-party/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.7.1.dev0\n"
+
+msgid "CONTEXT_LABEL_BUY_CAKE"
+msgstr "Придбати торт за {amount} печіва"
+
+msgid "CONTEXT_LABEL_DUEL_REWARD"
+msgstr "Винагорода за Дуель:"
+
+msgid "CONTEXT_LABEL_DUEL_SELECT"
+msgstr "Оберіть опонента:"
+
+msgid "CONTEXT_LABEL_FINISH"
+msgstr "Фініш!"
+
+msgid "CONTEXT_LABEL_GO"
+msgstr "Марш!"
+
+msgid "CONTEXT_LABEL_PLAYER_ROLLED"
+msgstr "{name} викинув {value}:"
+
+msgid "CONTEXT_LABEL_READY_QUESTION"
+msgstr "Готовий?"
+
+msgid "CONTEXT_LABEL_ROLL"
+msgstr "Кидок!"
+
+msgid "CONTEXT_LABEL_ROLL_PLAYER"
+msgstr "Кидок {name}!"
+
+msgid "CONTEXT_LABEL_STEAL_ONE_CAKE"
+msgstr "Переможець забирає 1 тістечко"
+
+msgid "CONTEXT_LABEL_STEAL_TEN_COOKIES"
+msgstr "Переможець забирає 10 тістечок"
+
+msgid "CONTEXT_LABEL_TURN_NUM"
+msgstr "Черга {turn}/{total}"
+
+msgid "CONTEXT_LABEL_VS"
+msgstr "VS."
+
+msgid "CONTEXT_LABEL_YOUR_TURN"
+msgstr "Ваша черга!"
+
+msgid "CONTEXT_NOTIFICATION_NOT_ENOUGH_COOKIES"
+msgstr "У вас недостатньо печива щоб це купити"
+
+msgid "CONTEXT_NOTIFICATION_NOT_ENOUGH_SPACE"
+msgstr "Ваш інвертар переповнений"
+
+msgid "MENU_CONTROLS_ACTION_1"
+msgstr "Дія 1"
+
+msgid "MENU_CONTROLS_ACTION_2"
+msgstr "Дія 2"
+
+msgid "MENU_CONTROLS_ACTION_3"
+msgstr "Дія 3"
+
+msgid "MENU_CONTROLS_ACTION_4"
+msgstr "Дія 4"
+
+msgid "MENU_CONTROLS_UNKNOWN_GAMEPAD_AXIS"
+msgstr "Невідома Вісь{axis}"
+
+msgid "MENU_CONTROLS_GENERIC_GAMEPAD_BUTTON"
+msgstr "Кнопка геймпада {button}"
+
+msgid "MENU_CONTROLS_MOUSE"
+msgstr "Миша"
+
+msgid "MENU_CONTROLS_MOUSE_BUTTON"
+msgstr "Кнопка миші"
+
+msgid "MENU_CONTROLS_MOUSE_BUTTON_LEFT"
+msgstr "Ліва кнопка миші"
+
+msgid "MENU_CONTROLS_MOUSE_BUTTON_MIDDLE"
+msgstr "Середня кнопка миші"
+
+msgid "MENU_CONTROLS_MOUSE_BUTTON_RIGHT"
+msgstr "Права кнопка миші"
+
+msgid "MENU_CONTROLS_MOUSE_WHEEL_DOWN"
+msgstr "Колесо внз"
+
+msgid "MENU_CONTROLS_MOUSE_WHEEL_LEFT"
+msgstr "Колесо ліворуч"
+
+msgid "MENU_CONTROLS_MOUSE_WHEEL_RIGHT"
+msgstr "Колесо праворуч"
+
+msgid "MENU_CONTROLS_MOUSE_WHEEL_UP"
+msgstr "Колесо вгору"
+
+msgid "MENU_CONTROLS_TRIGGER_LEFT"
+msgstr "Лівий Тригер"
+
+msgid "MENU_CONTROLS_TRIGGER_LEFT_2"
+msgstr "Лівий Тригер 2"
+
+msgid "MENU_CONTROLS_TRIGGER_LEFT_3"
+msgstr "Лівий Тригер 3"
+
+msgid "MENU_CONTROLS_TRIGGER_RIGHT"
+msgstr "Правий Тригер"
+
+msgid "MENU_CONTROLS_TRIGGER_RIGHT_2"
+msgstr "Правий Тригер 2"
+
+msgid "MENU_CONTROLS_TRIGGER_RIGHT_3"
+msgstr "Правий Тригер 3"
+
+msgid "MENU_CONTROLS_DIR_DOWN"
+msgstr "Вниз"
+
+msgid "MENU_CONTROLS_DIR_LEFT"
+msgstr "Ліворуч"
+
+msgid "MENU_CONTROLS_DIR_RIGHT"
+msgstr "Праворуч"
+
+msgid "MENU_CONTROLS_DIR_UP"
+msgstr "Вгору"
+
+msgid "MENU_CONTROLS_SCREENSHOT"
+msgstr "Зробити скріншот"
+
+msgid "MENU_CONTROLS_DEV_MENU"
+msgstr "Відкрити меню розробника"
+
+msgid "MENU_IO_ENTER_SAVEGAME_NAME"
+msgstr "Введіть назву збереження:"
+
+msgid "MENU_IO_LOAD_GAME"
+msgstr "Завантажити гру"
+
+msgid "MENU_IO_SAVE"
+msgstr "Зберегти"
+
+msgid "MENU_IO_SAVE_GAME"
+msgstr "Зберегти гру"
+
+msgid "MENU_LABEL_BACK"
+msgstr "Назад"
+
+msgid "MENU_LABEL_CANCEL"
+msgstr "Відміна"
+
+msgid "MENU_LABEL_CONTINUE"
+msgstr "Продовжити"
+
+msgid "MENU_LABEL_DESKTOP"
+msgstr "Вийти на робочий стіл"
+
+msgid "MENU_SETTINGS_AWARD_LINEAR"
+msgstr "Лінійний"
+
+msgid "MENU_LABEL_NEW_GAME"
+msgstr "Нова Гра"
+
+msgid "MENU_LABEL_START"
+msgstr "Старт"
+
+msgid "MENU_LABEL_PAUSE"
+msgstr "Пауза"
+
+msgid "MENU_LABEL_PAUSED"
+msgstr "На паузі"
+
+msgid "MENU_LABEL_PAUSE_ON_WINDOW_UNFOCUS"
+msgstr "Ставити на паузу, коли вікно не активне"
+
+msgid "MENU_LABEL_PLAY"
+msgstr "Грати"
+
+msgid "MENU_LABEL_ONLINE"
+msgstr "Грати онлайн"
+
+msgid "MENU_LABEL_PLAYER1"
+msgstr "Гравець1"
+
+msgid "MENU_LABEL_PLAYER2"
+msgstr "Гравець2"
+
+msgid "MENU_LABEL_PLAYER3"
+msgstr "Гравець3"
+
+msgid "MENU_LABEL_PLAYER4"
+msgstr "Гравець4"
+
+msgid "MENU_LABEL_PRESS_ANY_KEY"
+msgstr "Натисніть будь-яку кнопку"
+
+msgid "MENU_LABEL_QUIT"
+msgstr "Вийти"
+
+msgid "MENU_LABEL_READY"
+msgstr "Готовий!"
+
+msgid "MENU_LABEL_RESUME"
+msgstr "Відновити"
+
+msgid "MENU_LABEL_RETURN_MENU"
+msgstr "Повернутись до головного меню"
+
+msgid "MENU_LABEL_SELECT_BOARD"
+msgstr "Обрати рівень:"
+
+msgid "MENU_LABEL_SELECT_CHARACTER"
+msgstr "Оберітть вашого Персонажа"
+
+msgid "MENU_LABEL_TRY"
+msgstr "Спробувати"
+
+msgid "MENU_SETTINGS_AWARD_WINNER_TAKES_ALL"
+msgstr "Переможець забирає все"
+
+msgid "MENU_SETTINGS_AWARD_TYPE"
+msgstr "Тип нагороди"
+
+msgid "MENU_LABEL_CREDITS"
+msgstr "Учасники"
+
+msgid "MENU_LABEL_SCREENSHOTS"
+msgstr "Скріншоти"
+
+msgid "MENU_OPTIONS"
+msgstr "Опції"
+
+msgid "MENU_OPTIONS_AUDIO"
+msgstr "Аудіо"
+
+msgid "MENU_OPTIONS_CONTROLS"
+msgstr "Керування"
+
+msgid "MENU_OPTIONS_EFFECTS"
+msgstr "Ефекти"
+
+msgid "MENU_OPTIONS_FRAME_CAP"
+msgstr "Обмеження кадрів"
+
+msgid "MENU_OPTIONS_FULLSCREEN"
+msgstr "На весь екран"
+
+msgid "MENU_OPTIONS_MSAA"
+msgstr "Багатосемплерне згладжування (MSAA)"
+
+msgid "MENU_OPTIONS_LANGUAGE"
+msgstr "Мова"
+
+msgid "MENU_OPTIONS_MASTER"
+msgstr "Майстер"
+
+msgid "MENU_OPTIONS_MISC"
+msgstr "Різне."
+
+msgid "MENU_OPTIONS_MUSIC"
+msgstr "Музика"
+
+msgid "MENU_OPTIONS_MUTE_ON_WINDOW_UNFOCUS"
+msgstr "Заглушати коли віно не активне"
+
+msgid "MENU_OPTIONS_SYSTEM_DEFAULT"
+msgstr "За замовчуванням"
+
+msgid "MENU_OPTIONS_VISUAL"
+msgstr "Графіка"
+
+msgid "MENU_OPTIONS_VSYNC"
+msgstr "Вертикальна синхронізація"
+
+msgid "DIALOG_YES"
+msgstr "Так"
+
+msgid "DIALOG_NO"
+msgstr "Ні"
+
+msgid "MENU_LABEL_CONNECTION_ERROR_TITLE"
+msgstr "Помилка з'єднання"
+
+msgid "MENU_LABEL_CONNECTION_TIMEOUT"
+msgstr ""
+"Не вдається зв'язатись з сервером.\n"
+"\n"
+"Будьласка зверніться до адміністратора сервера."
+
+msgid "MENU_LABEL_NO_SERVER_VERSION"
+msgstr ""
+"Не вдалось встановити версію сервера.\n"
+"\n"
+"Будьласка зв'яжіться з адміністратором сервера."
+
+msgid "MENU_LABEL_VERSION_MISMATCH_TITLE"
+msgstr "Конфлікт версій"
+
+msgid "MENU_LABEL_VERSION_MISMATCH"
+msgstr ""
+"Ваша версія SuperTuxParty несумісна з цим сервером.\n"
+"Ваша версія: {local}\n"
+"Версія сервера: {remote}\n"
+"\n"
+"Будьласка завантажте сумісну з сервером версію."
+
+msgid "MENU_LABEL_CHOOSE_SERVER"
+msgstr "Оберіть Сервер:"
+
+msgid "MENU_LABEL_COPY"
+msgstr "Копіювати в буфер"
+
+msgid "MENU_LABEL_LOBBY_CREATE"
+msgstr "Створити лобі"
+
+msgid "MENU_LABEL_LOBBY_JOIN"
+msgstr "Приєднатися до лобі"
+
+msgid "MENU_LOBBY_SETTINGS"
+msgstr "Налаштування гри"
+
+msgid "MENU_SETTINGS_PUBLIC"
+msgstr "Публічне лобі"
+
+msgid "MENU_SETTINGS_CAKE_COST"
+msgstr "Ціна тістечка"
+
+msgid "MENU_SETTINGS_TURNS"
+msgstr "Черга"
+
+msgid "MENU_SETTINGS_ENABLE_TIMEOUT"
+msgstr "Тицьнути гравця за неактивність"
+
+msgid "MENU_SETTINGS_TIMEOUT"
+msgstr "Часовий ліміт"
+
+msgid "AI_DIFFICULTY"
+msgstr "Рівень гри комп'ютера:"
+
+msgid "DIFFICULTY_EASY"
+msgstr "Легко"
+
+msgid "DIFFICULTY_NORMAL"
+msgstr "Нормально"
+
+msgid "DIFFICULTY_HARD"
+msgstr "Складно"
+
+msgid "CONTEXT_GNU_ACTION_TYPE"
+msgstr "Дія GNU"
+
+msgid "MENU_OPTIONS_GRAPHIC_QUALITY"
+msgstr "Якість Графіки"
+
+msgid "MENU_OPTIONS_GRAPHIC_QUALITY_HIGH"
+msgstr "Висока"
+
+msgid "MENU_OPTIONS_GRAPHIC_QUALITY_MEDIUM"
+msgstr "Середня"
+
+msgid "MENU_OPTIONS_GRAPHIC_QUALITY_LOW"
+msgstr "Низька"
+
+msgid "MENU_OPTIONS_FXAA"
+msgstr "FXAA"
+
+msgid "MENU_GRAPHIC_QUALITY_REBOOT_NOTICE"
+msgstr "Змінення якості графіки вступить в силу тільки після наступного запуску"
+
+msgid "MENU_LOBBY_ADD_PLAYER"
+msgstr "Натисніть щоб приєднатись"
+
+msgid "CONTEXT_SPEAKER_SARA"
+msgstr "Сара"
+
+msgid "CONTEXT_WINNER_ANNOUNCEMENT"
+msgstr ""
+"Я знаю, ви всі завзято змагались заради перемоги, але гра закінчена, і нам "
+"треба переможець. І переможцем стає…"
+
+msgid "CONTEXT_WINNER_REVEAL_ONE_PLAYER"
+msgstr "[color=#ff3300]{0}[/color]!"
+
+msgid "CONTEXT_WINNER_REVEAL_TWO_PLAYER"
+msgstr "[color=#ff3300]{0}[/color] і [color=#33ff00]{1}[/color]!"
+
+msgid "CONTEXT_WINNER_REVEAL_THREE_PLAYER"
+msgstr ""
+"[color=#ff3300]{0}[/color], [color=#33ff00]{1}[/color] і [color=#00ff88]{2}[/"
+"color]!"
+
+msgid "CONTEXT_WINNER_REVEAL_FOUR_PLAYER"
+msgstr ""
+"[color=#ff3300]{0}[/color], [color=#33ff00]{1}[/color], [color=#00ff88]{2}[/"
+"color] і [color=#ffff33]{3}[/color]!"
+
+msgid "CONTEXT_LABEL_CAKES"
+msgstr "Тістечка"
+
+msgid "CONTEXT_LABEL_COOKIES"
+msgstr "Печіва"
+
+msgid "CONTEXT_GNU_NAME"
+msgstr "GNU"
+
+msgid "CONTEXT_GNU_EVENT_START"
+msgstr "Агов, треба допомога? Поглянемо що я можу зробити для тебе сьогодні…"
+
+msgid "CONTEXT_GNU_MINIGAME_SOLO_MODERATION"
+msgstr ""
+"Це мінігра на одного! Покажи мені на що здатен і я дам тобі [color=#dd44ff]"
+"{reward}[/color]"
+
+msgid "CONTEXT_GNU_MINIGAME_SOLO"
+msgstr "Міні ігри на одного"
+
+msgid "CONTEXT_GNU_MINIGAME_COOP_MODERATION"
+msgstr "Зіграймо разом! Це точно буде весело"
+
+msgid "CONTEXT_GNU_MINIGAME_COOP"
+msgstr "Кооперативна мінігра"
+
+msgid "CONTEXT_GNU_SOLO_VICTORY"
+msgstr "Гарна робота! Ось ваша нагорода!"
+
+msgid "CONTEXT_GNU_SOLO_LOSS"
+msgstr "Нічого не вийшло. Може наступного разу."
+
+msgid "CONTEXT_GNU_COOP_VICTORY"
+msgstr "Ти впорався! До наступного разу."
+
+msgid "CONTEXT_GNU_COOP_LOSS"
+msgstr ""
+"Хоч ти і не впорався, ти навчився грати в команді. Впевнений наступного разу "
+"у тебе все вийде!"
+
+msgid "CONTEXT_NOLOK_NAME"
+msgstr "Нолок"
+
+msgid "CONTEXT_NOLOK_ACTION_TYPE"
+msgstr "Дія Нолока"
+
+msgid "CONTEXT_NOLOK_EVENT_START"
+msgstr "Моя черга! Я точно знаю що робити…"
+
+msgid "CONTEXT_NOLOK_MINIGAME_SOLO_MODERATION"
+msgstr ""
+"Я викликаю тебе на мінігру! Якщо ти мене переможеш, всі твої речі лишаться у "
+"тебе. А якщо ні, я заберу одне з твоїх тісточок…"
+
+msgid "CONTEXT_NOLOK_MINIGAME_SOLO"
+msgstr "Одиночна мінігра"
+
+msgid "CONTEXT_NOLOK_MINIGAME_COOP_MODERATION"
+msgstr "Я проти всіх вас? Ви правда думаєте у вас є шанс вистояти проти мене?"
+
+msgid "CONTEXT_NOLOK_MINIGAME_COOP"
+msgstr "Кооперативна мінігра"
+
+msgid "CONTEXT_NOLOK_SOLO_VICTORY"
+msgstr "Будь вдячним за те що я тебе пощадив!"
+
+msgid "CONTEXT_NOLOK_SOLO_LOSS"
+msgstr "Не можу дочекатись щоб знов тебе перемогти!"
+
+msgid "CONTEXT_NOLOK_COOP_VICTORY"
+msgstr "Натупного разу тобі не перемогти."
+
+msgid "CONTEXT_NOLOK_COOP_LOSS"
+msgstr "Хаха, яка легка перемога."
+
+msgid "CONTEXT_NOLOK_LOSE_COOKIES_MODERATION"
+msgstr ""
+"Хаха, і ось [color=#00aaff]{amount}[/color] вже не серед твоїх тістечок. Я "
+"впевнений [color=#dd44ff]{player}[/color] це стане у нагоді"
+
+msgid "CONTEXT_NOLOK_LOSE_COOKIES"
+msgstr "Ти втратив печиво"
+
+msgid "CONTEXT_NOLOK_ROLL_MODIFIER_MODERATION"
+msgstr ""
+"Може варто трохи пригальмувати. Подивимось як ти впораєшся з [color=#00aaff]"
+"{amount}[/color] меше кроків на[color=#dd44ff]{duration}[/color] кидків"
+
+msgid "CONTEXT_NOLOK_ROLL_MODIFIER"
+msgstr "Проклятий кубик"
+
+msgid "CONTEXT_SHOW_TUTORIAL"
+msgstr "Схоже ви граєте вперше. Бажаєте щоб я пояснив вам правила?"
+
+msgid "CONTEXT_TUTORIAL_DICE"
+msgstr ""
+"Гра йде почергово. Коли настає ваша черга, ви кидаєте кубик і робите стільки "
+"кроків перед скільки випало."
+
+msgid "CONTEXT_TUTORIAL_COOKIES"
+msgstr ""
+"Печиво це валюта. Ви заробляєте тістечка за перемоги у міні іграх. За печиво "
+"ви можете придбати речі в магазині."
+
+msgid "CONTEXT_TUTORIAL_CAKES"
+msgstr ""
+"Щоб перемогти вам трреба зібрати найбільше печива. Печиво визначить "
+"переможця. Ви можете придбати тістечка в спеціальних місцях на рівні. Після "
+"придбання він перейде на іншу локацію."
+
+msgid "CONTEXT_TUTORIAL_SPACES_NORMAL"
+msgstr ""
+"Є різні типи точок на які ви можете стати: Сині точки дають вам печиво, а "
+"червоні забирають."
+
+msgid "CONTEXT_TUTORIAL_SPACES_SPECIAL"
+msgstr ""
+"Зелені точки запускають події спецефічні для рівня. Бойові точки дозволяють "
+"вам викликати іншого гравця на дуель у мінігрі."
+
+msgid "CONTEXT_TUTORIAL_MINIGAMES"
+msgstr ""
+"Коли всі гравці зробили свої ходи, запускається мінігра. Є три пити міні "
+"ігор:"
+
+msgid "CONTEXT_TUTORIAL_MINIGAMES_FFA"
+msgstr "Один проти всіх: один гравець має перемогти всіх інших."
+
+msgid "CONTEXT_TUTORIAL_MINIGAMES_2V2"
+msgstr "Два на два, де ви граєте в командах по двоє."
+
+msgid "CONTEXT_TUTORIAL_MINIGAMES_1V3"
+msgstr ""
+"І один проти трьох, де один гравець виступає проти всіх інших. Одиночний "
+"гравець отримує бонус для урівняння."
+
+msgid "CONTEXT_TUTORIAL_MINIGAMES_SPECIAL"
+msgstr ""
+"Коли ви наступите на точки GNU або НОЛОКА, запустяться особливі міні ігри. "
+"Міні ігри GNU вплинуть на вас позитивно, а НОЛОКА негативно. Тож краще "
+"стережіться останніх!"
+
+msgid "CONTEXT_TUTORIAL_END"
+msgstr "Ось і все, можете починати! Веселої гри!"
+
+msgid "CONTEXT_CAKE_PLACED"
+msgstr "Ось тістечко, підійди і візьми!"
+
+msgid "CONTEXT_CAKE_WANT_BUY"
+msgstr "Хочеш купити тістечко?"
+
+msgid "CONTEXT_CAKE_BUY_AMOUNT"
+msgstr "Скільки тістечок ти хочеш купити?"
+
+msgid "CONTEXT_CAKE_COLLECTED"
+msgstr ""
+"Гарна робота, [color=#00aaff]{player}[/color]. Це [color=#dd44ff]{amount}[/"
+"color] cake(s) для вас."
+
+msgid "CONTEXT_CAKE_CANT_AFFORD"
+msgstr "Мені шкоді, але у тебе недостатньо печива щоб купити тістечко."
+
+msgid "SHOP_LABEL_TITLE"
+msgstr "Предмети магазина"
+
+msgid "SHOP_LABEL_DESCRIPTION"
+msgstr "Опис предмета"
+
+msgid "SHOP_ITEM_NO_DESCRIPTION"
+msgstr "Опис відсутній"
+
+msgid "REWARDSCREEN_MINIGAME_RESULTS"
+msgstr "Результати мінігри"
+
+msgid "REWARDSCREEN_MINIGAME_WINNER"
+msgstr "Переможець!"
+
+msgid "REWARDSCREEN_MINIGAME_REWARD"
+msgstr "Винагорода:"
+
+msgid "REWARDSCREEN_PRESS_BUTTON"
+msgstr "Тисни"
+
+msgid "MINIGAME_ACTION_MOVEMENT"
+msgstr "Рух"
+
+msgid "MINIGAME_TYPE_FFA"
+msgstr "Мінігра один проти всіх"
+
+msgid "MINIGAME_TYPE_2v2"
+msgstr "Мінігра два на два"
+
+msgid "MINIGAME_TYPE_1v3"
+msgstr "Мінігра один проти трьох"
+
+msgid "MINIGAME_TYPE_DUEL"
+msgstr "Мінігра дуель"
+
+msgid "MINIGAME_TYPE_GNU_COOP"
+msgstr "GNU коопертивна мінігра"
+
+msgid "MINIGAME_TYPE_GNU_SOLO"
+msgstr "GNU Одиночна мінігра"
+
+msgid "MINIGAME_TYPE_NOLOK_COOP"
+msgstr "Кооперативна мінігра Нолока"
+
+msgid "MINIGAME_TYPE_NOLOK_SOLO"
+msgstr "Одиночна мінігра Нолока"
+
+msgid "ERROR"
+msgstr "Помилка"
+
+msgid "SAVE_GAME_CANNOT_SAVE"
+msgstr "Зараз зберегти гру неможливо"
+
+msgid "SAVE_GAME_DISABLED"
+msgstr "Збереженння гри на цьому сервері відключене"

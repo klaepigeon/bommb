@@ -1,0 +1,52 @@
+# Translations template for Super Tux Party.
+# Copyright (C) 2019 Super Tux Party Contributors
+# This file is distributed under the same license as the Super Tux Party project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: 0.7\n"
+"PO-Revision-Date: 2026-06-18 16:02+0000\n"
+"Last-Translator: arkeelin <kwalenkoag@gmail.com>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/super-tux-"
+"party/minigamesbowling/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 2026.7.dev0\n"
+
+msgid "MINIGAME_NAME"
+msgstr "Боулінг"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr ""
+"Одинчному гравцю треба вибити всіх інших гравців з платформи щоб виграти\n"
+"Якщо час вичерпується, перемагає група\n"
+"Стережіться падаючих коробок. Вони оглушують при попаданні, але також "
+"блокують кульки."
+
+msgid "MINIGAME_ACTION_JUMP"
+msgstr "Стрибок"
+
+msgid "MINIGAME_ACTION_THROW"
+msgstr "Кинути кульку"
+
+msgid "BOWLING_FINISH_MSG"
+msgstr "Фініш!"
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Рух"
+
+msgid "MINIGAME_ACTION_UP"
+msgstr "Крок Вгору"
+
+msgid "MINIGAME_ACTION_DOWN"
+msgstr "Крок Вниз"
+
+msgid "MINIGAME_ACTION_LEFT"
+msgstr "Крок Ліворуч"
+
+msgid "MINIGAME_ACTION_RIGHT"
+msgstr "Крок Праворуч"
