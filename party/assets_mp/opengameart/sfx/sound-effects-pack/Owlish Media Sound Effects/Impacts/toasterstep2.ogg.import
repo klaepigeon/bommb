@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://mh1vhiddk1hb"
+path="res://.godot/imported/toasterstep2.ogg-4e443ee659148ed5be6ce3182c59d59e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/toasterstep2.ogg"
+dest_files=["res://.godot/imported/toasterstep2.ogg-4e443ee659148ed5be6ce3182c59d59e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

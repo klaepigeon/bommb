@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://doog6py67uf27"
+path="res://.godot/imported/yawn2.ogg-c6abe15aa5f3ad197f022eb698c83b06.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/yawn2.ogg"
+dest_files=["res://.godot/imported/yawn2.ogg-c6abe15aa5f3ad197f022eb698c83b06.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

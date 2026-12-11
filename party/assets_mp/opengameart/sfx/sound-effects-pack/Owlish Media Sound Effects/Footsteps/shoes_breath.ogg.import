@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cdpx3j6jniq1w"
+path="res://.godot/imported/shoes_breath.ogg-693e1c8a604e1ec45b14e648ea47a967.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/shoes_breath.ogg"
+dest_files=["res://.godot/imported/shoes_breath.ogg-693e1c8a604e1ec45b14e648ea47a967.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

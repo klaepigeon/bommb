@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://uyldoj4vfo3j"
+path="res://.godot/imported/scared-breathing.ogg-35d84281b11cf4409a0330041a200417.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/scared-breathing.ogg"
+dest_files=["res://.godot/imported/scared-breathing.ogg-35d84281b11cf4409a0330041a200417.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

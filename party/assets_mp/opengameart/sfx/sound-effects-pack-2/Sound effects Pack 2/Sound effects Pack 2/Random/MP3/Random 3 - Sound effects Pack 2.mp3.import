@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dxemub68wduqg"
+path="res://.godot/imported/Random 3 - Sound effects Pack 2.mp3-7cc440de5166f9f5812ec3712efc74fa.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Random/MP3/Random 3 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Random 3 - Sound effects Pack 2.mp3-7cc440de5166f9f5812ec3712efc74fa.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

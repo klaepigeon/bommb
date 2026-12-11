@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ds312h6rio0pu"
+path="res://.godot/imported/grassy-footstep2.ogg-92c8849263ca10edbb4cb5303a0efa90.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/grassy-footstep2.ogg"
+dest_files=["res://.godot/imported/grassy-footstep2.ogg-92c8849263ca10edbb4cb5303a0efa90.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

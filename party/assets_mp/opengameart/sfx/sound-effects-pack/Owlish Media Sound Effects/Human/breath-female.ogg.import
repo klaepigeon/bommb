@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cm7fp6bbqtf8n"
+path="res://.godot/imported/breath-female.ogg-f5e7b209ecd231200d02ac281561f15f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/breath-female.ogg"
+dest_files=["res://.godot/imported/breath-female.ogg-f5e7b209ecd231200d02ac281561f15f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

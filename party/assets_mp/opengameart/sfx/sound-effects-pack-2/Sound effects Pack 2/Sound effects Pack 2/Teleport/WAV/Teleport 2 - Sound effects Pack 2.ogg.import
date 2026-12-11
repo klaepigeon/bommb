@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cxm1aiq1p104d"
+path="res://.godot/imported/Teleport 2 - Sound effects Pack 2.ogg-eac58f4185580d328020d0693c486ecc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Teleport/WAV/Teleport 2 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Teleport 2 - Sound effects Pack 2.ogg-eac58f4185580d328020d0693c486ecc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

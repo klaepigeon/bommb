@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bmlmmdaa7fp0c"
+path="res://.godot/imported/Lose 6 - Sound effects Pack 2.ogg-27588681f70c76966ed507d8cdff1ee9.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Lose/OGG/Lose 6 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Lose 6 - Sound effects Pack 2.ogg-27588681f70c76966ed507d8cdff1ee9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

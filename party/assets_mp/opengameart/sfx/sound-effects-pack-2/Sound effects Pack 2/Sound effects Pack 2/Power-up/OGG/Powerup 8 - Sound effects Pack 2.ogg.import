@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://camgdxefqfoem"
+path="res://.godot/imported/Powerup 8 - Sound effects Pack 2.ogg-ad16e0c471196446a24d7f107aa32cef.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Power-up/OGG/Powerup 8 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Powerup 8 - Sound effects Pack 2.ogg-ad16e0c471196446a24d7f107aa32cef.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

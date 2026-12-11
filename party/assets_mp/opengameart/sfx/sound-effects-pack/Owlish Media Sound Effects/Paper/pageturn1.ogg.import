@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ulgm7uj2wx0w"
+path="res://.godot/imported/pageturn1.ogg-15d9fae6d24cbc447098f62bd74411f0.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Paper/pageturn1.ogg"
+dest_files=["res://.godot/imported/pageturn1.ogg-15d9fae6d24cbc447098f62bd74411f0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

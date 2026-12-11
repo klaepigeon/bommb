@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://yykfwhmijp87"
+path="res://.godot/imported/Lose 3 - Sound effects Pack 2.ogg-7e0aa7988baf12f59670419fe4965481.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Lose/OGG/Lose 3 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Lose 3 - Sound effects Pack 2.ogg-7e0aa7988baf12f59670419fe4965481.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

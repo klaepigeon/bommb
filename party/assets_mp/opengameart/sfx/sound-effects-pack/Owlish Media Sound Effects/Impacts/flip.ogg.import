@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b17fa8rlk1jbg"
+path="res://.godot/imported/flip.ogg-5c1b46de6ce84ac4686ebe9089d7c17b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/flip.ogg"
+dest_files=["res://.godot/imported/flip.ogg-5c1b46de6ce84ac4686ebe9089d7c17b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cw3isoncx4qe4"
+path="res://.godot/imported/Laser-weapon 1 - Sound effects Pack 2.ogg-f19754c6d4be75e898618594b0e6aca7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Laser-weapon/WAV/Laser-weapon 1 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Laser-weapon 1 - Sound effects Pack 2.ogg-f19754c6d4be75e898618594b0e6aca7.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ov3hmfuab4jv"
+path="res://.godot/imported/Lose 8 - Sound effects Pack 2.mp3-af33bf3e11a8393c7154351f269eb678.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Lose/MP3/Lose 8 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Lose 8 - Sound effects Pack 2.mp3-af33bf3e11a8393c7154351f269eb678.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

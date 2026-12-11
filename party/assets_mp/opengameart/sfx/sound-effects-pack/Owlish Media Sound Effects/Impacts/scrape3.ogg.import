@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cfq76vpwf2s2t"
+path="res://.godot/imported/scrape3.ogg-93ce6c58f9634d661279640947cd486f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/scrape3.ogg"
+dest_files=["res://.godot/imported/scrape3.ogg-93ce6c58f9634d661279640947cd486f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://btsnncgnpbv5f"
+path="res://.godot/imported/solo-clap.ogg-c5c74ca833a9ba1f04f626a27cab2055.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/solo-clap.ogg"
+dest_files=["res://.godot/imported/solo-clap.ogg-c5c74ca833a9ba1f04f626a27cab2055.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

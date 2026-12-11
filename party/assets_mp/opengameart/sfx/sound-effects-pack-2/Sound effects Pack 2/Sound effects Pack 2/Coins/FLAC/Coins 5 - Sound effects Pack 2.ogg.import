@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c46vojt760srd"
+path="res://.godot/imported/Coins 5 - Sound effects Pack 2.ogg-ab1ad9285506b6f953783c740d012639.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Coins/FLAC/Coins 5 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Coins 5 - Sound effects Pack 2.ogg-ab1ad9285506b6f953783c740d012639.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

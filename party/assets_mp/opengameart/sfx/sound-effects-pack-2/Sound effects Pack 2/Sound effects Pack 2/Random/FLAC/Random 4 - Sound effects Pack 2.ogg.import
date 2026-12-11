@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqa7wlal3ooem"
+path="res://.godot/imported/Random 4 - Sound effects Pack 2.ogg-974f88df76cb2e54f9e8a3cb5b2076d0.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Random/FLAC/Random 4 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Random 4 - Sound effects Pack 2.ogg-974f88df76cb2e54f9e8a3cb5b2076d0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

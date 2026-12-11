@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bn8i6q5onpt4n"
+path="res://.godot/imported/Laser-weapon 5 - Sound effects Pack 2.mp3-59ea526680af98f7818a012f13fc6c78.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Laser-weapon/MP3/Laser-weapon 5 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Laser-weapon 5 - Sound effects Pack 2.mp3-59ea526680af98f7818a012f13fc6c78.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

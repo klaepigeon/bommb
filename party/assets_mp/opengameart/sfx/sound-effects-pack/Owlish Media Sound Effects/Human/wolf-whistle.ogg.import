@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cnkrwmm2wwrrb"
+path="res://.godot/imported/wolf-whistle.ogg-c6ce643745644c5e88ab8f029c969033.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/wolf-whistle.ogg"
+dest_files=["res://.godot/imported/wolf-whistle.ogg-c6ce643745644c5e88ab8f029c969033.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

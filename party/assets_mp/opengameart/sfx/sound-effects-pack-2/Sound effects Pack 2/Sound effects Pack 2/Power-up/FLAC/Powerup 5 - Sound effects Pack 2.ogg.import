@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chfib6fmaoyod"
+path="res://.godot/imported/Powerup 5 - Sound effects Pack 2.ogg-ae0921340f29696deeb60ab4a10a2704.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Power-up/FLAC/Powerup 5 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Powerup 5 - Sound effects Pack 2.ogg-ae0921340f29696deeb60ab4a10a2704.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

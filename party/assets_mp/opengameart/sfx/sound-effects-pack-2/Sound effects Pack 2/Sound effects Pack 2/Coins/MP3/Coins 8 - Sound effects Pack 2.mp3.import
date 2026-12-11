@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://24s1s58rup8v"
+path="res://.godot/imported/Coins 8 - Sound effects Pack 2.mp3-0ceaa8ce7e7ee1ccddb20388a8a28c04.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Coins/MP3/Coins 8 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Coins 8 - Sound effects Pack 2.mp3-0ceaa8ce7e7ee1ccddb20388a8a28c04.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

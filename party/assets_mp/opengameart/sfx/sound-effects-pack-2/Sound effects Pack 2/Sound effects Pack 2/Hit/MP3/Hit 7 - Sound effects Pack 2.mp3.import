@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4i0w1taib2gl"
+path="res://.godot/imported/Hit 7 - Sound effects Pack 2.mp3-99f8e760bf84dd5d41a08b1324fc743e.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Hit/MP3/Hit 7 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Hit 7 - Sound effects Pack 2.mp3-99f8e760bf84dd5d41a08b1324fc743e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

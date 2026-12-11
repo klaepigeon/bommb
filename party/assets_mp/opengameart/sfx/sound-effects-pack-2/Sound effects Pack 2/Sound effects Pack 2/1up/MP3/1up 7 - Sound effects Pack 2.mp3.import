@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cpqb3hgmo03f3"
+path="res://.godot/imported/1up 7 - Sound effects Pack 2.mp3-03c4ffc04e99a969ca3f329081e2278a.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/1up/MP3/1up 7 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/1up 7 - Sound effects Pack 2.mp3-03c4ffc04e99a969ca3f329081e2278a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

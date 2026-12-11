@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://chi1x3c0kk3q0"
+path="res://.godot/imported/UI_026.ogg-bdbaba2b1e3bf020ac501f9b783b3477.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/UI/UI_026.ogg"
+dest_files=["res://.godot/imported/UI_026.ogg-bdbaba2b1e3bf020ac501f9b783b3477.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

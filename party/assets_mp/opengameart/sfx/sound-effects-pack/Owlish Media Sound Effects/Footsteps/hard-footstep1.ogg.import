@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://oclsdg0i8rmy"
+path="res://.godot/imported/hard-footstep1.ogg-d88f142ed88adc62caa6aa1fe743354e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/hard-footstep1.ogg"
+dest_files=["res://.godot/imported/hard-footstep1.ogg-d88f142ed88adc62caa6aa1fe743354e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://3dvseewwdue2"
+path="res://.godot/imported/roboticsmaster.ogg-a2d0fd3a7b1631dd03b029912ef2322e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Scifi/roboticsmaster.ogg"
+dest_files=["res://.godot/imported/roboticsmaster.ogg-a2d0fd3a7b1631dd03b029912ef2322e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

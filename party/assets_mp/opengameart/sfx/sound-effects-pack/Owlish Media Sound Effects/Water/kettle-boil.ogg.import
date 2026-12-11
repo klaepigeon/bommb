@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bgm1rn4fw8f0y"
+path="res://.godot/imported/kettle-boil.ogg-9206f3c2fed4da84e5a906f0d43e1c68.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Water/kettle-boil.ogg"
+dest_files=["res://.godot/imported/kettle-boil.ogg-9206f3c2fed4da84e5a906f0d43e1c68.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

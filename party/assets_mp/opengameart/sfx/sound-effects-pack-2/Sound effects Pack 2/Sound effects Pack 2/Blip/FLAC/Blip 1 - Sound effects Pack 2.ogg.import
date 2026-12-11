@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://csuasaokl61sr"
+path="res://.godot/imported/Blip 1 - Sound effects Pack 2.ogg-e17de237a1adf48ff01e2ac83275c207.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Blip/FLAC/Blip 1 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Blip 1 - Sound effects Pack 2.ogg-e17de237a1adf48ff01e2ac83275c207.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bpooxdqaapjo3"
+path="res://.godot/imported/Lose 5 - Sound effects Pack 2.mp3-04956c2db251564ea87821fa9b84c708.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Lose/MP3/Lose 5 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Lose 5 - Sound effects Pack 2.mp3-04956c2db251564ea87821fa9b84c708.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

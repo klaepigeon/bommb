@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cmxynjo7udlbq"
+path="res://.godot/imported/computer-pack-away.ogg-fe54a32a27173b9dfea38864feba3fcc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Misc Foley/computer-pack-away.ogg"
+dest_files=["res://.godot/imported/computer-pack-away.ogg-fe54a32a27173b9dfea38864feba3fcc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

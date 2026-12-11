@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://xac3v6028hbm"
+path="res://.godot/imported/clamour4.ogg-29a3f55568e9a231cfa69cdf15d04119.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/clamour4.ogg"
+dest_files=["res://.godot/imported/clamour4.ogg-29a3f55568e9a231cfa69cdf15d04119.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cb2jltutqbjwd"
+path="res://.godot/imported/Jump 6 - Sound effects Pack 2.ogg-86bc13ba7847b09a448370706f4c3aa6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Jump/OGG/Jump 6 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Jump 6 - Sound effects Pack 2.ogg-86bc13ba7847b09a448370706f4c3aa6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

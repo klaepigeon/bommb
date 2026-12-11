@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://j4l1nn5wips6"
+path="res://.godot/imported/crumples2.ogg-47ae03aa9614f4d207fbd5e5ae31181f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Paper/crumples2.ogg"
+dest_files=["res://.godot/imported/crumples2.ogg-47ae03aa9614f4d207fbd5e5ae31181f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

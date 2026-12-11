@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://6olh1ed5x7kg"
+path="res://.godot/imported/Phonering-otherend.ogg-47c51ed370cc7af8dd0a6bb238048b20.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Technology/Phonering-otherend.ogg"
+dest_files=["res://.godot/imported/Phonering-otherend.ogg-47c51ed370cc7af8dd0a6bb238048b20.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

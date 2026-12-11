@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqm7rpkv1buil"
+path="res://.godot/imported/1up 5 - Sound effects Pack 2.ogg-5b8059c0892366dc6a3d780bbe21a78d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/1up/OGG/1up 5 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/1up 5 - Sound effects Pack 2.ogg-5b8059c0892366dc6a3d780bbe21a78d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

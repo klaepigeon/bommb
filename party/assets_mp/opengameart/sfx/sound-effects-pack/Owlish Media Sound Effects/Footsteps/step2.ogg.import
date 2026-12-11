@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://vdcwds0f0imq"
+path="res://.godot/imported/step2.ogg-fa50970a9ae07c7fc0915040d1d4d316.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/step2.ogg"
+dest_files=["res://.godot/imported/step2.ogg-fa50970a9ae07c7fc0915040d1d4d316.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

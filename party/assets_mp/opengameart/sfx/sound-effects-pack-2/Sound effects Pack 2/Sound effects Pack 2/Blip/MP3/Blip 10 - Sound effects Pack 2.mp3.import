@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://0kdo4i4wypm6"
+path="res://.godot/imported/Blip 10 - Sound effects Pack 2.mp3-c5ebb882132b1c627ddf35f362140939.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Blip/MP3/Blip 10 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Blip 10 - Sound effects Pack 2.mp3-c5ebb882132b1c627ddf35f362140939.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

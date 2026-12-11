@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://byobt7uj6tjvl"
+path="res://.godot/imported/Explosion 2 - Sound effects Pack 2.mp3-2942fd81780303786887345b24290f1a.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Explosions/MP3/Explosion 2 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Explosion 2 - Sound effects Pack 2.mp3-2942fd81780303786887345b24290f1a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

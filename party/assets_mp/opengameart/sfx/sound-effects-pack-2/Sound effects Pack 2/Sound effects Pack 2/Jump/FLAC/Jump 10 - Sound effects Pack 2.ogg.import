@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://1edp5td1lugl"
+path="res://.godot/imported/Jump 10 - Sound effects Pack 2.ogg-3e665318535c2762dbb42c2bee2b6918.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Jump/FLAC/Jump 10 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Jump 10 - Sound effects Pack 2.ogg-3e665318535c2762dbb42c2bee2b6918.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

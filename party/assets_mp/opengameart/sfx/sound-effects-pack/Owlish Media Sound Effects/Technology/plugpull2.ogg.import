@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cb0n25phg47oc"
+path="res://.godot/imported/plugpull2.ogg-6900971f621388da899a9a21528df6a6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Technology/plugpull2.ogg"
+dest_files=["res://.godot/imported/plugpull2.ogg-6900971f621388da899a9a21528df6a6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

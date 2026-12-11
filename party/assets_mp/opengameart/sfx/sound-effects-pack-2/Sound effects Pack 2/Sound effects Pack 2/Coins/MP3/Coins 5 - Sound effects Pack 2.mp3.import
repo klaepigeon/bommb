@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cmm5kwlw3ewme"
+path="res://.godot/imported/Coins 5 - Sound effects Pack 2.mp3-5dcce21001d9da78b70c776c0bfb3523.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Coins/MP3/Coins 5 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Coins 5 - Sound effects Pack 2.mp3-5dcce21001d9da78b70c776c0bfb3523.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

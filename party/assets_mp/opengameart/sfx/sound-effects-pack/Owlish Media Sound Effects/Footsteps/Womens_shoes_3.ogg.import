@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://co6dqtrt76gft"
+path="res://.godot/imported/Womens_shoes_3.ogg-9f4a21d8f4a4531273b6207f2b0ebb09.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/Womens_shoes_3.ogg"
+dest_files=["res://.godot/imported/Womens_shoes_3.ogg-9f4a21d8f4a4531273b6207f2b0ebb09.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

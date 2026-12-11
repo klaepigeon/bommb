@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://crkp1cm1tvdp7"
+path="res://.godot/imported/Explosion 8 - Sound effects Pack 2.ogg-8e90097b57e9c93025188a0f2cecf2ec.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Explosions/OGG/Explosion 8 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Explosion 8 - Sound effects Pack 2.ogg-8e90097b57e9c93025188a0f2cecf2ec.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

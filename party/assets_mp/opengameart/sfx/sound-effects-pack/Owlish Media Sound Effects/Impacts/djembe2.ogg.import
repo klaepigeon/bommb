@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://v3nylioilnkq"
+path="res://.godot/imported/djembe2.ogg-0738292eeb6a66f1063c3593d1fb83d9.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/djembe2.ogg"
+dest_files=["res://.godot/imported/djembe2.ogg-0738292eeb6a66f1063c3593d1fb83d9.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bc4y8trlehsck"
+path="res://.godot/imported/gulp1.ogg-2fee6e80bda83d5f11d38be89c82a244.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Impacts/gulp1.ogg"
+dest_files=["res://.godot/imported/gulp1.ogg-2fee6e80bda83d5f11d38be89c82a244.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

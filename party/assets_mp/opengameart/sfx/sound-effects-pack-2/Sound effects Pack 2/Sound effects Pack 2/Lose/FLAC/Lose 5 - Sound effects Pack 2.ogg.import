@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cjle2xb7lmtls"
+path="res://.godot/imported/Lose 5 - Sound effects Pack 2.ogg-955f0b42f908c96f3e353b2c8a54235c.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Lose/FLAC/Lose 5 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Lose 5 - Sound effects Pack 2.ogg-955f0b42f908c96f3e353b2c8a54235c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

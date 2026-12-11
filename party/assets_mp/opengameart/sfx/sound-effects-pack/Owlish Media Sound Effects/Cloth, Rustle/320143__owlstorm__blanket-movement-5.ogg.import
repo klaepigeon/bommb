@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bn5lyk3mhca15"
+path="res://.godot/imported/320143__owlstorm__blanket-movement-5.ogg-387b4d6ba65d4f610aaaa50beb75ab19.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Cloth, Rustle/320143__owlstorm__blanket-movement-5.ogg"
+dest_files=["res://.godot/imported/320143__owlstorm__blanket-movement-5.ogg-387b4d6ba65d4f610aaaa50beb75ab19.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

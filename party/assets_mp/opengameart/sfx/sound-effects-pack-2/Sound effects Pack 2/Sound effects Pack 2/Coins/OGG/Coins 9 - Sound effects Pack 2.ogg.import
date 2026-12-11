@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://u3rdqii47c1c"
+path="res://.godot/imported/Coins 9 - Sound effects Pack 2.ogg-08e12ecd0d6fa24273e11a1cd3206eba.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Coins/OGG/Coins 9 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Coins 9 - Sound effects Pack 2.ogg-08e12ecd0d6fa24273e11a1cd3206eba.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

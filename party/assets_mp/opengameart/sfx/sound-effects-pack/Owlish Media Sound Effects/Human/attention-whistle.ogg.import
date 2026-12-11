@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cgr3a8us6a4cl"
+path="res://.godot/imported/attention-whistle.ogg-783812dbfbc7dea26b21d40f0c6d8e03.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/attention-whistle.ogg"
+dest_files=["res://.godot/imported/attention-whistle.ogg-783812dbfbc7dea26b21d40f0c6d8e03.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

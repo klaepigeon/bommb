@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ns55doa6ru7x"
+path="res://.godot/imported/click-finger-snap.ogg-52c8a53e0cf0a2578b9c08e38c5a9efd.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/click-finger-snap.ogg"
+dest_files=["res://.godot/imported/click-finger-snap.ogg-52c8a53e0cf0a2578b9c08e38c5a9efd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

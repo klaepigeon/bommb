@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://khyr7dpj0fu6"
+path="res://.godot/imported/siren.ogg-425da7aa1f1f6ba09b3de003a65e5341.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Scifi/siren.ogg"
+dest_files=["res://.godot/imported/siren.ogg-425da7aa1f1f6ba09b3de003a65e5341.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bm8dgldmrq8th"
+path="res://.godot/imported/Teleport 2 - Sound effects Pack 2.mp3-a5f0a08860036c9a4f31104fe937acf5.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Teleport/MP3/Teleport 2 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Teleport 2 - Sound effects Pack 2.mp3-a5f0a08860036c9a4f31104fe937acf5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

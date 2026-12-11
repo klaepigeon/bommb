@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bm8dva7i0oehv"
+path="res://.godot/imported/BLEEPINGCOMPUTER2.ogg-e319dddae35316ee21658b3531596d0b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Technology/BLEEPINGCOMPUTER2.ogg"
+dest_files=["res://.godot/imported/BLEEPINGCOMPUTER2.ogg-e319dddae35316ee21658b3531596d0b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

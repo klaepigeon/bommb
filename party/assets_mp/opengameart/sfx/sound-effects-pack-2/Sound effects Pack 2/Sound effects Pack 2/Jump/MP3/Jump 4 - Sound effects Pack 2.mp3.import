@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://db4p6wxnjqkkd"
+path="res://.godot/imported/Jump 4 - Sound effects Pack 2.mp3-554d294cb4af6695b83fb35ec3de5d48.mp3str"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Jump/MP3/Jump 4 - Sound effects Pack 2.mp3"
+dest_files=["res://.godot/imported/Jump 4 - Sound effects Pack 2.mp3-554d294cb4af6695b83fb35ec3de5d48.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

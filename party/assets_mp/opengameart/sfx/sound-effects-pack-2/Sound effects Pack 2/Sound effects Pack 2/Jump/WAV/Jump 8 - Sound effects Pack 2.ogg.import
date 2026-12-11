@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://coj2u2mxo3pqn"
+path="res://.godot/imported/Jump 8 - Sound effects Pack 2.ogg-bb7c6e5e82fd0732f9bfae48a67a1ad5.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Jump/WAV/Jump 8 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Jump 8 - Sound effects Pack 2.ogg-bb7c6e5e82fd0732f9bfae48a67a1ad5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

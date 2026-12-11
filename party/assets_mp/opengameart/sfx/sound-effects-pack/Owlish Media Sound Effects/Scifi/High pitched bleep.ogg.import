@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bm71ovci6yuby"
+path="res://.godot/imported/High pitched bleep.ogg-9c467fb463292df7e1343ee552609466.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Scifi/High pitched bleep.ogg"
+dest_files=["res://.godot/imported/High pitched bleep.ogg-9c467fb463292df7e1343ee552609466.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

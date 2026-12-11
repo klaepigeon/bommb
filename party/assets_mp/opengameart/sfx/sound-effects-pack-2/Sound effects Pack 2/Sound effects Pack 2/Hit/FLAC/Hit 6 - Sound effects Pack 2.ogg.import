@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bi3udycdg87c0"
+path="res://.godot/imported/Hit 6 - Sound effects Pack 2.ogg-35794a664252d63fd71adf4469461a75.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack-2/Sound effects Pack 2/Sound effects Pack 2/Hit/FLAC/Hit 6 - Sound effects Pack 2.ogg"
+dest_files=["res://.godot/imported/Hit 6 - Sound effects Pack 2.ogg-35794a664252d63fd71adf4469461a75.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

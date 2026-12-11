@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://celknmohlikcu"
+path="res://.godot/imported/heel-reverb2.ogg-396c5329b9754c753ae4470f3f1394ab.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Footsteps/heel-reverb2.ogg"
+dest_files=["res://.godot/imported/heel-reverb2.ogg-396c5329b9754c753ae4470f3f1394ab.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

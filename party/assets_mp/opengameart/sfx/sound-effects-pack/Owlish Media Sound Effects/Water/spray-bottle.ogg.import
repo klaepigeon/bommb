@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b3fvjqnln34po"
+path="res://.godot/imported/spray-bottle.ogg-0f0cda73fb2b1f5c2de6e16a87d804df.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Water/spray-bottle.ogg"
+dest_files=["res://.godot/imported/spray-bottle.ogg-0f0cda73fb2b1f5c2de6e16a87d804df.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

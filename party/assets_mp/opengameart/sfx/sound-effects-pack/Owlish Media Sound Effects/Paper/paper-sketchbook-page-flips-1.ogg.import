@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cyc0yswuahj2k"
+path="res://.godot/imported/paper-sketchbook-page-flips-1.ogg-b1e4e9981654d7da3e2287bf9631f707.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Paper/paper-sketchbook-page-flips-1.ogg"
+dest_files=["res://.godot/imported/paper-sketchbook-page-flips-1.ogg-b1e4e9981654d7da3e2287bf9631f707.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

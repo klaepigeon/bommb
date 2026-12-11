@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://x0oacep78qh2"
+path="res://.godot/imported/mouse-clicks-scrolls.ogg-85df8ef34693c529d9d3ada43e95f777.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Technology/mouse-clicks-scrolls.ogg"
+dest_files=["res://.godot/imported/mouse-clicks-scrolls.ogg-85df8ef34693c529d9d3ada43e95f777.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

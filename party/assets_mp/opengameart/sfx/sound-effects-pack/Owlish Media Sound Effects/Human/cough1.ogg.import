@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bilr3qkv1y0np"
+path="res://.godot/imported/cough1.ogg-8b75322006d1a7f092d6c56db072b1d0.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets_mp/opengameart/sfx/sound-effects-pack/Owlish Media Sound Effects/Human/cough1.ogg"
+dest_files=["res://.godot/imported/cough1.ogg-8b75322006d1a7f092d6c56db072b1d0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
