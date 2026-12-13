@@ -1,0 +1,724 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://plugins/boards/Murderland/board.gd" id="1"]
+[ext_resource type="PackedScene" path="res://common/scenes/board_logic/player_board/player_board.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://common/scenes/board_logic/controller/controller.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://common/scenes/board_logic/node/node.tscn" id="4"]
+
+[node name="Board" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Player1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.574, 0.25, 28.439)
+
+[node name="Player2" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.324, 0.25, 29.189)
+
+[node name="Player3" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.574, 0.25, 29.939)
+
+[node name="Player4" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.824, 0.25, 29.189)
+
+[node name="Controller" parent="." instance=ExtResource("3")]
+COOKIES_FOR_CAKE = 20
+start_node = NodePath("../Nodes/S000")
+
+[node name="Nodes" type="Node3D" parent="."]
+
+[node name="S000" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.574, 0, 29.189)
+next = Array[NodePath]([NodePath("../S001")])
+prev = Array[NodePath]([NodePath("../S076")])
+
+[node name="S001" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.368, 0, 26.510)
+next = Array[NodePath]([NodePath("../S002")])
+prev = Array[NodePath]([NodePath("../S000"), NodePath("../S112")])
+
+[node name="S002" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.858, 0, 22.615)
+type = 6
+next = Array[NodePath]([NodePath("../S003")])
+prev = Array[NodePath]([NodePath("../S001")])
+
+[node name="S003" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.128, 0, 18.734)
+potential_cake = true
+next = Array[NodePath]([NodePath("../S004")])
+prev = Array[NodePath]([NodePath("../S002")])
+
+[node name="S004" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.966, 0, 14.926)
+type = 4
+next = Array[NodePath]([NodePath("../S005"), NodePath("../S077")])
+prev = Array[NodePath]([NodePath("../S003")])
+
+[node name="S005" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.003, 0, 11.686)
+type = 2
+next = Array[NodePath]([NodePath("../S006")])
+prev = Array[NodePath]([NodePath("../S004")])
+
+[node name="S006" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.930, 0, 11.340)
+type = 2
+next = Array[NodePath]([NodePath("../S007")])
+prev = Array[NodePath]([NodePath("../S005")])
+
+[node name="S007" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.981, 0, 11.326)
+next = Array[NodePath]([NodePath("../S008")])
+prev = Array[NodePath]([NodePath("../S006")])
+
+[node name="S008" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.936, 0, 11.153)
+type = 3
+next = Array[NodePath]([NodePath("../S009")])
+prev = Array[NodePath]([NodePath("../S007")])
+
+[node name="S009" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.786, 0, 10.656)
+next = Array[NodePath]([NodePath("../S010")])
+prev = Array[NodePath]([NodePath("../S008"), NodePath("../S079")])
+
+[node name="S010" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.549, 0, 9.504)
+type = 1
+next = Array[NodePath]([NodePath("../S011")])
+prev = Array[NodePath]([NodePath("../S009")])
+
+[node name="S011" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.093, 0, 6.674)
+next = Array[NodePath]([NodePath("../S012"), NodePath("../S113")])
+prev = Array[NodePath]([NodePath("../S010")])
+
+[node name="S012" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.134, 0, 3.355)
+type = 2
+next = Array[NodePath]([NodePath("../S013"), NodePath("../S080")])
+prev = Array[NodePath]([NodePath("../S011")])
+
+[node name="S013" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.822, 0, 1.238)
+next = Array[NodePath]([NodePath("../S014")])
+prev = Array[NodePath]([NodePath("../S012")])
+
+[node name="S014" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.232, 0, -0.346)
+type = 2
+potential_cake = true
+next = Array[NodePath]([NodePath("../S015")])
+prev = Array[NodePath]([NodePath("../S013")])
+
+[node name="S015" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.488, 0, -1.699)
+type = 2
+next = Array[NodePath]([NodePath("../S016")])
+prev = Array[NodePath]([NodePath("../S014")])
+
+[node name="S016" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.773, 0, -3.118)
+type = 3
+next = Array[NodePath]([NodePath("../S017")])
+prev = Array[NodePath]([NodePath("../S015")])
+
+[node name="S017" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.178, 0, -6.163)
+type = 1
+next = Array[NodePath]([NodePath("../S018")])
+prev = Array[NodePath]([NodePath("../S016"), NodePath("../S083")])
+
+[node name="S018" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.077, 0, -8.892)
+next = Array[NodePath]([NodePath("../S019")])
+prev = Array[NodePath]([NodePath("../S017")])
+
+[node name="S019" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.909, 0, -11.657)
+type = 2
+next = Array[NodePath]([NodePath("../S020"), NodePath("../S084")])
+prev = Array[NodePath]([NodePath("../S018")])
+
+[node name="S020" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.270, 0, -14.746)
+next = Array[NodePath]([NodePath("../S021")])
+prev = Array[NodePath]([NodePath("../S019")])
+
+[node name="S021" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.230, 0, -18.511)
+type = 3
+next = Array[NodePath]([NodePath("../S022")])
+prev = Array[NodePath]([NodePath("../S020"), NodePath("../S085")])
+
+[node name="S022" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.533, 0, -21.146)
+next = Array[NodePath]([NodePath("../S023")])
+prev = Array[NodePath]([NodePath("../S021")])
+
+[node name="S023" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.578, 0, -21.557)
+type = 6
+next = Array[NodePath]([NodePath("../S024")])
+prev = Array[NodePath]([NodePath("../S022")])
+
+[node name="S024" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.709, 0, -21.053)
+type = 2
+next = Array[NodePath]([NodePath("../S025"), NodePath("../S086"), NodePath("../S089")])
+prev = Array[NodePath]([NodePath("../S023")])
+
+[node name="S025" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.840, 0, -20.074)
+potential_cake = true
+next = Array[NodePath]([NodePath("../S026")])
+prev = Array[NodePath]([NodePath("../S024")])
+
+[node name="S026" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.096, 0, -18.842)
+type = 1
+next = Array[NodePath]([NodePath("../S027")])
+prev = Array[NodePath]([NodePath("../S025")])
+
+[node name="S027" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.333, 0, -17.633)
+type = 3
+next = Array[NodePath]([NodePath("../S028")])
+prev = Array[NodePath]([NodePath("../S026")])
+
+[node name="S028" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.685, 0, -18.331)
+type = 2
+next = Array[NodePath]([NodePath("../S029")])
+prev = Array[NodePath]([NodePath("../S027")])
+
+[node name="S029" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.216, 0, -21.967)
+type = 2
+next = Array[NodePath]([NodePath("../S030")])
+prev = Array[NodePath]([NodePath("../S028"), NodePath("../S088")])
+
+[node name="S030" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.843, 0, -25.704)
+type = 2
+next = Array[NodePath]([NodePath("../S031")])
+prev = Array[NodePath]([NodePath("../S029")])
+
+[node name="S031" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.846, 0, -29.102)
+next = Array[NodePath]([NodePath("../S032")])
+prev = Array[NodePath]([NodePath("../S030"), NodePath("../S090")])
+
+[node name="S032" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.861, 0, -31.680)
+type = 5
+next = Array[NodePath]([NodePath("../S033")])
+prev = Array[NodePath]([NodePath("../S031")])
+
+[node name="S033" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.970, 0, -32.321)
+next = Array[NodePath]([NodePath("../S034")])
+prev = Array[NodePath]([NodePath("../S032")])
+
+[node name="S034" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.474, 0, -30.564)
+type = 2
+next = Array[NodePath]([NodePath("../S035"), NodePath("../S091"), NodePath("../S094")])
+prev = Array[NodePath]([NodePath("../S033")])
+
+[node name="S035" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.922, 0, -27.518)
+next = Array[NodePath]([NodePath("../S036")])
+prev = Array[NodePath]([NodePath("../S034")])
+
+[node name="S036" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.573, 0, -23.875)
+type = 2
+potential_cake = true
+next = Array[NodePath]([NodePath("../S037")])
+prev = Array[NodePath]([NodePath("../S035")])
+
+[node name="S037" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.802, 0, -20.174)
+type = 2
+next = Array[NodePath]([NodePath("../S038")])
+prev = Array[NodePath]([NodePath("../S036")])
+
+[node name="S038" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.288, 0, -17.395)
+type = 1
+next = Array[NodePath]([NodePath("../S039")])
+prev = Array[NodePath]([NodePath("../S037"), NodePath("../S093")])
+
+[node name="S039" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.166, 0, -18.187)
+type = 2
+next = Array[NodePath]([NodePath("../S040")])
+prev = Array[NodePath]([NodePath("../S038")])
+
+[node name="S040" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.939, 0, -19.469)
+next = Array[NodePath]([NodePath("../S041")])
+prev = Array[NodePath]([NodePath("../S039")])
+
+[node name="S041" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.702, 0, -20.592)
+type = 5
+next = Array[NodePath]([NodePath("../S042")])
+prev = Array[NodePath]([NodePath("../S040"), NodePath("../S095")])
+
+[node name="S042" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.571, 0, -21.370)
+next = Array[NodePath]([NodePath("../S043")])
+prev = Array[NodePath]([NodePath("../S041")])
+
+[node name="S043" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.584, 0, -21.521)
+type = 2
+next = Array[NodePath]([NodePath("../S044")])
+prev = Array[NodePath]([NodePath("../S042")])
+
+[node name="S044" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.203, 0, -20.268)
+next = Array[NodePath]([NodePath("../S045")])
+prev = Array[NodePath]([NodePath("../S043")])
+
+[node name="S045" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.096, 0, -16.639)
+type = 2
+next = Array[NodePath]([NodePath("../S046")])
+prev = Array[NodePath]([NodePath("../S044")])
+
+[node name="S046" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.186, 0, -13.162)
+type = 2
+next = Array[NodePath]([NodePath("../S047")])
+prev = Array[NodePath]([NodePath("../S045")])
+
+[node name="S047" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.507, 0, -10.224)
+type = 2
+next = Array[NodePath]([NodePath("../S048")])
+prev = Array[NodePath]([NodePath("../S046")])
+
+[node name="S048" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.579, 0, -7.546)
+type = 2
+next = Array[NodePath]([NodePath("../S049"), NodePath("../S096")])
+prev = Array[NodePath]([NodePath("../S047")])
+
+[node name="S049" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.362, 0, -4.457)
+type = 5
+next = Array[NodePath]([NodePath("../S050")])
+prev = Array[NodePath]([NodePath("../S048")])
+
+[node name="S050" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.616, 0, -2.354)
+type = 4
+next = Array[NodePath]([NodePath("../S051")])
+prev = Array[NodePath]([NodePath("../S049")])
+
+[node name="S051" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.302, 0, -1.066)
+next = Array[NodePath]([NodePath("../S052")])
+prev = Array[NodePath]([NodePath("../S050")])
+
+[node name="S052" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.056, 0, 0.403)
+type = 1
+next = Array[NodePath]([NodePath("../S053")])
+prev = Array[NodePath]([NodePath("../S051"), NodePath("../S098")])
+
+[node name="S053" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.502, 0, 2.182)
+type = 3
+next = Array[NodePath]([NodePath("../S054")])
+prev = Array[NodePath]([NodePath("../S052")])
+
+[node name="S054" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.478, 0, 4.781)
+next = Array[NodePath]([NodePath("../S055")])
+prev = Array[NodePath]([NodePath("../S053")])
+
+[node name="S055" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.238, 0, 8.374)
+next = Array[NodePath]([NodePath("../S056")])
+prev = Array[NodePath]([NodePath("../S054"), NodePath("../S121")])
+
+[node name="S056" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.782, 0, 10.174)
+type = 2
+next = Array[NodePath]([NodePath("../S057"), NodePath("../S099")])
+prev = Array[NodePath]([NodePath("../S055")])
+
+[node name="S057" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.914, 0, 10.951)
+next = Array[NodePath]([NodePath("../S058")])
+prev = Array[NodePath]([NodePath("../S056")])
+
+[node name="S058" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.949, 0, 11.275)
+type = 5
+next = Array[NodePath]([NodePath("../S059")])
+prev = Array[NodePath]([NodePath("../S057")])
+
+[node name="S059" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.022, 0, 11.340)
+type = 6
+next = Array[NodePath]([NodePath("../S060")])
+prev = Array[NodePath]([NodePath("../S058")])
+
+[node name="S060" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.010, 0, 11.390)
+type = 2
+next = Array[NodePath]([NodePath("../S061"), NodePath("../S103")])
+prev = Array[NodePath]([NodePath("../S059")])
+
+[node name="S061" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.726, 0, 12.946)
+type = 5
+next = Array[NodePath]([NodePath("../S062")])
+prev = Array[NodePath]([NodePath("../S060")])
+
+[node name="S062" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.542, 0, 16.826)
+type = 2
+next = Array[NodePath]([NodePath("../S063")])
+prev = Array[NodePath]([NodePath("../S061"), NodePath("../S102")])
+
+[node name="S063" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.579, 0, 20.614)
+type = 2
+next = Array[NodePath]([NodePath("../S064")])
+prev = Array[NodePath]([NodePath("../S062")])
+
+[node name="S064" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.838, 0, 24.523)
+next = Array[NodePath]([NodePath("../S065")])
+prev = Array[NodePath]([NodePath("../S063"), NodePath("../S105")])
+
+[node name="S065" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.312, 0, 28.116)
+type = 5
+next = Array[NodePath]([NodePath("../S066")])
+prev = Array[NodePath]([NodePath("../S064")])
+
+[node name="S066" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.722, 0, 29.498)
+next = Array[NodePath]([NodePath("../S067")])
+prev = Array[NodePath]([NodePath("../S065")])
+
+[node name="S067" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.853, 0, 28.728)
+type = 2
+next = Array[NodePath]([NodePath("../S068")])
+prev = Array[NodePath]([NodePath("../S066")])
+
+[node name="S068" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.330, 0, 26.906)
+next = Array[NodePath]([NodePath("../S069"), NodePath("../S106")])
+prev = Array[NodePath]([NodePath("../S067")])
+
+[node name="S069" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.152, 0, 24.566)
+type = 3
+potential_cake = true
+next = Array[NodePath]([NodePath("../S070")])
+prev = Array[NodePath]([NodePath("../S068")])
+
+[node name="S070" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.166, 0, 21.938)
+type = 2
+next = Array[NodePath]([NodePath("../S071")])
+prev = Array[NodePath]([NodePath("../S069")])
+
+[node name="S071" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.998, 0, 19.642)
+type = 2
+next = Array[NodePath]([NodePath("../S072")])
+prev = Array[NodePath]([NodePath("../S070")])
+
+[node name="S072" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.611, 0, 20.614)
+type = 6
+next = Array[NodePath]([NodePath("../S073")])
+prev = Array[NodePath]([NodePath("../S071")])
+
+[node name="S073" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.635, 0, 23.263)
+type = 2
+next = Array[NodePath]([NodePath("../S074")])
+prev = Array[NodePath]([NodePath("../S072")])
+
+[node name="S074" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.650, 0, 25.740)
+next = Array[NodePath]([NodePath("../S075")])
+prev = Array[NodePath]([NodePath("../S073"), NodePath("../S109")])
+
+[node name="S075" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.990, 0, 27.878)
+type = 4
+next = Array[NodePath]([NodePath("../S076"), NodePath("../S110")])
+prev = Array[NodePath]([NodePath("../S074")])
+
+[node name="S076" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.677, 0, 29.282)
+next = Array[NodePath]([NodePath("../S000")])
+prev = Array[NodePath]([NodePath("../S075")])
+
+[node name="S077" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.750, 0, 10.642)
+type = 3
+next = Array[NodePath]([NodePath("../S078")])
+prev = Array[NodePath]([NodePath("../S004")])
+
+[node name="S078" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.443, 0, 7.135)
+type = 2
+next = Array[NodePath]([NodePath("../S079")])
+prev = Array[NodePath]([NodePath("../S077")])
+
+[node name="S079" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.085, 0, 6.948)
+next = Array[NodePath]([NodePath("../S009")])
+prev = Array[NodePath]([NodePath("../S078")])
+
+[node name="S080" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.160, 0, -1.224)
+next = Array[NodePath]([NodePath("../S081")])
+prev = Array[NodePath]([NodePath("../S012")])
+
+[node name="S081" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.123, 0, -6.120)
+type = 6
+next = Array[NodePath]([NodePath("../S082")])
+prev = Array[NodePath]([NodePath("../S080")])
+
+[node name="S082" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.400, 0, -4.471)
+next = Array[NodePath]([NodePath("../S083")])
+prev = Array[NodePath]([NodePath("../S081")])
+
+[node name="S083" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.629, 0, -5.983)
+type = 2
+next = Array[NodePath]([NodePath("../S017")])
+prev = Array[NodePath]([NodePath("../S082")])
+
+[node name="S084" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.830, 0, -13.255)
+type = 5
+next = Array[NodePath]([NodePath("../S085")])
+prev = Array[NodePath]([NodePath("../S019")])
+
+[node name="S085" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.046, 0, -16.862)
+type = 3
+next = Array[NodePath]([NodePath("../S021")])
+prev = Array[NodePath]([NodePath("../S084")])
+
+[node name="S086" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.675, 0, -15.394)
+type = 2
+next = Array[NodePath]([NodePath("../S087")])
+prev = Array[NodePath]([NodePath("../S024")])
+
+[node name="S087" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.299, 0, -13.608)
+potential_cake = true
+next = Array[NodePath]([NodePath("../S088")])
+prev = Array[NodePath]([NodePath("../S086")])
+
+[node name="S088" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.338, 0, -13.982)
+type = 2
+next = Array[NodePath]([NodePath("../S029")])
+prev = Array[NodePath]([NodePath("../S087")])
+
+[node name="S089" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.200, 0, -24.386)
+next = Array[NodePath]([NodePath("../S090")])
+prev = Array[NodePath]([NodePath("../S024")])
+
+[node name="S090" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.768, 0, -26.950)
+type = 6
+next = Array[NodePath]([NodePath("../S031")])
+prev = Array[NodePath]([NodePath("../S089")])
+
+[node name="S091" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.419, 0, -25.459)
+next = Array[NodePath]([NodePath("../S092")])
+prev = Array[NodePath]([NodePath("../S034")])
+
+[node name="S092" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.483, 0, -20.700)
+type = 3
+next = Array[NodePath]([NodePath("../S093")])
+prev = Array[NodePath]([NodePath("../S091")])
+
+[node name="S093" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.037, 0, -16.178)
+next = Array[NodePath]([NodePath("../S038")])
+prev = Array[NodePath]([NodePath("../S092")])
+
+[node name="S094" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.808, 0, -27.886)
+type = 6
+next = Array[NodePath]([NodePath("../S095")])
+prev = Array[NodePath]([NodePath("../S034")])
+
+[node name="S095" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.760, 0, -24.242)
+next = Array[NodePath]([NodePath("../S041")])
+prev = Array[NodePath]([NodePath("../S094")])
+
+[node name="S096" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186, 0, -4.529)
+type = 5
+next = Array[NodePath]([NodePath("../S097")])
+prev = Array[NodePath]([NodePath("../S048")])
+
+[node name="S097" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.334, 0, 0.367)
+type = 4
+next = Array[NodePath]([NodePath("../S098")])
+prev = Array[NodePath]([NodePath("../S096")])
+
+[node name="S098" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.826, 0, 2.462)
+next = Array[NodePath]([NodePath("../S052")])
+prev = Array[NodePath]([NodePath("../S097")])
+
+[node name="S099" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.123, 0, 7.265)
+type = 6
+next = Array[NodePath]([NodePath("../S100")])
+prev = Array[NodePath]([NodePath("../S056")])
+
+[node name="S100" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.694, 0, 7.099)
+type = 2
+next = Array[NodePath]([NodePath("../S101")])
+prev = Array[NodePath]([NodePath("../S099")])
+
+[node name="S101" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.992, 0, 10.260)
+type = 3
+next = Array[NodePath]([NodePath("../S102")])
+prev = Array[NodePath]([NodePath("../S100")])
+
+[node name="S102" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.512, 0, 15.415)
+type = 6
+next = Array[NodePath]([NodePath("../S062")])
+prev = Array[NodePath]([NodePath("../S101")])
+
+[node name="S103" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.458, 0, 15.998)
+type = 2
+next = Array[NodePath]([NodePath("../S104")])
+prev = Array[NodePath]([NodePath("../S060")])
+
+[node name="S104" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.165, 0, 20.210)
+type = 2
+next = Array[NodePath]([NodePath("../S105")])
+prev = Array[NodePath]([NodePath("../S103")])
+
+[node name="S105" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.821, 0, 25.034)
+next = Array[NodePath]([NodePath("../S064")])
+prev = Array[NodePath]([NodePath("../S104")])
+
+[node name="S106" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.947, 0, 20.153)
+type = 6
+next = Array[NodePath]([NodePath("../S107")])
+prev = Array[NodePath]([NodePath("../S068")])
+
+[node name="S107" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.320, 0, 16.214)
+type = 6
+next = Array[NodePath]([NodePath("../S108")])
+prev = Array[NodePath]([NodePath("../S106")])
+
+[node name="S108" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.285, 0, 15.840)
+type = 3
+next = Array[NodePath]([NodePath("../S109")])
+prev = Array[NodePath]([NodePath("../S107")])
+
+[node name="S109" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.430, 0, 18.950)
+next = Array[NodePath]([NodePath("../S074")])
+prev = Array[NodePath]([NodePath("../S108")])
+
+[node name="S110" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.346, 0, 32.400)
+next = Array[NodePath]([NodePath("../S111")])
+prev = Array[NodePath]([NodePath("../S075")])
+
+[node name="S111" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.048, 0, 32.400)
+type = 2
+next = Array[NodePath]([NodePath("../S112")])
+prev = Array[NodePath]([NodePath("../S110")])
+
+[node name="S112" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.501, 0, 31.788)
+next = Array[NodePath]([NodePath("../S001")])
+prev = Array[NodePath]([NodePath("../S111")])
+
+[node name="S113" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.818, 0, 5.371)
+next = Array[NodePath]([NodePath("../S114")])
+prev = Array[NodePath]([NodePath("../S011")])
+
+[node name="S114" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.062, 0, 4.126)
+type = 2
+next = Array[NodePath]([NodePath("../S115")])
+prev = Array[NodePath]([NodePath("../S113")])
+
+[node name="S115" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.846, 0, 5.774)
+type = 2
+next = Array[NodePath]([NodePath("../S116")])
+prev = Array[NodePath]([NodePath("../S114")])
+
+[node name="S116" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.851, 0, 9.302)
+next = Array[NodePath]([NodePath("../S117")])
+prev = Array[NodePath]([NodePath("../S115")])
+
+[node name="S117" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.710, 0, 11.959)
+type = 6
+next = Array[NodePath]([NodePath("../S118")])
+prev = Array[NodePath]([NodePath("../S116")])
+
+[node name="S118" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.389, 0, 8.921)
+next = Array[NodePath]([NodePath("../S119")])
+prev = Array[NodePath]([NodePath("../S117")])
+
+[node name="S119" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.866, 0, 5.594)
+type = 2
+next = Array[NodePath]([NodePath("../S120")])
+prev = Array[NodePath]([NodePath("../S118")])
+
+[node name="S120" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.803, 0, 5.227)
+type = 2
+next = Array[NodePath]([NodePath("../S121")])
+prev = Array[NodePath]([NodePath("../S119")])
+
+[node name="S121" parent="Nodes" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.722, 0, 5.890)
+next = Array[NodePath]([NodePath("../S055")])
+prev = Array[NodePath]([NodePath("../S120")])
+
+[connection signal="trigger_event" from="Controller" to="." method="handle_event"]

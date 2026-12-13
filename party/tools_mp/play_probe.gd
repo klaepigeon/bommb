@@ -3,7 +3,7 @@ extends Node
 ## screenshots the board and whatever comes next. -- --out=DIR --secs=90
 var out := "user://play_probe"
 const CHARACTER := "Ham"
-const BOARD := "KDEValley"
+const BOARD := "Murderland"
 
 func _ready() -> void:
 	var secs := 90.0
@@ -29,6 +29,18 @@ func _ready() -> void:
 	lobby.start()
 	var t := 0.0
 	var n := 0
+	# the person at seat 1 presses OK every so often (dialogs, the dice)
+	var presser := Timer.new()
+	presser.wait_time = 1.2
+	presser.autostart = true
+	presser.timeout.connect(func():
+		for down in [true, false]:
+			var ev := InputEventAction.new()
+			ev.action = "player1_ok"
+			ev.pressed = down
+			Input.parse_input_event(ev)
+			await get_tree().create_timer(0.08).timeout)
+	add_child(presser)
 	while t < secs:
 		await get_tree().create_timer(6.0).timeout
 		t += 6.0

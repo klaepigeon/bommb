@@ -1,0 +1,505 @@
+{
+"kinds": {
+"S000": [
+"start",
+"welcome"
+],
+"S001": [
+"normal",
+"welcome"
+],
+"S002": [
+"bonus",
+"welcome"
+],
+"S003": [
+"normal",
+"welcome"
+],
+"S004": [
+"shop",
+"welcome"
+],
+"S005": [
+"search",
+"welcome"
+],
+"S006": [
+"event",
+"welcome"
+],
+"S007": [
+"normal",
+"welcome"
+],
+"S008": [
+"item",
+"welcome"
+],
+"S009": [
+"normal",
+"welcome"
+],
+"S010": [
+"bad",
+"welcome"
+],
+"S011": [
+"normal",
+"woods"
+],
+"S012": [
+"signpost",
+"woods"
+],
+"S013": [
+"normal",
+"woods"
+],
+"S014": [
+"hidden",
+"woods"
+],
+"S015": [
+"search",
+"woods"
+],
+"S016": [
+"item",
+"woods"
+],
+"S017": [
+"bad",
+"woods"
+],
+"S018": [
+"normal",
+"woods"
+],
+"S019": [
+"event",
+"woods"
+],
+"S020": [
+"normal",
+"woods"
+],
+"S021": [
+"minigame",
+"woods"
+],
+"S022": [
+"normal",
+"funhouse"
+],
+"S023": [
+"bonus",
+"funhouse"
+],
+"S024": [
+"rotator",
+"funhouse"
+],
+"S025": [
+"normal",
+"funhouse"
+],
+"S026": [
+"bad",
+"funhouse"
+],
+"S027": [
+"duel",
+"funhouse"
+],
+"S028": [
+"search",
+"funhouse"
+],
+"S029": [
+"event",
+"funhouse"
+],
+"S030": [
+"gamble",
+"funhouse"
+],
+"S031": [
+"normal",
+"funhouse"
+],
+"S032": [
+"trap",
+"funhouse"
+],
+"S033": [
+"normal",
+"sunken"
+],
+"S034": [
+"floodgate",
+"sunken"
+],
+"S035": [
+"normal",
+"sunken"
+],
+"S036": [
+"medical",
+"sunken"
+],
+"S037": [
+"search",
+"sunken"
+],
+"S038": [
+"bad",
+"sunken"
+],
+"S039": [
+"resurrect",
+"sunken"
+],
+"S040": [
+"normal",
+"sunken"
+],
+"S041": [
+"poison",
+"sunken"
+],
+"S042": [
+"normal",
+"sunken"
+],
+"S043": [
+"event",
+"sunken"
+],
+"S044": [
+"normal",
+"giggleworks"
+],
+"S045": [
+"switch",
+"giggleworks"
+],
+"S046": [
+"conveyor",
+"giggleworks"
+],
+"S047": [
+"conveyor",
+"giggleworks"
+],
+"S048": [
+"search",
+"giggleworks"
+],
+"S049": [
+"trap",
+"giggleworks"
+],
+"S050": [
+"shop",
+"giggleworks"
+],
+"S051": [
+"normal",
+"giggleworks"
+],
+"S052": [
+"bad",
+"giggleworks"
+],
+"S053": [
+"battle",
+"giggleworks"
+],
+"S054": [
+"normal",
+"giggleworks"
+],
+"S055": [
+"normal",
+"carnival"
+],
+"S056": [
+"wheel",
+"carnival"
+],
+"S057": [
+"normal",
+"carnival"
+],
+"S058": [
+"roulette",
+"carnival"
+],
+"S059": [
+"bonus",
+"carnival"
+],
+"S060": [
+"search",
+"carnival"
+],
+"S061": [
+"death",
+"carnival"
+],
+"S062": [
+"event",
+"carnival"
+],
+"S063": [
+"gamble",
+"carnival"
+],
+"S064": [
+"normal",
+"carnival"
+],
+"S065": [
+"caller",
+"carnival"
+],
+"S066": [
+"normal",
+"royal"
+],
+"S067": [
+"rulebook",
+"royal"
+],
+"S068": [
+"normal",
+"royal"
+],
+"S069": [
+"item",
+"royal"
+],
+"S070": [
+"search",
+"royal"
+],
+"S071": [
+"control",
+"royal"
+],
+"S072": [
+"bonus",
+"royal"
+],
+"S073": [
+"veto",
+"royal"
+],
+"S074": [
+"normal",
+"royal"
+],
+"S075": [
+"black_market",
+"royal"
+],
+"S076": [
+"normal",
+"royal"
+],
+"S077": [
+"item",
+"welcome"
+],
+"S078": [
+"gamble",
+"welcome"
+],
+"S079": [
+"normal",
+"welcome"
+],
+"S080": [
+"normal",
+"woods"
+],
+"S081": [
+"bonus",
+"woods"
+],
+"S082": [
+"normal",
+"woods"
+],
+"S083": [
+"hidden",
+"woods"
+],
+"S084": [
+"trap",
+"woods"
+],
+"S085": [
+"item",
+"woods"
+],
+"S086": [
+"event",
+"funhouse"
+],
+"S087": [
+"normal",
+"funhouse"
+],
+"S088": [
+"hidden",
+"funhouse"
+],
+"S089": [
+"normal",
+"funhouse"
+],
+"S090": [
+"bonus",
+"funhouse"
+],
+"S091": [
+"normal",
+"sunken"
+],
+"S092": [
+"item",
+"sunken"
+],
+"S093": [
+"normal",
+"sunken"
+],
+"S094": [
+"bonus",
+"sunken"
+],
+"S095": [
+"normal",
+"sunken"
+],
+"S096": [
+"trap",
+"giggleworks"
+],
+"S097": [
+"black_market",
+"giggleworks"
+],
+"S098": [
+"normal",
+"giggleworks"
+],
+"S099": [
+"bonus",
+"carnival"
+],
+"S100": [
+"event",
+"carnival"
+],
+"S101": [
+"item",
+"carnival"
+],
+"S102": [
+"bonus",
+"carnival"
+],
+"S103": [
+"resurrect",
+"carnival"
+],
+"S104": [
+"surgery",
+"carnival"
+],
+"S105": [
+"normal",
+"carnival"
+],
+"S106": [
+"bonus",
+"royal"
+],
+"S107": [
+"bonus",
+"royal"
+],
+"S108": [
+"item",
+"royal"
+],
+"S109": [
+"normal",
+"royal"
+],
+"S110": [
+"normal",
+"royal"
+],
+"S111": [
+"medical",
+"royal"
+],
+"S112": [
+"normal",
+"royal"
+],
+"S113": [
+"normal",
+"woods"
+],
+"S114": [
+"event",
+"woods"
+],
+"S115": [
+"control",
+"woods"
+],
+"S116": [
+"normal",
+"woods"
+],
+"S117": [
+"bonus",
+"woods"
+],
+"S118": [
+"normal",
+"woods"
+],
+"S119": [
+"control",
+"woods"
+],
+"S120": [
+"event",
+"woods"
+],
+"S121": [
+"normal",
+"woods"
+]
+},
+"districts": {
+"welcome": "THE WELCOME DISTRICT",
+"woods": "THE WISHING WOODS",
+"funhouse": "THE FUNHOUSE DISTRICT",
+"sunken": "THE SUNKEN KINGDOM",
+"giggleworks": "THE GIGGLEWORKS",
+"carnival": "THE CARNIVAL OF LAST CHANCES",
+"royal": "THE ROYAL DISTRICT"
+},
+"size": [
+96.0,
+72.0
+]
+}
