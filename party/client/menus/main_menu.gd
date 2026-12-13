@@ -8,7 +8,27 @@ var add_server_button := Button.new()
 
 var lobby: Node
 
+## MEAT PARTY: a meat puppet dances where Super Tux Party's penguin stood.
+func _menu_puppet() -> void:
+	var vp := $MainMenu/SubViewportContainer/SubViewport
+	var tux: Node3D = vp.get_node("tux")
+	# the penguin goes; its light (a child of it) stays
+	for c in tux.find_children("*", "GeometryInstance3D", true, false):
+		(c as GeometryInstance3D).visible = false
+	var names := PluginSystem.character_loader.get_loaded_characters()
+	if names.is_empty():
+		return
+	var puppet: Node3D = PluginSystem.character_loader.load_character(names.pick_random())
+	vp.add_child(puppet)
+	puppet.global_transform = tux.global_transform
+	puppet.scale = Vector3.ONE * 0.62
+	puppet.position.y -= 0.35
+	puppet.rotation.y += 0.35
+	puppet.play_animation("happy")
+
+
 func _ready() -> void:
+	_menu_puppet.call_deferred()
 	# Wait with main menu music until audio options have been loaded
 	$AudioStreamPlayer.play()
 	$MainMenu/Buttons/Play.grab_focus()

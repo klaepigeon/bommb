@@ -2,7 +2,7 @@ extends Node
 ## Starts a real local match (the main menu's Play), fills it with AI, picks the board and
 ## screenshots the board and whatever comes next. -- --out=DIR --secs=90
 var out := "user://play_probe"
-const CHARACTER := "Tux"
+const CHARACTER := "Ham"
 const BOARD := "KDEValley"
 
 func _ready() -> void:
