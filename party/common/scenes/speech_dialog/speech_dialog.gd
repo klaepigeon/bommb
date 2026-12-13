@@ -109,6 +109,11 @@ func _setup(speaker: String, texture: Texture2D, text: String, format_args, play
 	self.player_id = player_id
 	show()
 	$HBoxContainer/NinePatchRect/Name.text = speaker
+	# MEAT PARTY: the host (the Caller) doesn't talk. His lines are announcements: no name,
+	# no portrait, just the notice. Other speakers (the Butcher...) still speak.
+	var host := speaker == "CONTEXT_SPEAKER_SARA"
+	$HBoxContainer/TextureRect.visible = not host
+	$HBoxContainer/NinePatchRect/Name.visible = not host
 	$HBoxContainer/NinePatchRect/MarginContainer/Text.text = tr(text).format(format_args)
 
 @rpc("any_peer", "call_local") func accept(arg):

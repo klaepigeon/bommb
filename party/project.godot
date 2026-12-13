@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Super Tux Party"
+config/name="MEAT PARTY"
 run/main_scene="res://client/menus/main_menu.tscn"
 config/features=PackedStringArray("4.2")
 config/icon="res://assets/icons/icon-smallest.png"
@@ -282,12 +282,12 @@ screenshot={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations/ar.po", "res://translations/bg.po", "res://translations/bs_BA.po", "res://translations/ca.po", "res://translations/cs.po", "res://translations/da.po", "res://translations/de.po", "res://translations/el.po", "res://translations/en.po", "res://translations/eo.po", "res://translations/es.po", "res://translations/fi.po", "res://translations/fr.po", "res://translations/he.po", "res://translations/hu.po", "res://translations/id.po", "res://translations/it.po", "res://translations/ja.po", "res://translations/ko.po", "res://translations/nb_NO.po", "res://translations/nl.po", "res://translations/nn.po", "res://translations/pl.po", "res://translations/pt.po", "res://translations/pt_BR.po", "res://translations/pt_PT.po", "res://translations/ro.po", "res://translations/ru_RU.po", "res://translations/sv.po", "res://translations/th.po", "res://translations/tr.po", "res://translations/zh_CN.po", "res://translations/zh_TW.po")
+locale/translations=PackedStringArray("res://translations/en.po")
 
 [locale]
 
-translations=PackedStringArray("res://translations/de.po", "res://translations/en.po", "res://translations/fr.po", "res://translations/it.po", "res://translations/pt_BR.po", "res://translations/ru_RU.po", "res://translations/nb_NO.po", "res://translations/tr.po")
-locale_filter=[0, ["de", "en", "fr", "it", "nb", "pt_BR", "ru", "tr"]]
+translations=PackedStringArray("res://translations/en.po")
+locale_filter=[1, ["en"]]
 
 [plugins]
 
@@ -297,7 +297,7 @@ load_plugins.pc=true
 
 [rendering]
 
-environment/defaults/default_clear_color=Color(0.352941, 0.788235, 0.866667, 1)
+environment/defaults/default_clear_color=Color(0.06, 0.03, 0.03, 1)
 environment/defaults/default_environment="res://assets/defaults/default_env.tres"
 
 [server]

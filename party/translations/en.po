@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 4.13-dev\n"
 
 msgid "CONTEXT_LABEL_BUY_CAKE"
-msgstr "Buy a cake for {amount} cookies"
+msgstr "Buy a Dead Rat for {amount} Teeth"
 
 msgid "CONTEXT_LABEL_DUEL_REWARD"
 msgstr "Duel Reward:"
@@ -44,10 +44,10 @@ msgid "CONTEXT_LABEL_ROLL_PLAYER"
 msgstr "Roll {name}!"
 
 msgid "CONTEXT_LABEL_STEAL_ONE_CAKE"
-msgstr "Winner steals 1 cake"
+msgstr "Winner steals 1 Dead Rat"
 
 msgid "CONTEXT_LABEL_STEAL_TEN_COOKIES"
-msgstr "Winner steals 10 cookies"
+msgstr "Winner steals 10 Teeth"
 
 msgid "CONTEXT_LABEL_TURN_NUM"
 msgstr "Turn {turn}/{total}"
@@ -59,7 +59,7 @@ msgid "CONTEXT_LABEL_YOUR_TURN"
 msgstr "It's your turn!"
 
 msgid "CONTEXT_NOTIFICATION_NOT_ENOUGH_COOKIES"
-msgstr "You don't have enough cookies to buy that"
+msgstr "You don't have enough Teeth to buy that"
 
 msgid "CONTEXT_NOTIFICATION_NOT_ENOUGH_SPACE"
 msgstr "There is no space left in your inventory"
@@ -312,7 +312,7 @@ msgstr "Version mismatch"
 
 msgid "MENU_LABEL_VERSION_MISMATCH"
 msgstr ""
-"You are running an incompatible version of SuperTuxParty for this server.\n"
+"You are running an incompatible version of MEAT PARTY for this server.\n"
 "Your version: {local}\n"
 "Server version: {remote}\n"
 "\n"
@@ -337,7 +337,7 @@ msgid "MENU_SETTINGS_PUBLIC"
 msgstr "Public Lobby"
 
 msgid "MENU_SETTINGS_CAKE_COST"
-msgstr "Cake cost"
+msgstr "Dead Rat cost"
 
 msgid "MENU_SETTINGS_TURNS"
 msgstr "Turns"
@@ -385,7 +385,7 @@ msgid "MENU_LOBBY_ADD_PLAYER"
 msgstr "Press to join"
 
 msgid "CONTEXT_SPEAKER_SARA"
-msgstr "Sara"
+msgstr "The Caller"
 
 msgid "CONTEXT_WINNER_ANNOUNCEMENT"
 msgstr ""
@@ -409,10 +409,10 @@ msgstr ""
 "color] and [color=#ffff33]{3}[/color]!"
 
 msgid "CONTEXT_LABEL_CAKES"
-msgstr "Cakes"
+msgstr "Dead Rats"
 
 msgid "CONTEXT_LABEL_COOKIES"
-msgstr "Cookies"
+msgstr "Teeth"
 
 msgid "CONTEXT_GNU_NAME"
 msgstr "GNU"
@@ -449,10 +449,10 @@ msgstr ""
 "will work out for you!"
 
 msgid "CONTEXT_NOLOK_NAME"
-msgstr "Nolok"
+msgstr "The Butcher"
 
 msgid "CONTEXT_NOLOK_ACTION_TYPE"
-msgstr "Nolok Action"
+msgstr "The Butcher Action"
 
 msgid "CONTEXT_NOLOK_EVENT_START"
 msgstr "It's my turn! I know exactly, what to do…"
@@ -460,7 +460,7 @@ msgstr "It's my turn! I know exactly, what to do…"
 msgid "CONTEXT_NOLOK_MINIGAME_SOLO_MODERATION"
 msgstr ""
 "I challenge you to a minigame! If you can defeat me, you can keep your "
-"stuff. If not I'll take one of your cakes…"
+"stuff. If not I'll take one of your Dead Rats…"
 
 msgid "CONTEXT_NOLOK_MINIGAME_SOLO"
 msgstr "Solo Minigame"
@@ -485,11 +485,11 @@ msgstr "Haha, what an easy win."
 
 msgid "CONTEXT_NOLOK_LOSE_COOKIES_MODERATION"
 msgstr ""
-"Haha, there go [color=#00aaff]{amount}[/color] of your cookies. I'm sure "
+"Haha, there go [color=#00aaff]{amount}[/color] of your Teeth. I'm sure "
 "[color=#dd44ff]{player}[/color] has a use for them"
 
 msgid "CONTEXT_NOLOK_LOSE_COOKIES"
-msgstr "Lose your cookies"
+msgstr "Lose your Teeth"
 
 msgid "CONTEXT_NOLOK_ROLL_MODIFIER_MODERATION"
 msgstr ""
@@ -511,20 +511,15 @@ msgstr ""
 "number it shows forward."
 
 msgid "CONTEXT_TUTORIAL_COOKIES"
-msgstr ""
-"The currency is cookies. You earn cookies by winning minigames. With cookies "
-"you can buy items when passing the shop spaces."
+msgstr "TEETH are the money. Win minigames for them, spend them at the shop squares."
 
 msgid "CONTEXT_TUTORIAL_CAKES"
-msgstr ""
-"To win, you need to collect the most cakes. Cookies will be used as a "
-"tiebreaker. You can buy cakes at special places on the board. If you buy "
-"one, the cake will move to another location."
+msgstr "Most DEAD RATS wins the party (Teeth break a tie). A Dead Rat waits somewhere on the board; buy it and it moves."
 
 msgid "CONTEXT_TUTORIAL_SPACES_NORMAL"
 msgstr ""
 "There are different types of spaces you can land on: Blue spaces give you "
-"cookies, while red spaces take your cookies."
+"Teeth, while red spaces take your Teeth."
 
 msgid "CONTEXT_TUTORIAL_SPACES_SPECIAL"
 msgstr ""
@@ -557,21 +552,21 @@ msgid "CONTEXT_TUTORIAL_END"
 msgstr "That's it, now you're ready to go! Have fun!"
 
 msgid "CONTEXT_CAKE_PLACED"
-msgstr "Here's the cake, come and get it!"
+msgstr "A DEAD RAT has been left out. Whoever gets there first can buy it."
 
 msgid "CONTEXT_CAKE_WANT_BUY"
-msgstr "Do you want to buy a cake?"
+msgstr "Buy the DEAD RAT?"
 
 msgid "CONTEXT_CAKE_BUY_AMOUNT"
-msgstr "How many cakes do you want to buy?"
+msgstr "How many DEAD RATS?"
 
 msgid "CONTEXT_CAKE_COLLECTED"
 msgstr ""
 "Well done, [color=#00aaff]{player}[/color]. That's [color=#dd44ff]{amount}[/"
-"color] cake(s) for you."
+"color] Dead Rat(s) for you."
 
 msgid "CONTEXT_CAKE_CANT_AFFORD"
-msgstr "I'm sorry but you don't have enough cookies to buy a cake."
+msgstr "I'm sorry but you don't have enough Teeth to buy a Dead Rat."
 
 msgid "SHOP_LABEL_TITLE"
 msgstr "Item Shop"
@@ -616,10 +611,10 @@ msgid "MINIGAME_TYPE_GNU_SOLO"
 msgstr "GNU Solo minigame"
 
 msgid "MINIGAME_TYPE_NOLOK_COOP"
-msgstr "Nolok Coop minigame"
+msgstr "The Butcher Coop minigame"
 
 msgid "MINIGAME_TYPE_NOLOK_SOLO"
-msgstr "Nolok Solo minigame"
+msgstr "The Butcher Solo minigame"
 
 msgid "ERROR"
 msgstr "Error"

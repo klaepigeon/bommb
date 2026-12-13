@@ -6,10 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://jeq4trt5v2ii" path="res://client/menus/options_menu.tscn" id="6"]
 [ext_resource type="Texture2D" uid="uid://c0nrxhlddlfnb" path="res://assets/icons/loading/load7.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://irb550xf4wrh" path="res://assets/icons/loading/load5.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://bwuce5d5a2314" path="res://assets/icons/cookie-grayscale.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets_mp/ui/bg_tooth.png" id="9"]
 [ext_resource type="AudioStream" uid="uid://84xm3vqhllm4" path="res://assets/music/menus/main menu.ogg" id="10"]
 [ext_resource type="PackedScene" uid="uid://qj0eee4pl4ou" path="res://assets/tux/tux.tscn" id="11"]
-[ext_resource type="Texture2D" uid="uid://do4atdfkvupja" path="res://assets/textures/title/Title.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets_mp/ui/title.png" id="14"]
 [ext_resource type="Texture2D" uid="uid://c78h7wwr1xo57" path="res://assets/icons/loading/load2.png" id="15"]
 [ext_resource type="Texture2D" uid="uid://sep57uwhhofv" path="res://assets/icons/off.png" id="16"]
 [ext_resource type="Texture2D" uid="uid://d2wyl0yo5slun" path="res://assets/icons/loading/load3.png" id="17"]
@@ -685,7 +685,7 @@ grow_vertical = 2
 text = "MENU_LABEL_CANCEL"
 
 [node name="Background" type="TextureRect" parent="."]
-self_modulate = Color(0.184314, 0.729412, 0.85098, 1)
+self_modulate = Color(0.32, 0.07, 0.07, 1)
 show_behind_parent = true
 material = SubResource("ShaderMaterial_xva7f")
 layout_mode = 0
