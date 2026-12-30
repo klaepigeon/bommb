@@ -1,0 +1,7 @@
+.godot/
+build/
+*.tmp
+# bake sources: big, re-fetchable (tools/assets/fetch_assets.py, tools/people_pc/make_people.py)
+assets/materials/
+assets/models/
+assets/people_pc/

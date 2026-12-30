@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://xhlpiod1cljc"
+path="res://.godot/imported/stool.obj-1d84a70a73a131e41130cf8aa9b788ec.mesh"
+
+[deps]
+
+files=["res://.godot/imported/stool.obj-1d84a70a73a131e41130cf8aa9b788ec.mesh"]
+
+source_file="res://assets/psx_props/stool/stool.obj"
+dest_files=["res://.godot/imported/stool.obj-1d84a70a73a131e41130cf8aa9b788ec.mesh", "res://.godot/imported/stool.obj-1d84a70a73a131e41130cf8aa9b788ec.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
