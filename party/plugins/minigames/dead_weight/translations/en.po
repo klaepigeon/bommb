@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "DEAD WEIGHT"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Everyone has a pressure plate with a number on it. Crates lie about.\nWhen the clock runs out, each plate has to hold exactly its number, or it springs.\nWalk over a crate to pick it up; press to drop it (or take one off a plate)."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Drop / take a crate"

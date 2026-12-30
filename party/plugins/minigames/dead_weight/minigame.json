@@ -1,0 +1,29 @@
+{
+  "name": "MINIGAME_NAME",
+  "scene_path": "res://plugins/minigames/dead_weight/minigame.tscn",
+  "image_path": "res://plugins/minigames/dead_weight/screenshot.png",
+  "translation_directory": "res://plugins/minigames/dead_weight/translations",
+  "type": [
+    "FFA"
+  ],
+  "description": "MINIGAME_DESCRIPTION",
+  "controls": [
+    {
+      "actions": [
+        "spacer",
+        "up",
+        "spacer",
+        "left",
+        "down",
+        "right"
+      ],
+      "text": "MINIGAME_ACTION_MOVE"
+    },
+    {
+      "actions": [
+        "action1"
+      ],
+      "text": "MINIGAME_ACTION_1"
+    }
+  ]
+}

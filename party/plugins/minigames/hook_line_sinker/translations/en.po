@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "HOOK, LINE AND SINKER"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A vat of offal, a crane each. Your hook swings over the vat by itself:\nHOLD to let the line down, LET GO to reel it in. Snag TEETH, gold teeth (3) and jars (5, heavy).\nDon't snag the JAWS. When the vat flickers, get your line out: the cable in there is live."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Line down (hold)"
