@@ -472,6 +472,170 @@ func prop(path: String, pos: Vector3, scale := 1.0, rot := 0.0) -> Node3D:
 	return n
 
 
+# --- the pick menu (secret choices: a row of cards, a cursor per local player) ----------
+## open_menu(prompt, options) on the server opens it on every screen; each human moves
+## with left/right and locks in with ACTION; bots answer through ai_pick(p, options).
+## menu_picks (server) fills with player_id -> index; on_menu_done() fires when all are in.
+
+var menu_options: Array = []
+var menu_picks := {}
+var _menu_cursor := {}
+var _menu_box: Control
+var _menu_cards: Array = []
+var _menu_prompt: Label
+
+
+func open_menu(prompt: String, options: Array) -> void:
+	menu_picks.clear()
+	lobby.broadcast(_client_menu.bind(prompt, options))
+	_client_menu(prompt, options)
+	for p in alive():
+		if p.info.is_ai():
+			var k: int = ai_pick(p, options)
+			get_tree().create_timer(rng.randf_range(0.8, 3.0)).timeout.connect(func(): _menu_pick(p.info.player_id, k))
+
+
+func ai_pick(_p: Node3D, options: Array) -> int:
+	return rng.randi() % options.size()
+
+
+func on_menu_done() -> void:
+	pass
+
+
+func menu_open() -> bool:
+	return not menu_options.is_empty()
+
+
+func close_menu() -> void:
+	lobby.broadcast(_client_menu.bind("", []))
+	_client_menu("", [])
+
+
+@rpc func _client_menu(prompt: String, options: Array) -> void:
+	menu_options = options
+	_menu_cursor.clear()
+	if _menu_box:
+		_menu_box.queue_free()
+		_menu_box = null
+	_menu_cards.clear()
+	if options.is_empty():
+		return
+	var font: Font = load(FONT)
+	_menu_box = VBoxContainer.new()
+	_menu_box.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_menu_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_menu_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_menu_box.position.y = -110
+	_menu_box.alignment = BoxContainer.ALIGNMENT_END
+	$Screen.add_child(_menu_box)
+	_menu_prompt = Label.new()
+	_menu_prompt.text = prompt
+	_menu_prompt.add_theme_font_override("font", font)
+	_menu_prompt.add_theme_font_size_override("font_size", 40)
+	_menu_prompt.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
+	_menu_prompt.add_theme_color_override("font_outline_color", Color.BLACK)
+	_menu_prompt.add_theme_constant_override("outline_size", 10)
+	_menu_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_box.add_child(_menu_prompt)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
+	_menu_box.add_child(row)
+	for o in options:
+		var card := PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.12, 0.05, 0.04, 0.92)
+		sb.border_color = Color(0.45, 0.1, 0.08)
+		sb.set_border_width_all(4)
+		sb.set_content_margin_all(14)
+		card.add_theme_stylebox_override("panel", sb)
+		var v := VBoxContainer.new()
+		card.add_child(v)
+		var l := Label.new()
+		l.text = str(o)
+		l.add_theme_font_override("font", font)
+		l.add_theme_font_size_override("font_size", 30)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+		var marks := Label.new()
+		marks.add_theme_font_override("font", font)
+		marks.add_theme_font_size_override("font_size", 20)
+		marks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		marks.custom_minimum_size.x = 150
+		v.add_child(marks)
+		row.add_child(card)
+		_menu_cards.append([card, marks, sb])
+	for p in players:
+		if p.is_mine() and not p.info.is_ai() and not p.out:
+			_menu_cursor[p.info.player_id] = [0, false]
+	_draw_menu()
+
+
+func _draw_menu() -> void:
+	for i in _menu_cards.size():
+		var names := []
+		for id in _menu_cursor:
+			if _menu_cursor[id][0] == i:
+				var nm := ""
+				for p in players:
+					if p.info.player_id == id:
+						nm = p.info.name
+				names.append(nm + (" (LOCKED)" if _menu_cursor[id][1] else ""))
+		_menu_cards[i][1].text = "\n".join(names)
+		_menu_cards[i][2].border_color = Color(0.95, 0.75, 0.3) if not names.is_empty() else Color(0.45, 0.1, 0.08)
+
+
+func _menu_input() -> void:
+	if not menu_open() or not started or finished:
+		return
+	for id in _menu_cursor:
+		var c: Array = _menu_cursor[id]
+		if c[1]:
+			continue
+		var moved := false
+		if Input.is_action_just_pressed("player%d_left" % id):
+			c[0] = posmod(c[0] - 1, menu_options.size())
+			moved = true
+		if Input.is_action_just_pressed("player%d_right" % id):
+			c[0] = posmod(c[0] + 1, menu_options.size())
+			moved = true
+		if Input.is_action_just_pressed("player%d_action1" % id):
+			c[1] = true
+			moved = true
+			send(_menu_pick.bind(id, c[0]))
+			if multiplayer.is_server():
+				_menu_pick(id, c[0])
+		if moved:
+			_draw_menu()
+
+
+@rpc("any_peer") func _menu_pick(id: int, k: int) -> void:
+	if not multiplayer.is_server() or not menu_open() or menu_picks.has(id):
+		return
+	menu_picks[id] = clampi(k, 0, menu_options.size() - 1)
+	lobby.broadcast(_client_locked.bind(id))
+	_client_locked(id)
+	var all := true
+	for p in alive():
+		if not menu_picks.has(p.info.player_id):
+			all = false
+	if all:
+		on_menu_done()
+
+
+## everyone sees that someone has answered (not what)
+@rpc func _client_locked(id: int) -> void:
+	sfx(PICKUP, -10.0)
+	for p in players:
+		if p.info.player_id == id and not p.out:
+			p._act("interact", 0.6)
+
+
+func _process(_dt: float) -> void:
+	_menu_input()
+
+
 # --- stations (choice games: a choice is a place to stand) ----------------------------
 
 ## which of these spots p is standing at (-1: none)

@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "CONFESSION"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "He asks about each other. First everyone answers in secret: a name.\nThen everyone guesses which name came up most. Guess right: TEETH.\nLeft and right to choose, press to lock it in. Say what you picked, or don't. Or lie."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Lock in your answer"

@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "DON'T PRESS IT"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A machine on the table: wires, buttons, two levers, a crank, and a big red button marked DON'T PRESS IT.\nDo what the machine says, at the right part of it. The same hands can't do two steps running.\nWrong part, or touching it during WAIT: a STRIKE. Three strikes, or the clock, and it goes off."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Use the part you're at (hold to crank)"
