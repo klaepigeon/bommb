@@ -124,6 +124,14 @@ func _death(player: Node3D, how: String) -> void:
 	var id: int = player.info.player_id
 	$Controller.lobby.broadcast(_client_death.bind(id, how))
 	await _client_death(id, how)
+	# a Lazarus Rat in the pocket dies instead
+	for it in player.items:
+		if it.name == "Lazarus Rat":
+			player.remove_item(it)
+			$Controller.lobby.broadcast(_client_get_up.bind(id))
+			_client_get_up(id)
+			await _say(player, "Something in {player}'s pocket squeals and goes still. The LAZARUS RAT died instead. {player} gets back up.")
+			return
 	player.cookies = player.cookies / 2
 	_ghosts()[id] = true
 	_show_ghosts()
@@ -178,6 +186,13 @@ func _show_ghosts() -> void:
 				m.transparency = 0.0
 				m.material_overlay = null
 				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+@rpc func _client_get_up(id: int) -> void:
+	var p: Node3D = $Controller.get_player_by_player_id(id)
+	var model: Node3D = p.get_node_or_null("Model") if p else null
+	if model and model.has_method("play_animation"):
+		model.play_animation("idle")
 
 
 @rpc func _client_haunt(id: int) -> void:

@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "CLEAVER RAIN"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "The ceiling's full of cleavers, and they're coming down.\nWatch the floor: a shadow grows where one's about to land. It rains harder and harder.\nLast one standing wins (last pair, in pairs)."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

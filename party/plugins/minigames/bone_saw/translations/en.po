@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "BONE SAW"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A saw blade comes loose and bounces round the room. Then another. Then another.\nGrab the TEETH it leaves behind. Shove people into its way.\nLast one standing wins; if more than one of you lasts, most TEETH."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"
