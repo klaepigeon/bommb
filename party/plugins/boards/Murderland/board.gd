@@ -36,6 +36,8 @@ func _ready() -> void:
 	_signs()
 	_props()
 	_music()
+	if multiplayer.is_server():
+		get_tree().create_timer(1.5).timeout.connect(_show_ghosts)
 
 
 # --- the park ------------------------------------------------------------------------------
@@ -258,7 +260,15 @@ func handle_event(player: Node3D, space: NodeBoard) -> void:
 			else:
 				await _say(player, "THE WHEEL OF TEETH: the house wins. -6 TEETH.")
 				player.cookies = maxi(0, player.cookies - 6)
-		"medical", "resurrect", "surgery":
+		"resurrect":
+			var dead: Array = _ghosts().keys()
+			if dead.is_empty():
+				await _say(player, "THE RESURRECTION SQUARE hums for {player}, but nobody is dead. +4 TEETH for keeping it warm.")
+				player.cookies += 4
+			else:
+				var back: Node3D = $Controller.get_player_by_player_id(dead.pick_random())
+				await _revive(back, "THE RESURRECTION SQUARE wakes up. The ghost of %s is pulled screaming back into its meat." % back.info.name)
+		"medical", "surgery":
 			await _say(player, "THE INFIRMARY patches {player} up and sends the bill: -2 TEETH, but a free roll bonus next turn.")
 			player.cookies = maxi(0, player.cookies - 2)
 			player.add_roll_modifier(2, 1)
@@ -292,14 +302,125 @@ func handle_event(player: Node3D, space: NodeBoard) -> void:
 
 ## DEATH: the puppet dies where it stands (everyone sees it), loses half its Teeth, and a
 ## fresh puppet is sent out from the start.
+# --- deaths and ghosts --------------------------------------------------------------
+# The dead stay on the board as ghosts. A ghost doesn't roll: on its turn it scavenges,
+# haunts the leader, or, once it has enough TEETH, buys its way back into a body. The
+# resurrection squares bring one back for free. The list lives on the lobby, which
+# outlasts the board scene between minigames.
+const COME_BACK := 15
+const GHOST_TINT := Color(0.55, 0.8, 1.0)
+
+
+func _ghosts() -> Dictionary:
+	var lobby: Node = $Controller.lobby
+	if not lobby.has_meta("mp_ghosts"):
+		lobby.set_meta("mp_ghosts", {})
+	return lobby.get_meta("mp_ghosts")
+
+
+func is_ghost(player: Node3D) -> bool:
+	return _ghosts().has(player.info.player_id)
+
+
+## the controller asks this at the start of each turn
+func takes_turn(player: Node3D) -> bool:
+	return is_ghost(player)
+
+
+func special_turn(player: Node3D) -> void:
+	$Controller.camera_focus = player
+	_show_ghosts()
+	var ctl = $Controller
+	if player.cookies >= COME_BACK:
+		if await ctl.ask_yes_no("The ghost of {player} has %d TEETH. Pay %d to climb back into a body?" % [player.cookies, COME_BACK], {"player": player.info.name}):
+			player.cookies -= COME_BACK
+			await _revive(player, "{player} pays the toll and crawls back into the meat at the start.")
+			return
+	var leader: Node3D = null
+	for p in ctl.players:
+		if p != player and not is_ghost(p) and (leader == null or p.cookies > leader.cookies):
+			leader = p
+	if leader != null and leader.cookies > 0 and await ctl.ask_yes_no("Haunt %s? (No: scavenge the floor for TEETH.)" % leader.info.name):
+		var k := mini(rng.randi_range(2, 5), leader.cookies)
+		leader.cookies -= k
+		player.cookies += k
+		$Controller.lobby.broadcast(_client_haunt.bind(leader.info.player_id))
+		_client_haunt(leader.info.player_id)
+		await _say(player, "Something cold breathes on %s. %d TEETH fall out of their mouth and the ghost of {player} takes them." % [leader.info.name, k])
+	else:
+		var k := rng.randi_range(2, 4)
+		player.cookies += k
+		await _say(player, "The ghost of {player} drifts through the park and finds %d TEETH in the dirt." % k)
+
+
 func _death(player: Node3D, how: String) -> void:
 	var id: int = player.info.player_id
 	$Controller.lobby.broadcast(_client_death.bind(id, how))
 	await _client_death(id, how)
 	player.cookies = player.cookies / 2
-	var start: NodeBoard = $Nodes.get_child(0)
-	player.teleport_to(start)
-	await _say(player, "A fresh {player} is sent out from the start. Half the Teeth didn't make it.")
+	_ghosts()[id] = true
+	_show_ghosts()
+	await _say(player, "{player} is dead. Half the TEETH are gone, and the ghost stays where it fell. Ghosts don't roll: they scavenge, they haunt, and with %d TEETH they can buy a body back." % COME_BACK)
+
+
+func _revive(player: Node3D, text: String) -> void:
+	_ghosts().erase(player.info.player_id)
+	player.teleport_to($Nodes.get_child(0))
+	_show_ghosts()
+	await _say(player, text)
+
+
+## everyone's ghost state, to every screen (called again whenever it changes)
+func _show_ghosts() -> void:
+	var ids: Array = _ghosts().keys()
+	$Controller.lobby.broadcast(_client_ghosts.bind(ids))
+	_client_ghosts(ids)
+
+
+@rpc func _client_ghosts(ids: Array) -> void:
+	for p in $Controller.players:
+		var g: bool = ids.has(p.info.player_id)
+		var model: Node3D = p.get_node_or_null("Model")
+		if model == null:
+			continue
+		if g == model.has_meta("ghost"):
+			continue
+		if g:
+			model.set_meta("ghost", true)
+			var over := StandardMaterial3D.new()
+			over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			over.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			over.albedo_color = Color(GHOST_TINT, 0.7)
+			for m in model.find_children("*", "GeometryInstance3D", true, false):
+				m.transparency = 0.45
+				m.material_overlay = over
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var tw := model.create_tween().set_loops()
+			tw.tween_property(model, "position:y", 0.55, 1.4).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(model, "position:y", 0.3, 1.4).set_trans(Tween.TRANS_SINE)
+			model.set_meta("ghost_tween", tw)
+			if model.has_method("play_animation"):
+				model.play_animation("idle")
+		else:
+			model.remove_meta("ghost")
+			if model.has_meta("ghost_tween"):
+				(model.get_meta("ghost_tween") as Tween).kill()
+				model.remove_meta("ghost_tween")
+			model.position.y = 0.0
+			for m in model.find_children("*", "GeometryInstance3D", true, false):
+				m.transparency = 0.0
+				m.material_overlay = null
+				m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+@rpc func _client_haunt(id: int) -> void:
+	var p: Node3D = $Controller.get_player_by_player_id(id)
+	if p == null:
+		return
+	var model: Node3D = p.get_node_or_null("Model")
+	if model and model.has_method("play_animation"):
+		model.play_animation("hit")
+		get_tree().create_timer(1.2).timeout.connect(func(): if is_instance_valid(model): model.play_animation("idle"))
 
 
 @rpc func _client_death(id: int, how: String) -> void:
@@ -316,8 +437,6 @@ func _death(player: Node3D, how: String) -> void:
 	if model and model.has_method("play_animation"):
 		model.play_animation("death")
 	await get_tree().create_timer(2.4).timeout
-	if model and model.has_method("play_animation"):
-		model.play_animation("idle")
 
 
 func _carry(player: Node3D, steps: int) -> void:

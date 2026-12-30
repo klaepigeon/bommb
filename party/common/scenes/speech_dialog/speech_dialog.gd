@@ -126,17 +126,21 @@ func _setup(speaker: String, texture: Texture2D, text: String, format_args, play
 	_internal_accept(arg)
 
 func _internal_accept(arg):
-	match type:
+	# MEAT PARTY: clear the state before emitting, so a dialog opened by whoever awaits
+	# this one (they resume inside the emit) is not wiped straight after.
+	var was := type
+	if was == TYPES.INVALID:
+		return
+	var value = $HBoxContainer/NinePatchRect/Range.value
+	type = TYPES.INVALID
+	player_id = -1
+	match was:
 		TYPES.DIALOG:
 			dialog_finished.emit()
 		TYPES.YESNO:
 			dialog_option_taken.emit(arg as bool)
 		TYPES.RANGE:
-			dialog_option_taken.emit($HBoxContainer/NinePatchRect/Range.value)
-		_:
-			return
-	type = TYPES.INVALID
-	player_id = -1
+			dialog_option_taken.emit(value)
 
 func show_dialog(speaker: String, texture: String, text: String, player_id: int, format_args = {}) -> void:
 	if multiplayer.is_server():

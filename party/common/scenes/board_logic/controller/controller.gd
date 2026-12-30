@@ -396,6 +396,16 @@ func relocate_cake() -> void:
 
 func _on_next_player():
 	if player_turn <= len(players):
+		# MEAT PARTY: a board can take over a turn (a ghost's turn on MURDERLAND)
+		var board := get_parent()
+		if board.has_method("takes_turn") and board.takes_turn(players[player_turn - 1]):
+			lobby.broadcast(client_next_player.bind(player_turn))
+			await get_tree().create_timer(1.2).timeout
+			lobby.broadcast(splash_ended)
+			await board.special_turn(players[player_turn - 1])
+			player_turn += 1
+			next_player.emit()
+			return
 		has_rolled = false
 		lobby.broadcast(client_next_player.bind(player_turn))
 		if players[player_turn - 1].info.is_ai():

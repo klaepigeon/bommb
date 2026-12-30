@@ -41,7 +41,19 @@ func _ready() -> void:
 			ev.action = "player1_ok"
 			ev.pressed = down
 			Input.parse_input_event(ev)
-			await get_tree().create_timer(0.08).timeout)
+			await get_tree().create_timer(0.08).timeout
+		# the item shop: close any alert, then walk out
+		for shop in get_tree().root.find_children("Shop", "Control", true, false):
+			if shop.is_visible_in_tree() and shop.has_node("Back"):
+				var note = shop.get_node_or_null("Notification")
+				if note and note.visible:
+					note.hide()
+				shop.get_node("Back").pressed.emit()
+		# minigame info screens: press Play
+		for btn in get_tree().root.find_children("Play", "Button", true, false):
+			if btn.is_visible_in_tree() and not btn.disabled:
+				btn.pressed.emit()
+				break)
 	add_child(presser)
 	if death_at > 0:
 		_force_death.call_deferred(death_at)
@@ -60,16 +72,18 @@ func _snap(tag: String) -> void:
 
 
 
-## Kill player 1 on the board (the visual side, on this screen) and screenshot it.
+## Kill player 2 (Offal Bot) and make it a ghost; on the board (the visual side, on this screen) and screenshot it.
 func _force_death(at: float) -> void:
 	await get_tree().create_timer(at).timeout
 	for b in get_tree().root.find_children("*", "Node3D", true, false):
 		if b.has_method("_client_death") and b.has_node("Controller"):
-			var p = b.get_node("Controller").get_player_by_player_id(3)
+			var p = b.get_node("Controller").get_player_by_player_id(2)
 			if p:
 				b.get_node("Controller").camera_focus = p
-			await get_tree().create_timer(0.8).timeout
-			b._client_death(3, "shot")
+			await get_tree().create_timer(1.2).timeout
+			b._client_death(2, "shot")
+			b._ghosts()[2] = true
+			get_tree().create_timer(2.4).timeout.connect(b._show_ghosts)
 			await get_tree().create_timer(0.5).timeout
 			_snap("death_a")
 			await get_tree().create_timer(1.6).timeout
