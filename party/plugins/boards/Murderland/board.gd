@@ -218,6 +218,32 @@ func _say(player: Node3D, text: String) -> void:
 func handle_event(player: Node3D, space: NodeBoard) -> void:
 	var kind := str(meta.kinds.get(str(space.name), ["event"])[0])
 	match kind:
+		"death":
+			# THE DEATH MACHINE: one in three
+			if rng.randf() < 0.34:
+				await _say(player, "THE DEATH MACHINE chooses {player}.")
+				await _death(player, "machine")
+			else:
+				await _say(player, "THE DEATH MACHINE looks at {player}... and looks away. +3 TEETH for the fright.")
+				player.cookies += 3
+		"trap":
+			if rng.randf() < 0.25:
+				await _say(player, "A TRAPDOOR. {player} goes through it.")
+				await _death(player, "trapdoor")
+			else:
+				await _say(player, "A TRAPDOOR, rusted shut. {player} loses 4 TEETH jumping off it.")
+				player.cookies = maxi(0, player.cookies - 4)
+		"poison":
+			await _say(player, "THE PUNCH BOWL. {player} drinks. Their next roll is short.")
+			player.add_roll_modifier(-2, 1)
+		"roulette":
+			# six chambers, one round
+			if rng.randi_range(1, 6) == 1:
+				await _say(player, "THE REVOLVER. {player} pulls the trigger. BANG.")
+				await _death(player, "shot")
+			else:
+				await _say(player, "THE REVOLVER. {player} pulls the trigger. Click. +8 TEETH for nerve.")
+				player.cookies += 8
 		"conveyor":
 			await _say(player, "THE CONVEYOR: it carries {player} three spaces on.")
 			await _carry(player, 3)
@@ -262,6 +288,36 @@ func handle_event(player: Node3D, space: NodeBoard) -> void:
 				await _say(player, "A PARTY FAVOUR for {player}: +5 TEETH.")
 				player.cookies += 5
 	$Controller.board_continue()
+
+
+## DEATH: the puppet dies where it stands (everyone sees it), loses half its Teeth, and a
+## fresh puppet is sent out from the start.
+func _death(player: Node3D, how: String) -> void:
+	var id: int = player.info.player_id
+	$Controller.lobby.broadcast(_client_death.bind(id, how))
+	await _client_death(id, how)
+	player.cookies = player.cookies / 2
+	var start: NodeBoard = $Nodes.get_child(0)
+	player.teleport_to(start)
+	await _say(player, "A fresh {player} is sent out from the start. Half the Teeth didn't make it.")
+
+
+@rpc func _client_death(id: int, how: String) -> void:
+	var p: Node3D = $Controller.get_player_by_player_id(id)
+	if p == null:
+		return
+	var model := p.get_node_or_null("Model")
+	var at: Vector3 = p.position
+	if how == "shot" or how == "machine":
+		DeathFx.spray(self, at + Vector3(0, 0.7, 0), Vector3(0, 1, 0.3), 50)
+	if how == "machine":
+		DeathFx.slab(self, at, Vector3(1.0, 0.5, 1.0), Color("2c2c32"), 6.0, 0.18)
+	DeathFx.pool(self, at, 0.8, 1.8)
+	if model and model.has_method("play_animation"):
+		model.play_animation("death")
+	await get_tree().create_timer(2.4).timeout
+	if model and model.has_method("play_animation"):
+		model.play_animation("idle")
 
 
 func _carry(player: Node3D, steps: int) -> void:

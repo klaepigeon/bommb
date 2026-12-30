@@ -9,7 +9,7 @@ nodes = d['nodes']
 SX, SZ = 96.0, 72.0
 # MURDERLAND's kinds -> Super Tux Party's space types (0 BLUE, 1 RED, 2 GREEN, 3 YELLOW, 4 SHOP, 5 NOLOK, 6 GNU)
 TYPE = {'start': 0, 'normal': 0, 'bad': 1, 'item': 3, 'duel': 3, 'battle': 3, 'minigame': 3,
-        'shop': 4, 'black_market': 4, 'caller': 5, 'death': 5, 'trap': 5, 'poison': 5, 'roulette': 5,
+        'shop': 4, 'black_market': 4, 'caller': 5,
         'bonus': 6}
 rat = set(d.get('rat_spots', []))
 name = lambda i: 'S%03d' % i

@@ -22,11 +22,24 @@ allow scripted downloads).
 | `opengameart/sfx/` | [OpenGameArt](https://opengameart.org) | CC0 (checked per page) | ~880 sound effects (OGG): squish/splat (gore), 100 CC0 SFX x2, 50 retro synth SFX, OwlishMedia's impact pack (metal, ceramic, dull hits), sound effects packs 1-2, GUI clicks | gore, hits, footsteps, machines, menus |
 | `opengameart/music/` | OpenGameArt | CC0 | 6 loops: Creepy, Horror Loop, Creepy Ambient Loop, Ambient Horror Track 01, Awestruck, Carnival Rides | the venue, the board at night, menus |
 
-Each folder has a `SOURCES.tsv` with the page every asset came from.
+| `quaternius/ual/` | [Quaternius](https://quaternius.com) via OpenGameArt | CC0 | Universal Animation Library 1 + 2: the mannequin rigs and 89 animations; the female mannequin | the meat puppets (`plugins/characters/`) |
+| `quaternius/<pack>/` | Quaternius via OpenGameArt | CC0 | animated characters pack, animated human, animated monsters, cute monsters, food (steaks, sausages, ribs, fish bones), house interior, furniture, posed humans, fantasy props megakit (candles, cages, crates...) | puppets, monsters, the venue, the gore props |
+| `kenney/<pack>/` | [Kenney](https://kenney.nl) via OpenGameArt | CC0 | mini / protagonist / blocky characters; graveyard, food (raw meat, ribs, whole ham, cleaver, knife block), holiday, factory (conveyors), coaster (a theme park's coasters), mini arcade, mini arena and prototype kits; input prompts (keyboard, mouse, controller button art); UI pack; light masks; liminal retro textures; skyboxes | the board, MURDERLAND's machines and rides, the controls screens, the UI |
+| `models/dead_rat.glb` | ours (`tools_mp/make_dead_rat.py`, Blender) | ours | the Dead Rat prize | replaces the cake |
+| `ui/` | ours | ours | the MEAT PARTY title, the tooth tile | the main menu |
 
-## Download by hand (browser), then drop into `assets_mp/`
+Each folder has a `SOURCES.tsv` with the page every asset came from (Kenney and Quaternius:
+`kenney_quaternius_SOURCES.tsv`). Kenney and Quaternius packs were taken from their own
+CC0 mirrors on OpenGameArt; models are kept in one Godot-friendly format each (GLB/glTF, or
+FBX where that's all a pack has).
 
-All CC0 unless marked. These are the best fits for this game; each needs a click on its page.
+## Still to download by hand (browser), then drop into `assets_mp/`
+
+The packs below aren't mirrored anywhere a script may fetch from. Already in the project
+(from the OpenGameArt mirrors): the Quaternius animation libraries, food, furniture,
+interior, monsters and props; Kenney's characters, graveyard, food, holiday, factory,
+coaster, arcade, arena, prototype kits, input prompts, UI pack, light masks, textures.
+All CC0 unless marked.
 
 **Characters and animation (the meat puppets, the full-size characters)**
 - Quaternius, [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) + [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) + [Library 2](https://quaternius.com/packs/universalanimationlibrary2.html): rigged humans with a large shared animation set. The best base for the puppets.

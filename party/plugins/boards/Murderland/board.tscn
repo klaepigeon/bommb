@@ -211,7 +211,7 @@ prev = Array[NodePath]([NodePath("../S030"), NodePath("../S090")])
 
 [node name="S032" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.861, 0, -31.680)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S033")])
 prev = Array[NodePath]([NodePath("../S031")])
 
@@ -263,7 +263,7 @@ prev = Array[NodePath]([NodePath("../S039")])
 
 [node name="S041" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.702, 0, -20.592)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S042")])
 prev = Array[NodePath]([NodePath("../S040"), NodePath("../S095")])
 
@@ -309,7 +309,7 @@ prev = Array[NodePath]([NodePath("../S047")])
 
 [node name="S049" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.362, 0, -4.457)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S050")])
 prev = Array[NodePath]([NodePath("../S048")])
 
@@ -359,7 +359,7 @@ prev = Array[NodePath]([NodePath("../S056")])
 
 [node name="S058" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.949, 0, 11.275)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S059")])
 prev = Array[NodePath]([NodePath("../S057")])
 
@@ -377,7 +377,7 @@ prev = Array[NodePath]([NodePath("../S059")])
 
 [node name="S061" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.726, 0, 12.946)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S062")])
 prev = Array[NodePath]([NodePath("../S060")])
 
@@ -508,7 +508,7 @@ prev = Array[NodePath]([NodePath("../S082")])
 
 [node name="S084" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.830, 0, -13.255)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S085")])
 prev = Array[NodePath]([NodePath("../S019")])
 
@@ -576,7 +576,7 @@ prev = Array[NodePath]([NodePath("../S094")])
 
 [node name="S096" parent="Nodes" instance=ExtResource("4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.186, 0, -4.529)
-type = 5
+type = 2
 next = Array[NodePath]([NodePath("../S097")])
 prev = Array[NodePath]([NodePath("../S048")])
 
