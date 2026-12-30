@@ -62,12 +62,20 @@ dice, Lucky Seven and the rat trap (reworded).
 | HUMAN SHIELD, BETTER TOGETHER, TUG OF WAR | 2v2 | first MEAT PARTY |
 | THE CONTROLLER, WRONG ANSWERS ONLY | 1v3 | first MEAT PARTY |
 | LAST MAN BREATHING | duel | first MEAT PARTY |
+| CONFESSION (secret answers on the pick menu) | FFA | first MEAT PARTY |
+| DON'T PRESS IT | the Butcher's / GNU's co-op | first MEAT PARTY |
 | BONE SAW | FFA | new |
 | CLEAVER RAIN | FFA, duel, 2v2 | new |
 
 The survival ones (floor is meat, run for your life, spin cycle, bone saw, cleaver rain) also
 play as the Butcher's and GNU's solo/co-op games. Super Tux Party's own twelve minigames are
-still in the rotation, unreskinned.
+still in the rotation, renamed (SKULL BOWLING, ESCAPE FROM THE FAT, OFF THE SLAB...) and put
+through `meat/minigame/rot_grade.gd` (dark red grade, fog, grain, vignette); their models
+and textures are still their own.
+
+Secret choices: `open_menu(prompt, options)` in MeatArena puts a row of cards on screen;
+each human picks with left/right and ACTION, bots answer through `ai_pick`, and
+`on_menu_done()` fires when everyone's in.
 
 How a port works: the scene is Root + Player1..4 (`tools_mp/make_meat_minigame.py` writes
 it, the info JSON and the wording); `game.gd` overrides MeatArena's hooks (`build`,
@@ -76,7 +84,6 @@ it, the info JSON and the wording); `game.gd` overrides MeatArena's hooks (`buil
 copy runs hazards and decides deaths. Test one with bots:
 `tools_mp/mg_probe.sh <id> <outdir> [FFA|2v2|1v3|Duel|NolokCoop] [secs]`.
 
-**Not ported yet:** DON'T PRESS IT (co-op bomb), CONFESSION (needs secret answers, so a
-choice UI), ORGAN TRAIL (the surgery special), the roulette encounter as a minigame (it's a
+**Not ported yet:** ORGAN TRAIL (the surgery special), the roulette encounter as a minigame (it's a
 board event on MURDERLAND), cheating/suspicion, the Cage, THE SEARCH, injuries and poisons
 on the board. Female and second-library animations still need retargeting.
