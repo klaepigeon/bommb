@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "THE CONTROLLER"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "One of you runs the machines. The rest of you run for the exit.\nTHE CONTROLLER: move the target and slam a press down on it.\nTHE RUNNERS: get one of you out through the door before the time's up."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Slam (the Controller) / Shove"

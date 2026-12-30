@@ -568,6 +568,12 @@ func prepare_minigame():
 		[2, 2]:
 			state.minigame_type = Lobby.MINIGAME_TYPES.TWO_VS_TWO
 			state.minigame_config = lobby.minigame_queue.get_random_2v2()
+	if OS.get_environment("MP_FORCE_TYPE") == "Duel":
+		state.minigame_teams = [[1], [2]]
+		state.minigame_type = Lobby.MINIGAME_TYPES.DUEL
+		state.minigame_config = lobby.minigame_queue.get_random_duel()
+		lobby.minigame_reward = lobby.MinigameReward.new()
+		lobby.minigame_reward.duel_reward = Lobby.MINIGAME_DUEL_REWARDS.TEN_COOKIES
 
 	lobby.turn += 1
 	player_turn = 1

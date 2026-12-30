@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "LAST MAN BREATHING"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Now and then the air turns foul (the vents hiss green first).\nHOLD your button to hold your breath while it's foul. Holding uses up your lungs;\nclean air fills them. Breathe the gas and it hurts. Last one breathing wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Hold your breath (hold)"

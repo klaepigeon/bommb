@@ -1,0 +1,29 @@
+{
+  "name": "MINIGAME_NAME",
+  "scene_path": "res://plugins/minigames/last_man_breathing/minigame.tscn",
+  "image_path": "res://plugins/minigames/last_man_breathing/screenshot.png",
+  "translation_directory": "res://plugins/minigames/last_man_breathing/translations",
+  "type": [
+    "Duel"
+  ],
+  "description": "MINIGAME_DESCRIPTION",
+  "controls": [
+    {
+      "actions": [
+        "spacer",
+        "up",
+        "spacer",
+        "left",
+        "down",
+        "right"
+      ],
+      "text": "MINIGAME_ACTION_MOVE"
+    },
+    {
+      "actions": [
+        "action1"
+      ],
+      "text": "MINIGAME_ACTION_1"
+    }
+  ]
+}

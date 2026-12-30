@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "HUMAN SHIELD"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Carry the parcels through the darts. One of you carries, one of you shields.\nA dart in the carrier and the parcel goes back to the start. The shield can take it.\nMost parcels delivered when time's up wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

@@ -51,6 +51,10 @@ func ground_at(_p: Node3D, pos: Vector3) -> bool: return absf(pos.x) < 5.0 and a
 func height_at(_p: Node3D, _pos: Vector3) -> float: return 0.0
 func clamp_pos(_p: Node3D, pos: Vector3) -> Vector3: return pos
 func on_push(_from: Node3D, _to: Node3D) -> void: pass
+## the action button, on the copy that moves this puppet; return true to use it instead of a shove
+func on_action(_p: Node3D) -> bool: return false
+## for team games: the winning team (0 or 1), -1 a draw, -2 to let the base decide
+func winner_team() -> int: return -2
 ## how a free-for-all ends early (default: one left standing)
 func over() -> bool: return alive().size() <= (1 if _type() == Lobby.MINIGAME_TYPES.FREE_FOR_ALL or _type() == Lobby.MINIGAME_TYPES.DUEL else 0) or _teams_left() <= 1
 ## the score label under a name ("" hides it)
@@ -219,6 +223,20 @@ func _finish() -> void:
 	_client_finish()
 	await get_tree().create_timer(3.0).timeout
 	var type := _type()
+	var w := winner_team()
+	if w != -2 and type != Lobby.MINIGAME_TYPES.FREE_FOR_ALL:
+		if type == Lobby.MINIGAME_TYPES.DUEL:
+			if w < 0:
+				lobby.minigame_duel_draw()
+			else:
+				var win := players.filter(func(p): return p.team == w)
+				var lose := players.filter(func(p): return p.team != w)
+				lobby.minigame_win_by_position([win[0].info.player_id, lose[0].info.player_id])
+		elif w < 0:
+			lobby.minigame_team_draw()
+		else:
+			lobby.minigame_team_win(w)
+		return
 	match type:
 		Lobby.MINIGAME_TYPES.TWO_VS_TWO:
 			var pts := [0, 0]
@@ -260,7 +278,7 @@ func ranking() -> Array:
 
 @rpc func _client_finish() -> void:
 	finished = true
-	_msg.text = "TIME" if alive().size() > 1 else "FINISHED"
+	_msg.text = "TIME" if t >= duration() - 0.1 else "FINISHED"
 	_msg.show()
 	for p in alive():
 		p.frozen = true

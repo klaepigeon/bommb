@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "BETTER TOGETHER"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "You're chained to your partner. Stray too far apart and the chain drags you back.\nCross the saws and the holes to the far end. If one of you goes in a hole, the chain takes the other.\nFirst pair to get both across wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

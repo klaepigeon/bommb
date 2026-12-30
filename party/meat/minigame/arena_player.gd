@@ -21,6 +21,8 @@ var speed_mul := 1.0
 var knock := Vector3.ZERO
 var vy := 0.0
 var falling := false
+## the action button held down (synced; for games that use holding)
+var holding := false
 var _push_cd := 0.0
 var _anim := ""
 var _lock := 0.0
@@ -61,11 +63,13 @@ func _physics_process(dt: float) -> void:
 			var a: Dictionary = game.ai(self, dt)
 			dir = a.get("dir", Vector2.ZERO)
 			want_push = a.get("push", false)
+			holding = a.get("hold", false)
 		else:
 			var id := info.player_id
 			dir = Vector2(Input.get_action_strength("player%d_right" % id) - Input.get_action_strength("player%d_left" % id),
 				Input.get_action_strength("player%d_down" % id) - Input.get_action_strength("player%d_up" % id))
 			want_push = Input.is_action_just_pressed("player%d_action1" % id)
+			holding = Input.is_action_pressed("player%d_action1" % id)
 	if dir.length() > 1.0:
 		dir = dir.normalized()
 	var v: Vector3 = Vector3(dir.x, 0, dir.y) * SPEED * speed_mul * game.speed_of(self)
@@ -93,11 +97,13 @@ func _physics_process(dt: float) -> void:
 		_play(anim)
 	if want_push and _push_cd <= 0.0:
 		_push_cd = PUSH_COOLDOWN
-		_do_push()
-	game.send(_sync.bind(position, rotation.y, _anim, falling))
+		if not game.on_action(self):
+			_do_push()
+	game.send(_sync.bind(position, rotation.y, _anim, falling, holding))
 
 
-@rpc("unreliable") func _sync(pos: Vector3, rot: float, anim: String, f: bool) -> void:
+@rpc("unreliable") func _sync(pos: Vector3, rot: float, anim: String, f: bool, h: bool) -> void:
+	holding = h
 	if out:
 		return
 	_lock = maxf(0.0, _lock - 0.016)
