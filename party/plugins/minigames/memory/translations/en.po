@@ -18,7 +18,7 @@ msgstr ""
 "X-Generator: Weblate 4.2-dev\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Memory"
+msgstr "GRAVE MEMORY"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr ""

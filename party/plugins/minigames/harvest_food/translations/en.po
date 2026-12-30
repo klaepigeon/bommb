@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 4.6-dev\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Harvest Food"
+msgstr "HARVEST THE ROT"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr ""

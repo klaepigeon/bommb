@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Haunted Dreams"
+msgstr "NIGHT TERRORS"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "The players must protect the child's bed from ghosts."

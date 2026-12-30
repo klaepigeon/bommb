@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 4.1-dev\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Forest Run"
+msgstr "RUN THROUGH THE ROT"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "Jump and run your way to the finish line"

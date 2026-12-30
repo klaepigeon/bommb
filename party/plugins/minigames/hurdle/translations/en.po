@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Hurdles"
+msgstr "BONE HURDLES"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "The players stand on a moving platform.\n\nDo not fall off the platform! The last player standing wins."

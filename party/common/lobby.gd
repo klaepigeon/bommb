@@ -560,6 +560,7 @@ func _goto_scene_instant(scene: PackedScene) -> void:
 	if _current_scene:
 		_current_scene.queue_free()
 	_current_scene = scene.instantiate()
+	_rot_grade(_current_scene)
 	add_child(_current_scene)
 
 func _change_scene_to_file():
@@ -567,8 +568,14 @@ func _change_scene_to_file():
 		_current_scene.queue_free()
 	_current_scene = _loaded_scene
 	_loaded_scene = null
+	_rot_grade(_current_scene)
 
 	add_child(_current_scene)
+
+## Super Tux Party's own minigames get MEAT PARTY's grade (meat/minigame/rot_grade.gd)
+func _rot_grade(scene: Node) -> void:
+	if scene.scene_file_path.contains("plugins/minigames/") and not scene is MeatArena:
+		scene.add_child(RotGrade.new())
 
 var _objects_to_load := 0
 func _load_interactive(path: String, method: Callable):

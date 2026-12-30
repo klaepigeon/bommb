@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 4.1-dev\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Escape from Lava"
+msgstr "ESCAPE FROM THE FAT"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr ""

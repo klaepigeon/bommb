@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Kernel Compiling"
+msgstr "THE SEWING MACHINE"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "The players generate energy to compile the Linux kernel. The key to press is shown on a screen.\nThe fastest player wins!"

@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Boat Rally"
+msgstr "BLOOD REGATTA"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "The players have to reach the finish line, without getting hit by a bomb"

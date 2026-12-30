@@ -15,7 +15,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Escape from Lava"
+msgstr "ESCAPE FROM THE FAT"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr "Players race against each other to reach the top, while the lava is rising beneath.\nThey have to pass through multiple doors. One of each these doors is blocked and won't open.\nThe first player that makes it safe to the top wins!"

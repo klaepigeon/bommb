@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Weblate 4.1-dev\n"
 
 msgid "MINIGAME_NAME"
-msgstr "Knock Off"
+msgstr "OFF THE SLAB"
 
 msgid "MINIGAME_DESCRIPTION"
 msgstr ""
