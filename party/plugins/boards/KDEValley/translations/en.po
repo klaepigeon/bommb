@@ -15,8 +15,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "KDE_VALLEY_TAKE_TO_CAKE"
-msgstr "Would you like me to take you to the cake?"
+msgstr "I can fly you to the DEAD RAT. I might hold on the whole way. Climb up?"
 
 msgid "KDE_VALLEY_DRAGON_NAME"
-msgstr "KDE Dragon"
+msgstr "The Skinned Dragon"
 

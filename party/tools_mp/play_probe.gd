@@ -3,12 +3,13 @@ extends Node
 ## screenshots the board and whatever comes next. -- --out=DIR --secs=90
 var out := "user://play_probe"
 const CHARACTER := "Ham"
-const BOARD := "Murderland"
+var BOARD := "Murderland"
 
 func _ready() -> void:
 	var secs := 90.0
 	var death_at := -1.0
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--board="): BOARD = a.substr(8)
 		if a.begins_with("--out="): out = a.substr(6)
 		if a.begins_with("--secs="): secs = float(a.substr(7))
 		if a.begins_with("--death="): death_at = float(a.substr(8))

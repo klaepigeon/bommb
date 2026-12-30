@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkcgquwexl5fe"
-path="res://.godot/imported/colormap.png-67b98b749301a633c1092428319a97df.ctex"
+uid="uid://bxqne6boe2my0"
+path="res://.godot/imported/forrest_ground_01_rough_1k.jpg-e3d4759f73933c275a0140858ac0f948.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets_mp/kenney/graveyard-kit/Models/FBX format/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-67b98b749301a633c1092428319a97df.ctex"]
+source_file="res://assets_mp/polyhaven/textures/forrest_ground_01/forrest_ground_01_rough_1k.jpg"
+dest_files=["res://.godot/imported/forrest_ground_01_rough_1k.jpg-e3d4759f73933c275a0140858ac0f948.ctex"]
 
 [params]
 

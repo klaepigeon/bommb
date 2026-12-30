@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rmq41betk6dn"
-path="res://.godot/imported/deaths_mp.png-f7918c85e5d06cf97fcb1a554ee03874.ctex"
+uid="uid://c40sglma08le"
+path="res://.godot/imported/brown_mud_leaves_01_arm_1k.jpg-c80a66225f414d4d00de5a685b6424e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tools_mp/deaths_mp.png"
-dest_files=["res://.godot/imported/deaths_mp.png-f7918c85e5d06cf97fcb1a554ee03874.ctex"]
+source_file="res://assets_mp/polyhaven/textures/brown_mud_leaves_01/brown_mud_leaves_01_arm_1k.jpg"
+dest_files=["res://.godot/imported/brown_mud_leaves_01_arm_1k.jpg-c80a66225f414d4d00de5a685b6424e1.ctex"]
 
 [params]
 

@@ -16,7 +16,8 @@ func _ready():
 	
 	for board in PluginSystem.board_loader.get_loaded_boards():
 		var boards := $MarginContainer/VBoxContainer/Content/VBoxContainer/Board
-		boards.add_item(board)
+		# MEAT PARTY: the boards' names on screen (their folders keep Super Tux Party's)
+		boards.add_item({"KDEValley": "ROT VALLEY", "Murderland": "MURDERLAND"}.get(board, board))
 		boards.set_item_metadata(boards.get_item_count() - 1, board)
 	$MarginContainer/VBoxContainer/Footer/Start.grab_focus()
 

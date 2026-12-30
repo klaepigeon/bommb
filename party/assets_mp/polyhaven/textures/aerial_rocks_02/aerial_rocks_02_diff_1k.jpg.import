@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8sc7w3blj0c5"
-path="res://.godot/imported/colormap.png-7df4b46f4bf3cf0c4f7eb91268934c70.ctex"
+uid="uid://ccqinrifhbw2x"
+path="res://.godot/imported/aerial_rocks_02_diff_1k.jpg-ee4a5a2fffed50d36761eb2304cd93ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets_mp/kenney/graveyard-kit/Models/OBJ format/Textures/colormap.png"
-dest_files=["res://.godot/imported/colormap.png-7df4b46f4bf3cf0c4f7eb91268934c70.ctex"]
+source_file="res://assets_mp/polyhaven/textures/aerial_rocks_02/aerial_rocks_02_diff_1k.jpg"
+dest_files=["res://.godot/imported/aerial_rocks_02_diff_1k.jpg-ee4a5a2fffed50d36761eb2304cd93ae.ctex"]
 
 [params]
 
