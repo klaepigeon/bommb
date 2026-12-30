@@ -57,8 +57,10 @@ Dino Crisis), and on top of it go the things that hardware couldn't do.
 - **Templates looked at:**
   - "Immersive" First Person Controller (MIT, Levox98). It is kept for reference under
     `thirdparty/fp_controller` as `.gd.txt`, because its `class_name Player` clashes with ours.
-    Its ledge grab and climb is the part worth porting; our player already crouches, leans,
-    sprints and carries.
+    Its ledge grab is ported as the mantle (`Player._try_mantle`, Space or pad A; tested by
+    `tools/mantle_test.gd`). It works on anything from 0.45 to 1.35 m with room on top; he comes
+    up crouched, and it's loud and costs stamina. Our player already crouches, leans, sprints
+    and carries.
   - PSX Visuals GD4 (MIT, `thirdparty/psx_visuals_gd4`): reference for the vertex-lit,
     affine shader family.
   - Lowbit PS1 Look (MIT, `addons/`): in use.

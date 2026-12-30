@@ -129,8 +129,8 @@ func _setup_input() -> void:
 	var keys := {
 		"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN], "move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 		"sprint": [KEY_SHIFT], "crouch": [KEY_C, KEY_CTRL], "interact": [KEY_E], "reload": [KEY_R],
-		"skip": [KEY_SPACE], "pause": [KEY_ESCAPE, KEY_P], "inspect": [KEY_Q], "torch": [KEY_F], "fire": [], "throw": [KEY_G], "holster": [KEY_H], "skills": [KEY_TAB, KEY_K], "power": [KEY_T], "lean_left": [KEY_Z], "lean_right": [KEY_X], "hold_breath": [KEY_B], "look_left": [], "look_right": [], "look_up": [], "look_down": []}
-	var pad := {"interact": JOY_BUTTON_A, "crouch": JOY_BUTTON_B, "reload": JOY_BUTTON_X, "skip": JOY_BUTTON_Y,
+		"skip": [KEY_SPACE], "mantle": [KEY_SPACE], "pause": [KEY_ESCAPE, KEY_P], "inspect": [KEY_Q], "torch": [KEY_F], "fire": [], "throw": [KEY_G], "holster": [KEY_H], "skills": [KEY_TAB, KEY_K], "power": [KEY_T], "lean_left": [KEY_Z], "lean_right": [KEY_X], "hold_breath": [KEY_B], "look_left": [], "look_right": [], "look_up": [], "look_down": []}
+	var pad := {"mantle": JOY_BUTTON_A, "interact": JOY_BUTTON_A, "crouch": JOY_BUTTON_B, "reload": JOY_BUTTON_X, "skip": JOY_BUTTON_Y,
 		"pause": JOY_BUTTON_START, "sprint": JOY_BUTTON_LEFT_STICK, "torch": JOY_BUTTON_RIGHT_SHOULDER,
 		"throw": JOY_BUTTON_LEFT_SHOULDER, "holster": JOY_BUTTON_DPAD_UP, "skills": JOY_BUTTON_BACK, "power": JOY_BUTTON_DPAD_DOWN,
 		"hold_breath": JOY_BUTTON_RIGHT_STICK, "lean_left": JOY_BUTTON_DPAD_LEFT, "lean_right": JOY_BUTTON_DPAD_RIGHT}

@@ -178,6 +178,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if not controls: return
 	if e.is_action_pressed("interact"): _interact()
 	if e.is_action_pressed("crouch"): crouching = not crouching
+	if e.is_action_pressed("mantle"): _try_mantle()
 	if e.is_action_pressed("torch") and has_torch: toggle_torch()
 	if e.is_action_pressed("inspect") and held: inspecting = true
 	if e.is_action_released("inspect"): inspecting = false
@@ -204,6 +205,10 @@ func _physics_process(delta: float) -> void:
 		_torch_update(delta)
 		_update_target()
 		_viewmodel(delta, 0.0)
+		return
+	if _mantle_t >= 0.0:
+		_mantle_step(delta)
+		_torch_update(delta); _update_target(); _viewmodel(delta, 0.0)
 		return
 	# move
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if controls else Vector2.ZERO
@@ -525,3 +530,80 @@ func _throw() -> void:
 	_drop()
 	b.linear_velocity = -cam.global_transform.basis.z * clampf(7.5 / maxf(0.3, b.mass), 3.0, 11.0) + velocity
 	b.angular_velocity = Vector3(randf_range(-4, 4), randf_range(-4, 4), randf_range(-4, 4))
+
+# ---------------------------------------------------------------- mantling
+## Over a sill, a table, a fallen wardrobe (after the ledge grab in Levox98's "Immersive" First
+## Person Controller, MIT, docs/PC.md): something at chest height in front of him with room on
+## top, he gets his hands on it and hauls himself up, the view dipping with the effort. Not a
+## jump: Kurt doesn't jump. Loud (it's furniture taking his weight) and it costs stamina.
+const MANTLE_MIN := 0.45     # below this it's a step (the step-up handles it)
+const MANTLE_MAX := 1.35     # above this he can't get a knee on it
+var _mantle_t := -1.0
+var _mantle_from := Vector3.ZERO
+var _mantle_to := Vector3.ZERO
+var _mantle_len := 0.7
+
+func _try_mantle() -> void:
+	if _mantle_t >= 0.0 or hidden_in or held or not is_on_floor() or stamina < 0.6: return
+	var to: Variant = mantle_spot()
+	if to == null: return
+	_mantle_from = global_position; _mantle_to = to; _mantle_t = 0.0
+	var h: float = (to as Vector3).y - global_position.y
+	_mantle_len = lerpf(0.55, 0.95, inverse_lerp(MANTLE_MIN, MANTLE_MAX, h))
+	stamina = maxf(0.0, stamina - 0.6)
+	velocity = Vector3.ZERO
+	Sfx.play_at("thud", global_position + Vector3(0, h, 0), -6.0, randf_range(0.9, 1.1))
+	Sfx.play_at("creak", global_position + Vector3(0, h, 0), -10.0, randf_range(0.9, 1.2))
+	Game.make_noise(global_position, 0.45)
+
+## Where he'd stand if he mantled now, or null.
+func mantle_spot():
+	var space := get_world_3d().direct_space_state
+	var fwd := -(Basis(Vector3.UP, _yaw).z)
+	var feet := global_position
+	var ex := [get_rid()]
+	# something in front at chest height...
+	var q := PhysicsRayQueryParameters3D.create(feet + Vector3(0, 0.9, 0), feet + Vector3(0, 0.9, 0) + fwd * 0.7, collision_mask, ex)
+	var front := space.intersect_ray(q)
+	if front.is_empty():
+		q = PhysicsRayQueryParameters3D.create(feet + Vector3(0, 0.55, 0), feet + Vector3(0, 0.55, 0) + fwd * 0.7, collision_mask, ex)
+		front = space.intersect_ray(q)
+		if front.is_empty(): return null
+	if absf((front.normal as Vector3).y) > 0.5: return null
+	# ...and its top, a little way past the edge
+	var over: Vector3 = (front.position as Vector3) + fwd * 0.35
+	q = PhysicsRayQueryParameters3D.create(Vector3(over.x, feet.y + MANTLE_MAX + 0.3, over.z), Vector3(over.x, feet.y + MANTLE_MIN - 0.05, over.z), collision_mask, ex)
+	var top := space.intersect_ray(q)
+	if top.is_empty() or (top.normal as Vector3).y < 0.75: return null
+	var h: float = (top.position as Vector3).y - feet.y
+	if h < MANTLE_MIN or h > MANTLE_MAX: return null
+	# room to crouch on top (he comes up crouched; standing is up to the ceiling)
+	var spot: Vector3 = (top.position as Vector3) + Vector3(0, 0.02, 0)
+	var shape := SphereShape3D.new(); shape.radius = 0.28
+	var sp := PhysicsShapeQueryParameters3D.new(); sp.shape = shape; sp.exclude = ex; sp.collision_mask = collision_mask
+	for y in [0.35, 0.8]:
+		sp.transform = Transform3D(Basis(), spot + Vector3(0, y, 0))
+		if not space.intersect_shape(sp, 1).is_empty(): return null
+	# and nothing between his head and there
+	q = PhysicsRayQueryParameters3D.create(feet + Vector3(0, _head_h, 0), spot + Vector3(0, 0.8, 0), collision_mask, ex)
+	if not space.intersect_ray(q).is_empty(): return null
+	return spot
+
+func _mantle_step(delta: float) -> void:
+	_mantle_t += delta / _mantle_len
+	var k := minf(_mantle_t, 1.0)
+	# up first (hands on, pull), then forward over the edge (knee on, roll)
+	var up := smoothstep(0.0, 0.62, k)
+	var over := smoothstep(0.38, 1.0, k)
+	var p := _mantle_from
+	p.y = lerpf(_mantle_from.y, _mantle_to.y, up)
+	p.x = lerpf(_mantle_from.x, _mantle_to.x, over); p.z = lerpf(_mantle_from.z, _mantle_to.z, over)
+	global_position = p
+	# the head ducks into it and comes up crouched
+	var dip := sin(k * PI) * 0.35
+	_head_h = lerpf(HEAD_STAND, HEAD_CROUCH, smoothstep(0.3, 0.9, k)) - dip * 0.5
+	head.position = Vector3(0, _head_h, 0)
+	_roll_feel = sin(k * PI) * 0.06
+	if _mantle_t >= 1.0:
+		_mantle_t = -1.0; crouching = true
+		velocity = Vector3.ZERO
