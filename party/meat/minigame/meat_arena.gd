@@ -26,6 +26,7 @@ var _hz_timer := 0.0
 var _hud_labels := {}
 var _clock: Label
 var _msg: Label
+var cam: Camera3D
 var rng := RandomNumberGenerator.new()
 
 
@@ -286,7 +287,7 @@ func _world() -> void:
 	var we := WorldEnvironment.new()
 	we.environment = e
 	add_child(we)
-	var cam := Camera3D.new()
+	cam = Camera3D.new()
 	cam.fov = 50
 	add_child(cam)
 	var c := camera_at()

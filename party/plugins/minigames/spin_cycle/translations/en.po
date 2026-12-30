@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "SPIN CYCLE"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Inside an industrial washing drum. It turns and carries you up the side:\nrun against it to stay near the bottom. Too high and you lose your footing and come down hard.\nThe drum reverses (the lights stutter first) and speeds up. Bricks tumble from the top:\nwatch for the shadow. Lose all your BALANCE and you're out."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

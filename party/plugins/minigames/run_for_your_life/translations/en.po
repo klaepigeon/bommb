@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "RUN FOR YOUR LIFE"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A corridor. The hooks are coming down it behind you, faster all the time.\nBlades sweep across it. Grab TEETH on the way if you dare.\nFirst to the end wins. Finishing isn't guaranteed."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"
