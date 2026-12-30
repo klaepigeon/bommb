@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "PICK YOUR POISON"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A row of bottles, one more than there are of you. One is THE CURE, some are tonics,\nsome are poison, and one (later on) is rat poison. Stand at a bottle before the bell.\nNobody shares. Then everyone drinks. Press at a bottle to read its label (once a game)."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Read the label (once)"

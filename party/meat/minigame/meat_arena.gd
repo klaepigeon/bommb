@@ -457,6 +457,40 @@ func prop(path: String, pos: Vector3, scale := 1.0, rot := 0.0) -> Node3D:
 	return n
 
 
+# --- stations (choice games: a choice is a place to stand) ----------------------------
+
+## which of these spots p is standing at (-1: none)
+func station_of(p: Node3D, spots: Array, r := 0.7) -> int:
+	for i in spots.size():
+		var v: Vector3 = spots[i]
+		if Vector2(p.position.x - v.x, p.position.z - v.z).length() < r:
+			return i
+	return -1
+
+
+## a lit pad on the floor to stand on
+func pad(pos: Vector3, col: Color, r := 0.6) -> MeshInstance3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.emission_enabled = true
+	m.emission = col * 0.4
+	return cylinder(r, 0.04, pos + Vector3(0, 0.02, 0), m)
+
+
+## a big line of text across the screen for a moment (every screen)
+@rpc func banner(text: String, secs := 2.0) -> void:
+	if multiplayer.is_server():
+		lobby.broadcast(banner.bind(text, secs))
+		return
+	_msg.text = text
+	_msg.add_theme_font_size_override("font_size", 64)
+	_msg.show()
+	get_tree().create_timer(secs).timeout.connect(func():
+		if not finished:
+			_msg.hide()
+			_msg.add_theme_font_size_override("font_size", 120))
+
+
 # --- bots -------------------------------------------------------------------------------
 
 func _near_enemy(p: Node3D, r: float) -> Node3D:

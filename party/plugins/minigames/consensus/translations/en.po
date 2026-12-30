@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "THE CONSENSUS"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Three doors. Stand at one. If you all pick the same door, everyone's paid and it's over.\nEvery round you don't agree costs more: a bruise, then TEETH,\nthen the door the fewest picked opens onto the pit."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"

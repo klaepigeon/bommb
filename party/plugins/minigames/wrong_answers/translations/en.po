@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "WRONG ANSWERS ONLY"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "One of you is in the control room and can see which wire is safe. The rest are at the panel.\nTHE CONTROLLER: stand on a colour to call it (the truth, or not).\nTHE PANEL: stand at a wire. When the bell goes, everyone cuts. A wrong wire bites."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
