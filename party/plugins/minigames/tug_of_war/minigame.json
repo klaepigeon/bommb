@@ -1,0 +1,29 @@
+{
+  "name": "MINIGAME_NAME",
+  "scene_path": "res://plugins/minigames/tug_of_war/minigame.tscn",
+  "image_path": "res://plugins/minigames/tug_of_war/screenshot.png",
+  "translation_directory": "res://plugins/minigames/tug_of_war/translations",
+  "type": [
+    "2v2"
+  ],
+  "description": "MINIGAME_DESCRIPTION",
+  "controls": [
+    {
+      "actions": [
+        "spacer",
+        "up",
+        "spacer",
+        "left",
+        "down",
+        "right"
+      ],
+      "text": "MINIGAME_ACTION_MOVE"
+    },
+    {
+      "actions": [
+        "action1"
+      ],
+      "text": "MINIGAME_ACTION_1"
+    }
+  ]
+}

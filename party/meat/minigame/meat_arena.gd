@@ -53,6 +53,7 @@ func clamp_pos(_p: Node3D, pos: Vector3) -> Vector3: return pos
 func on_push(_from: Node3D, _to: Node3D) -> void: pass
 ## the action button, on the copy that moves this puppet; return true to use it instead of a shove
 func on_action(_p: Node3D) -> bool: return false
+func action_cooldown(_p: Node3D) -> float: return 0.9
 ## for team games: the winning team (0 or 1), -1 a draw, -2 to let the base decide
 func winner_team() -> int: return -2
 ## how a free-for-all ends early (default: one left standing)

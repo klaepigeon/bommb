@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "TUG OF WAR"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A rope over a pit. Press on the BEAT to pull (the ring flashes).\nPull off the beat and you slip. Drag the other pair into the pit."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Pull (on the beat)"

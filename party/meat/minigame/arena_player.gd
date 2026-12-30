@@ -96,7 +96,7 @@ func _physics_process(dt: float) -> void:
 	if not frozen and _lock <= 0.0:
 		_play(anim)
 	if want_push and _push_cd <= 0.0:
-		_push_cd = PUSH_COOLDOWN
+		_push_cd = game.action_cooldown(self)
 		if not game.on_action(self):
 			_do_push()
 	game.send(_sync.bind(position, rotation.y, _anim, falling, holding))

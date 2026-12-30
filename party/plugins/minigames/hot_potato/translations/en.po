@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "HOT POTATO"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Someone's holding a ticking lump of meat. Shove someone to pass it on.\nNobody knows how long the fuse is. Don't be holding it when it goes.\nLast one standing wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Pass it (shove)"
