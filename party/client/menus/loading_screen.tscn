@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b77wt2hlphw2"]
 
 [ext_resource type="Theme" uid="uid://d3w3vt3s6ujoh" path="res://assets/defaults/default_theme.tres" id="2"]
-[ext_resource type="Texture2D" uid="uid://do4atdfkvupja" path="res://assets/textures/title/Title.png" id="2_u35to"]
+[ext_resource type="Texture2D" path="res://assets_mp/ui/title.png" id="2_u35to"]
 [ext_resource type="Script" path="res://client/menus/loading_screen.gd" id="3"]
 
 [node name="Control" type="Control"]

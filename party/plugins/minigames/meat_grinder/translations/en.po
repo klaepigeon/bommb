@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "MEAT GRINDER"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "A conveyor belt runs into a grinder. Walk against it.\nGrab the TEETH riding the belt. Don't be under a press when it comes down.\nShove people towards the grinder. Most TEETH when the belt stops wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

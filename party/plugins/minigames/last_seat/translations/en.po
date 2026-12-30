@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "THE LAST SEAT"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Musical chairs, with one chair too few. Walk while the music plays.\nWhen the ALARM goes, get in a chair. Shove people out of theirs.\nWhoever's left standing doesn't leave. Every round, a chair goes."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

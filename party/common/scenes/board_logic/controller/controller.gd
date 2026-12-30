@@ -396,6 +396,11 @@ func relocate_cake() -> void:
 
 func _on_next_player():
 	if player_turn <= len(players):
+		# MEAT PARTY testing: MP_FORCE_MINIGAME goes straight to the minigame
+		if OS.get_environment("MP_FORCE_MINIGAME") != "":
+			player_turn = len(players) + 1
+			prepare_minigame()
+			return
 		# MEAT PARTY: a board can take over a turn (a ghost's turn on MURDERLAND)
 		var board := get_parent()
 		if board.has_method("takes_turn") and board.takes_turn(players[player_turn - 1]):
@@ -539,6 +544,17 @@ func prepare_minigame():
 		blue_team = red_team
 		red_team = tmp
 
+	# MEAT PARTY testing: MP_FORCE_TYPE=FFA|2v2|1v3 picks the teams
+	match OS.get_environment("MP_FORCE_TYPE"):
+		"FFA":
+			blue_team = [1, 2, 3, 4]
+			red_team = []
+		"2v2":
+			blue_team = [1, 2]
+			red_team = [3, 4]
+		"1v3":
+			blue_team = [1, 2, 3]
+			red_team = [4]
 	var state = Lobby.MinigameState.new()
 	state.minigame_teams = [blue_team, red_team]
 

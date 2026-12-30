@@ -75,7 +75,7 @@ func _say(player: Node3D, text: String) -> void:
 # resurrection squares bring one back for free. The list lives on the lobby, which
 # outlasts the board scene between minigames.
 const COME_BACK := 15
-const GHOST_TINT := Color(0.55, 0.8, 1.0)
+const GHOST_TINT := Color(0.35, 1.0, 0.45)
 
 
 func _ghosts() -> Dictionary:

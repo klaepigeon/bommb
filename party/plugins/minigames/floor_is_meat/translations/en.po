@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "FLOOR IS MEAT"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Steel plates over a pit of meat. One by one the plates go:\neach one glows red and shakes, then drops. Later, whole rows go at once.\nShove whoever's next to you off their plate. Last one standing wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"

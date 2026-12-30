@@ -12,6 +12,12 @@ func _init():
 # Utility function that should not be called use
 # get_random_1v3/get_random_2v2/get_random_duel/get_random_ffa/get_random_nolok/get_random_gnu.
 func _get_random_minigame(type: String) -> MinigameLoader.MinigameConfigFile:
+	# MEAT PARTY testing: MP_FORCE_MINIGAME=<plugin folder> always picks that one
+	var forced := OS.get_environment("MP_FORCE_MINIGAME")
+	if forced != "":
+		for m in _minigames + _played:
+			if m.filename.get_base_dir().get_file() == forced:
+				return m
 	for i in range(len(_minigames)):
 		if type in _minigames[i].type:
 			var minigame := _minigames[i]
