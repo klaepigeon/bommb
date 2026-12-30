@@ -75,7 +75,7 @@ bpy.context.view_layer.objects.active = bpy.context.scene.objects[0]
 bpy.ops.object.join()
 r = bpy.context.active_object
 r.name = 'DeadRat'
-r.scale = (0.9, 0.9, 0.9)
+r.scale = (0.42, 0.42, 0.42)
 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_yup=True)
 print('RAT OK', out)

@@ -8,7 +8,7 @@ func _init() -> void:
 	item_cost = 5
 
 func get_description() -> String:
-	return "Place this trap on a space to rob cookies from the player who lands on it"
+	return "A rat trap. Set it on a space: whoever lands there loses TEETH to you."
 
 func activate_trap(from_player: Node3D, trap_player: Node3D,
 		_controller: Node3D):

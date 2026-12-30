@@ -45,6 +45,7 @@ func _ready() -> void:
 	add_child(presser)
 	if death_at > 0:
 		_force_death.call_deferred(death_at)
+
 	while t < secs:
 		await get_tree().create_timer(6.0).timeout
 		t += 6.0
@@ -64,10 +65,11 @@ func _force_death(at: float) -> void:
 	await get_tree().create_timer(at).timeout
 	for b in get_tree().root.find_children("*", "Node3D", true, false):
 		if b.has_method("_client_death") and b.has_node("Controller"):
-			var p = b.get_node("Controller").get_player_by_player_id(1)
+			var p = b.get_node("Controller").get_player_by_player_id(3)
 			if p:
-				b.get_node("Controller").camera_focus = p.space
-			b._client_death(1, "shot")
+				b.get_node("Controller").camera_focus = p
+			await get_tree().create_timer(0.8).timeout
+			b._client_death(3, "shot")
 			await get_tree().create_timer(0.5).timeout
 			_snap("death_a")
 			await get_tree().create_timer(1.6).timeout

@@ -8,7 +8,7 @@ func _init() -> void:
 	item_cost = 2
 
 func get_description() -> String:
-	return "Use this special dice to roll a guaranteed seven!"
+	return "A loaded die. Your next roll is a seven, guaranteed."
 
 func activate(_player: Node3D, _controller: Node3D):
 	return 7
