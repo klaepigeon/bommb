@@ -57,7 +57,10 @@ func action_cooldown(_p: Node3D) -> float: return 0.9
 ## for team games: the winning team (0 or 1), -1 a draw, -2 to let the base decide
 func winner_team() -> int: return -2
 ## how a free-for-all ends early (default: one left standing)
-func over() -> bool: return alive().size() <= (1 if _type() == Lobby.MINIGAME_TYPES.FREE_FOR_ALL or _type() == Lobby.MINIGAME_TYPES.DUEL else 0) or _teams_left() <= 1
+func over() -> bool:
+	if _survival():
+		return alive().is_empty()
+	return alive().size() <= (1 if _type() == Lobby.MINIGAME_TYPES.FREE_FOR_ALL or _type() == Lobby.MINIGAME_TYPES.DUEL else 0) or _teams_left() <= 1
 ## the score label under a name ("" hides it)
 func score_text(id: int) -> String: return "%d TEETH" % score.get(id, 0) if score.get(id, 0) > 0 else ""
 ## the camera
@@ -96,6 +99,11 @@ func _ready() -> void:
 
 func _type() -> int:
 	return lobby.minigame_state.minigame_type
+
+
+## the Butcher's and GNU's games: everyone against the room, survive to win
+func _survival() -> bool:
+	return _type() in [Lobby.MINIGAME_TYPES.NOLOK_SOLO, Lobby.MINIGAME_TYPES.NOLOK_COOP, Lobby.MINIGAME_TYPES.GNU_SOLO, Lobby.MINIGAME_TYPES.GNU_COOP]
 
 
 func alive() -> Array:
@@ -224,6 +232,13 @@ func _finish() -> void:
 	_client_finish()
 	await get_tree().create_timer(3.0).timeout
 	var type := _type()
+	if _survival():
+		var lived := not alive().is_empty()
+		if type == Lobby.MINIGAME_TYPES.NOLOK_SOLO or type == Lobby.MINIGAME_TYPES.NOLOK_COOP:
+			lobby.minigame_nolok_win() if lived else lobby.minigame_nolok_loose()
+		else:
+			lobby.minigame_gnu_win() if lived else lobby.minigame_gnu_loose()
+		return
 	var w := winner_team()
 	if w != -2 and type != Lobby.MINIGAME_TYPES.FREE_FOR_ALL:
 		if type == Lobby.MINIGAME_TYPES.DUEL:

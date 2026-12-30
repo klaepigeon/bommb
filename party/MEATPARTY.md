@@ -40,3 +40,43 @@ match with AI and screenshots it).
 4. **The meat puppets** as characters (needs the Quaternius packs downloaded).
 5. **Deaths, ghosts and the death animations**, then cheating/suspicion, THE SEARCH.
 6. **Minigames**, ported one at a time, each through Super Tux Party's info/try screen.
+
+## Where it stands
+
+**Boards.** ROT VALLEY (Super Tux Party's KDE Valley, reskinned: dead ground, a red lake,
+graves; the Skinned Dragons sometimes drop you) and MURDERLAND. Both extend
+`meat/meat_board.gd` (MeatBoard): the host's lines, deaths with blood, **ghosts** (green,
+floating; a ghost's turn is scavenge / haunt the leader / pay 15 TEETH to come back; the
+resurrection squares bring one back) and the Lazarus Rat.
+
+**Items.** Bone Dice (1-9), Meat Cleaver, Lazarus Rat, Butcher's Hook, plus Super Tux Party's
+dice, Lucky Seven and the rat trap (reworded).
+
+**Minigames** (`plugins/minigames/<id>/game.gd`, each a `MeatArena`, `meat/minigame/`):
+
+| game | format | from |
+|---|---|---|
+| MEAT GRINDER, FLOOR IS MEAT, THE LAST SEAT, RUN FOR YOUR LIFE, SPIN CYCLE | FFA | first MEAT PARTY |
+| HOT POTATO, HOOK LINE AND SINKER, DEAD WEIGHT | FFA | first MEAT PARTY |
+| PICK YOUR POISON, THE CONSENSUS (choices are places to stand) | FFA | first MEAT PARTY |
+| HUMAN SHIELD, BETTER TOGETHER, TUG OF WAR | 2v2 | first MEAT PARTY |
+| THE CONTROLLER, WRONG ANSWERS ONLY | 1v3 | first MEAT PARTY |
+| LAST MAN BREATHING | duel | first MEAT PARTY |
+| BONE SAW | FFA | new |
+| CLEAVER RAIN | FFA, duel, 2v2 | new |
+
+The survival ones (floor is meat, run for your life, spin cycle, bone saw, cleaver rain) also
+play as the Butcher's and GNU's solo/co-op games. Super Tux Party's own twelve minigames are
+still in the rotation, unreskinned.
+
+How a port works: the scene is Root + Player1..4 (`tools_mp/make_meat_minigame.py` writes
+it, the info JSON and the wording); `game.gd` overrides MeatArena's hooks (`build`,
+`server_tick`, `client_tick`, `hz_state`/`apply_hz`, `ai`, `ground_at`, `drift`,
+`on_action`, `winner_team`...). Each puppet is moved by whoever controls it; the server's
+copy runs hazards and decides deaths. Test one with bots:
+`tools_mp/mg_probe.sh <id> <outdir> [FFA|2v2|1v3|Duel|NolokCoop] [secs]`.
+
+**Not ported yet:** DON'T PRESS IT (co-op bomb), CONFESSION (needs secret answers, so a
+choice UI), ORGAN TRAIL (the surgery special), the roulette encounter as a minigame (it's a
+board event on MURDERLAND), cheating/suspicion, the Cage, THE SEARCH, injuries and poisons
+on the board. Female and second-library animations still need retargeting.

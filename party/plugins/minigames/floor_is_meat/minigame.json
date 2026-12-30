@@ -4,7 +4,11 @@
   "image_path": "res://plugins/minigames/floor_is_meat/screenshot.png",
   "translation_directory": "res://plugins/minigames/floor_is_meat/translations",
   "type": [
-    "FFA"
+    "FFA",
+    "NolokSolo",
+    "NolokCoop",
+    "GnuSolo",
+    "GnuCoop"
   ],
   "description": "MINIGAME_DESCRIPTION",
   "controls": [

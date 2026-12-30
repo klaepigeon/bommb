@@ -4,7 +4,11 @@
   "image_path": "res://plugins/minigames/bone_saw/screenshot.png",
   "translation_directory": "res://plugins/minigames/bone_saw/translations",
   "type": [
-    "FFA"
+    "FFA",
+    "NolokSolo",
+    "NolokCoop",
+    "GnuSolo",
+    "GnuCoop"
   ],
   "description": "MINIGAME_DESCRIPTION",
   "controls": [

@@ -6,7 +6,11 @@
   "type": [
     "FFA",
     "Duel",
-    "2v2"
+    "2v2",
+    "NolokSolo",
+    "NolokCoop",
+    "GnuSolo",
+    "GnuCoop"
   ],
   "description": "MINIGAME_DESCRIPTION",
   "controls": [

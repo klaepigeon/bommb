@@ -568,6 +568,10 @@ func prepare_minigame():
 		[2, 2]:
 			state.minigame_type = Lobby.MINIGAME_TYPES.TWO_VS_TWO
 			state.minigame_config = lobby.minigame_queue.get_random_2v2()
+	if OS.get_environment("MP_FORCE_TYPE") == "NolokCoop":
+		state.minigame_teams = [[1, 2, 3, 4]]
+		state.minigame_type = Lobby.MINIGAME_TYPES.NOLOK_COOP
+		state.minigame_config = lobby.minigame_queue.get_random_nolok_coop()
 	if OS.get_environment("MP_FORCE_TYPE") == "Duel":
 		state.minigame_teams = [[1], [2]]
 		state.minigame_type = Lobby.MINIGAME_TYPES.DUEL
