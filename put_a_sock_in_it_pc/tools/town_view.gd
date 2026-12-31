@@ -20,7 +20,8 @@ func _initialize() -> void:
 	for i in 20: await process_frame
 	L.set_cutscene(false)
 	L.marta.active = false; L.marta.visible = false
-	L.hud.visible = false if L.get("hud") else false
+	if L.hud: L.hud.visible = false
+	if L.socko: L.socko.visible = false
 	# a long street run: the street cell with the most street neighbours
 	var best_street = null; var bs := -1
 	var square = null; var edge = null
@@ -39,7 +40,7 @@ func _initialize() -> void:
 	var views := []
 	if best_street != null:
 		var c0: Vector2i = best_street
-		var look := L.centre(c0) + Vector3(3, 1.5, 0)
+		var look: Vector3 = L.centre(c0) + Vector3(3, 1.5, 0)
 		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			if L.maze.inside(c0 + d) and L.maze.is_open(c0, c0 + d) and L.maze.theme[c0 + d] in L.TOWN: look = L.centre(c0 + d * 2) + Vector3(0, 2.2, 0); break
 		views.append(["a_street", L.centre(c0) + Vector3(0, 0, 0), look])
@@ -48,12 +49,17 @@ func _initialize() -> void:
 	for cit in L.citizens.slice(0, 3):
 		var f: Vector3 = cit.global_position + (cit.global_transform.basis.z * -2.4)
 		views.append(["d_" + cit.id, Vector3(f.x, 0, f.z), cit.global_position + Vector3(0, 1.3, 0)])
-	views.append(["e_up_at_dome", views[0][1], views[0][1] + Vector3(38, 22, -62)])
+	views.append(["e_up_at_dome", views[0][1], views[0][1] + Vector3(38, 18, -62)])
 	for v in views:
 		var p = L.player
 		p.global_position = v[1]
 		var d: Vector3 = (v[2] as Vector3) - (p.global_position + Vector3(0, 1.62, 0))
 		p._yaw = atan2(-d.x, -d.z); p._pitch = atan2(d.y, Vector2(d.x, d.z).length()); p._apply_view()
+		if L.hud: L.hud.visible = false
+		if L.socko: L.socko.visible = false
+		var dl = root.get_node("Dialogue")
+		if "visible" in dl: dl.visible = false
+		for c in dl.get_children(): if "visible" in c: c.visible = false
 		for i in 14: await process_frame
 		root.get_viewport().get_texture().get_image().save_png(out.path_join(v[0] + ".png"))
 		printerr("VIEW ", v[0])

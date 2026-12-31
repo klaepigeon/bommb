@@ -77,6 +77,13 @@ func build() -> void:
 		var k := ExportedFlat.new(fl, [], true); k.meat = BLUE; world.add_child(k); kits.append(k)
 	kit = kits[1]
 	kit_home = ExportedFlat.new(0.0, [], true); world.add_child(kit_home)
+	# the moon over the town: shadowed, so only the open streets get it; rooms keep their ceilings' dark
+	var moon := DirectionalLight3D.new(); moon.name = "Moon"
+	moon.light_color = Color("8fa6e0"); moon.light_energy = 0.75; moon.shadow_enabled = true
+	moon.directional_shadow_max_distance = 40.0; moon.shadow_blur = 1.5
+	moon.rotation = Vector3(deg_to_rad(-38), deg_to_rad(-30), 0)
+	add_child(moon)
+	e.background_color = Color("070b22")
 	maze.w = 12; maze.h = 10; maze.town = true
 	maze.generate_good(SEED)
 	# how far each cell is from the hole, walking: the further, the deeper the meat
