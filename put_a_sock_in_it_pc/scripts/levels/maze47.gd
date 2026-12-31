@@ -24,7 +24,7 @@ const NAV := 0.5             # her grid
 ## façades HS tall (ochre render over a slate plinth, windows, a cornice), gas lamps.
 const HS := 6.2
 const TOWN := ["street", "square"]
-const OCHRE := [Color(1.25, 1.0, 0.62), Color(1.3, 1.2, 0.95), Color(1.15, 0.85, 0.6)]
+const OCHRE := [Color(1.45, 1.32, 1.05), Color(1.5, 1.45, 1.3), Color(1.4, 1.2, 0.95)]
 ## The flat gone to meat the colour of the hole.
 const BLUE := {"meat_dark": Color(0.05, 0.08, 0.26), "meat_light": Color(0.24, 0.42, 0.86), "meat_vein": Color(0.04, 0.02, 0.2),
 	"meat_glow": Vector3(0.05, 0.12, 0.45), "paint_tint": Vector3(0.62, 0.72, 1.0), "glass": Color(0.5, 0.6, 1.0, 1.0)}
@@ -307,6 +307,12 @@ func _frontage(p0: Vector3, p1: Vector3, n: Vector3, seed_i: int) -> void:
 		var wpos := mid + Vector3(0, y, 0) + n * 0.015
 		var mi := Build.box(world, wpos, along.abs() * 0.9 + Vector3(0, 1.15, 0) + n.abs() * 0.02, _win_lit if lit else _win_dark, false)
 		mi.name = "Window"
+		if lit:
+			# warm spill onto the cobbles. Under _pc_shadows' threshold (no shadow, cheap), and too
+			# weak to count as light for a citizen who wants it (WorldGoal.light_at)
+			var spill := OmniLight3D.new(); spill.light_color = Color("ffb062"); spill.light_energy = 0.3
+			spill.omni_range = 5.5; spill.omni_attenuation = 1.4
+			world.add_child(spill); spill.global_position = wpos + n * 0.9 - Vector3(0, 0.4, 0)
 		# the frame and the sill
 		Build.box(world, wpos + Vector3(0, -0.64, 0) + n * 0.06, along.abs() * 1.15 + Vector3(0, 0.08, 0) + n.abs() * 0.14, _cornice, false)
 		Build.box(world, wpos + Vector3(0, 0.66, 0) + n * 0.04, along.abs() * 1.1 + Vector3(0, 0.12, 0) + n.abs() * 0.08, _cornice, false)
@@ -539,6 +545,10 @@ func _citizen(id: String, kind: String, c: Vector2i, rng: RandomNumberGenerator)
 			_solid(lp + Vector3(0, 1.5, 0), Vector3(0.14, 3.0, 0.14))
 			var to_mid := (centre(c) - at).normalized()
 			g = WorldGoal.light(at + Vector3(0, 1.0, 0) + to_mid * 0.35, 7.0, 8.0)
+			# just enough cold light to make them out in the dark: a shape, not a lit person.
+			# (Counts for about 1 of the 7 they want.)
+			var fill := OmniLight3D.new(); fill.light_color = Color("7d8fc0"); fill.light_energy = 0.12
+			fill.omni_range = 2.2; world.add_child(fill); fill.global_position = at + Vector3(0, 1.9, 0) + to_mid * 0.6
 		"away":
 			g = WorldGoal.away(at, 14.0, 10.0, 5.0)
 		"weight":

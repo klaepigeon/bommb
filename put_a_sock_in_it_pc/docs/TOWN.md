@@ -45,6 +45,19 @@ The goals cover any means because the systems do:
 - Noise is a world event Marta hears.
 - `WorldGoal.light_at` measures every light that actually reaches a point, the torch included.
 
+Marta is bound by the same physics (`MartaHunter._lean_on_things`):
+- She collides with furniture-layer props and leans into whatever is in her way: 380 N, or 620 N
+  on Kurt's trail. A light crate slides; two heavy ones braced in a doorway hold.
+- After 3.5 s held up, she slams it. Everything she's touching jumps, and the noise is as loud as
+  noise gets.
+- So a barricade buys time, not safety, and the slam tells everything nearby where she is.
+- A citizen's goal latches once met, so her breaking in later doesn't undo the help.
+
+The town's light is also measured:
+- Lit windows spill warm light onto the cobbles. They're kept under the shadow threshold.
+- Citizen A has a faint cold fill so they can be made out in the dark.
+- Together these give about 0.9 of the 7 Citizen A wants. The test checks they don't solve it.
+
 When all five are helped, 48's door opens. Each citizen sets `town_<id>` when helped.
 
 ## Placeholders
@@ -65,3 +78,5 @@ placeholder.
 - 48's door opens.
 - On a fresh load, the same goals are met by other means: the torch instead of the lamp, crates
   without Kurt, shot off the shelf instead of knocked off.
+- Marta shoves a light crate out of her way. A real barricade holds her at first, then she slams
+  it.

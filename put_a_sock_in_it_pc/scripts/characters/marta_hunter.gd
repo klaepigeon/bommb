@@ -60,9 +60,17 @@ signal listening(spot: Node)
 const POISE_MAX := 40.0
 var poise := POISE_MAX
 var _shove := Vector3.ZERO
+## Things in her way: she leans into them (SHOVE newtons, more on his trail). A light crate
+## slides; two heavy ones braced in a doorway hold. Held up long enough, she slams the lot.
+const SHOVE := 380.0
+const SHOVE_CHASE := 620.0
+const SLAM_AFTER := 3.5
+var _blocked := 0.0
+var _pushing := false
 
 func _ready() -> void:
-	collision_layer = 8; collision_mask = 1
+	# the world (1) and the furniture (32): what Kurt piles up is in her way too (docs/TOWN.md)
+	collision_layer = 8; collision_mask = 1 | 32
 	var cs := CollisionShape3D.new(); var cap := CapsuleShape3D.new(); cap.radius = 0.3; cap.height = 1.8
 	cs.shape = cap; cs.position.y = 0.9; add_child(cs)
 	body = MartaSeated.new(true, evolution); add_child(body)
@@ -380,16 +388,46 @@ func _follow(delta: float, speed: float) -> bool:
 	velocity.y = -2.0
 	var before := global_position
 	move_and_slide()
+	_lean_on_things(delta, velocity.normalized())
 	# caught on something the grid doesn't know (a chair someone moved): after a moment, give up
 	# on this point and make for the next one
 	if global_position.distance_to(before) < speed * delta * 0.2:
 		_stuck += delta
-		if _stuck > 0.5: _stuck = 0.0; _pi += 1
+		# (unless what's stopping her is a thing she can shove: then she keeps at it, see _lean_on_things)
+		if _stuck > 0.5 and not _pushing: _stuck = 0.0; _pi += 1
 	else:
 		_stuck = 0.0
 	_face(global_position + d, delta * 6.0)
 	_walk += delta * speed * 4.0
 	return false
+
+func _lean_on_things(delta: float, dir: Vector3) -> void:
+	var pushing := false
+	var hit: Array[RigidBody3D] = []
+	for i in get_slide_collision_count():
+		var col := get_slide_collision(i)
+		var rb := col.get_collider() as RigidBody3D
+		if rb == null or rb.freeze or hit.has(rb): continue
+		hit.append(rb)
+		var n := col.get_normal(); n.y = 0.0
+		var push := (-n).normalized() if n.length() > 0.1 else Vector3(dir.x, 0, dir.z)
+		var f := SHOVE_CHASE if state in ["chase", "search"] else SHOVE
+		rb.sleeping = false
+		rb.apply_impulse(push * f * delta, col.get_position() - rb.global_position)
+		pushing = true
+	_pushing = pushing
+	if not pushing:
+		_blocked = maxf(0.0, _blocked - delta * 2.0)
+		return
+	_blocked += delta
+	if _blocked < SLAM_AFTER: return
+	# she throws herself at it: everything she's touching jumps, and the whole place hears
+	_blocked = 0.0
+	for rb in hit:
+		rb.apply_central_impulse((Vector3(dir.x, 0, dir.z) * 7.0 + Vector3.UP * 2.5) * minf(rb.mass, 40.0))
+	Sfx.play_at("door_slam", global_position + dir * 0.5 + Vector3.UP, 4.0, randf_range(0.6, 0.75))
+	Game.make_noise(global_position, 1.0)
+	_shove -= dir * 1.5     # and rocks back from it
 
 func _stand(_delta: float) -> void:
 	velocity = Vector3.ZERO

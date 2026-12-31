@@ -53,6 +53,8 @@ func _initialize() -> void:
 		var dd: float = g.global_position.distance_to(a.global_position)
 		if not g.lit and dd < bd: bd = dd; lamp = g
 	_check(lamp != null, "citizen_a's lamp is out")
+	var lux0: float = WorldGoal.light_at(a.goal, a.goal.global_position)
+	_check(lux0 < 7.0 * 0.7, "citizen_a starts in the dark (%.1f of 7: windows and fill don't solve it)" % lux0)
 	if lamp: lamp.light()
 	await _until(func(): return a.is_helped(), 20.0, "light: relighting the lamp helps citizen_a")
 	# weight: Kurt and one heavy crate on the plate
@@ -92,6 +94,8 @@ func _initialize() -> void:
 	radio.global_position = e.global_position + Vector3(0.4, 1.0, 0.4); radio.linear_velocity = Vector3.ZERO
 	await _until(func(): return e.is_helped(), 20.0, "delivered: the radio brought to citizen_e helps them")
 	await _until(func(): return not L.exit_door.locked, 5.0, "all five helped: 48's door opens")
+	# ---- she's bound by the same physics: crates are in her way
+	await _marta_and_things(d)
 	# ---- pass 2: other means for the same goals
 	await _load()
 	_check(L.exit_door.locked, "a fresh town: locked again")
@@ -118,6 +122,42 @@ func _initialize() -> void:
 	await _until(func(): return radio.global_position.y < 1.0, 10.0, "delivered: shot off the shelf, it falls")
 	printerr("TOWN fails=%d" % fails)
 	quit()
+
+func _marta_and_things(d) -> void:
+	var m = L.marta
+	L.player.global_position = L.centre(L.maze.start) + Vector3(0, 0.05, 0)
+	# a light crate in a straight run: she shoves it out of her way
+	var run = null
+	for y in L.maze.h:
+		for x in L.maze.w:
+			var c := Vector2i(x, y)
+			for dd in [Vector2i(1, 0), Vector2i(0, 1)]:
+				if run == null and L.maze.inside(c + dd * 2) and L.maze.is_open(c, c + dd) and L.maze.is_open(c + dd, c + dd * 2) \
+						and not L.maze.safe.has(c) and not L.maze.safe.has(c + dd) and not L.maze.safe.has(c + dd * 2) \
+						and c.distance_to(L.maze.start) > 4: run = [c, dd]
+	_check(run != null, "a straight run to test her in")
+	if run == null: return
+	var c0: Vector2i = run[0]; var dv: Vector2i = run[1]
+	var cr = L._crate(L.centre(c0 + dv) + Vector3(0, 0.3, 0), false)
+	var at0: Vector3 = cr.global_position
+	m.global_position = L.centre(c0); m.active = true
+	m.set_state("investigate"); m.go_to(L.centre(c0 + dv * 2))
+	await _until(func(): return cr.global_position.distance_to(at0) > 0.4, 12.0, "Marta shoves a light crate in her way (it's not a ghost to her)")
+	# citizen_d's barricade: she doesn't walk through it, she has to slam it
+	var out_dir: Vector3 = d.goal.global_position - d.global_position; out_dir.y = 0; out_dir = out_dir.normalized()
+	var slams := [0]
+	var on_noise := func(pos: Vector3, loud: float): if loud >= 1.0 and pos.distance_to(d.goal.global_position) < 3.0: slams[0] += 1
+	game.noise.connect(on_noise)
+	m.global_position = d.goal.global_position + out_dir * 2.2; m.global_position.y = 0.0
+	m.set_state("investigate"); m.go_to(d.global_position)
+	var t0 := Time.get_ticks_msec(); var through := false
+	while Time.get_ticks_msec() - t0 < 2500:
+		await physics_frame
+		if m.global_position.distance_to(d.global_position) < 1.0: through = true
+	_check(not through, "the barricade holds her at first")
+	await _until(func(): return slams[0] > 0, 20.0, "held up, she slams it (a loud noise at the doorway)")
+	game.noise.disconnect(on_noise)
+	m.active = false
 
 func _aim(p: Node3D, at: Vector3) -> void:
 	var d: Vector3 = at - p.cam.global_position
