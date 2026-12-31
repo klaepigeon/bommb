@@ -11,9 +11,10 @@ rm -rf "$B"; mkdir -p "$B/windows" "$B/linux" ../dist
 "$G" --headless --path . --import >/dev/null 2>&1 || true
 "$G" --headless --path . --export-release "Windows Desktop" "$B/windows/PutASockInIt.exe"
 "$G" --headless --path . --export-release "Linux" "$B/linux/PutASockInIt.x86_64"
-for p in windows linux; do
-	test -s "$B/$p/PutASockInIt.pck" || { echo "no pck for $p"; exit 1; }
-done
+# Windows: one self-contained .exe (the game's data embedded); Linux: binary + .pck
+test -s "$B/windows/PutASockInIt.exe" || { echo "no exe for windows"; exit 1; }
+test ! -e "$B/windows/PutASockInIt.pck" || { echo "windows pck should be embedded"; exit 1; }
+test -s "$B/linux/PutASockInIt.pck" || { echo "no pck for linux"; exit 1; }
 # the release must boot: title, then a new game into Flat 47, and quit on its own
 OUT=$(timeout 180 "$B/linux/PutASockInIt.x86_64" --headless -- --smoke 2>&1) || true
 echo "$OUT" | tail -5
