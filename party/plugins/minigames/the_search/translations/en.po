@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "THE SEARCH"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "The showroom's dark, and there are scraps of paper hidden in it. Whoever finds the most wins.\nWalk over a scrap to pick it up; you only see them up close.\nThen everyone chooses, in secret: KEEP your scraps (2 TEETH each), or LAY THEM ON THE TABLE."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Shove"
