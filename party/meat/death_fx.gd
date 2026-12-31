@@ -69,24 +69,27 @@ static func spray(parent: Node3D, at: Vector3, dir: Vector3, n := 40) -> void:
 
 ## A pool spreading under a body, left on the floor.
 static func pool(parent: Node3D, at: Vector3, radius := 0.9, secs := 2.0) -> void:
+	# a splat texture on a flat quad (assets_mp/fx/blood_pool_*.png): an irregular pool with
+	# spatter round it, dark and wet but not plastic
 	var mi := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = radius
-	cm.bottom_radius = radius
-	cm.height = 0.01
-	cm.radial_segments = 12
+	var qm := QuadMesh.new()
+	qm.size = Vector2(radius * 2.6, radius * 2.6)
+	qm.orientation = PlaneMesh.FACE_Y
 	var m := StandardMaterial3D.new()
-	m.albedo_color = blood_colour().darkened(0.15)
-	m.roughness = 0.15
-	m.metallic_specular = 0.9
-	cm.material = m
-	mi.mesh = cm
+	m.albedo_texture = load("res://assets_mp/fx/blood_pool_%d.png" % (randi() % 3))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.5
+	m.roughness = 0.32
+	m.metallic_specular = 0.6
+	qm.material = m
+	mi.mesh = qm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(mi)
-	mi.position = Vector3(at.x, at.y + 0.02, at.z)
+	mi.position = Vector3(at.x, at.y + 0.015 + randf() * 0.004, at.z)
 	mi.scale = Vector3(0.05, 1, 0.05)
 	mi.rotation.y = randf() * TAU
 	var tw := mi.create_tween()
-	tw.tween_property(mi, "scale", Vector3(1.0, 1, 0.8), secs).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tw.tween_property(mi, "scale", Vector3(1.0, 1, 0.85), secs).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
 
 ## A cloud that hangs and drifts (gas: sick green; dust: grey).

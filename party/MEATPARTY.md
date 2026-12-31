@@ -64,6 +64,8 @@ dice, Lucky Seven and the rat trap (reworded).
 | LAST MAN BREATHING | duel | first MEAT PARTY |
 | CONFESSION (secret answers on the pick menu) | FFA | first MEAT PARTY |
 | DON'T PRESS IT | the Butcher's / GNU's co-op | first MEAT PARTY |
+| ORGAN TRAIL (surgeon and patient) | 2v2 | first MEAT PARTY |
+| THE SEARCH (a race that's a trust test: lay the scraps down and everyone gets a DEAD RAT) | FFA | first MEAT PARTY |
 | BONE SAW | FFA | new |
 | CLEAVER RAIN | FFA, duel, 2v2 | new |
 
@@ -84,6 +86,12 @@ it, the info JSON and the wording); `game.gd` overrides MeatArena's hooks (`buil
 copy runs hazards and decides deaths. Test one with bots:
 `tools_mp/mg_probe.sh <id> <outdir> [FFA|2v2|1v3|Duel|NolokCoop] [secs]`.
 
-**Not ported yet:** ORGAN TRAIL (the surgery special), the roulette encounter as a minigame (it's a
-board event on MURDERLAND), cheating/suspicion, the Cage, THE SEARCH, injuries and poisons
-on the board. Female and second-library animations still need retargeting.
+**The Cage.** Red squares are punishments: the Cage (a tumble of dice over the player) picks
+a broken finger (-2 to two rolls), the collection plate, a dose (-1 to three rolls), the
+drain (TEETH to whoever's last) or, rarely, death. PICK YOUR POISON's drinks also stay with
+you as roll modifiers. (Debug: `MP_ALL_RED=1` makes every square a red one.)
+
+**Not ported yet:** cheating and suspicion (the Caller watching, getting caught), the
+roulette encounter as a minigame (it's a board event on MURDERLAND), injuries as lasting
+body damage (they're roll penalties for now). Female and second-library animations still
+need retargeting.
