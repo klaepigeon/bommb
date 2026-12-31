@@ -13,7 +13,8 @@ config_version=5
 config/name="MEAT PARTY"
 run/main_scene="res://client/menus/main_menu.tscn"
 config/features=PackedStringArray("4.2")
-config/icon="res://assets/icons/icon-smallest.png"
+config/icon="res://assets_mp/ui/icon.png"
+config/windows_native_icon="res://assets_mp/ui/icon.ico"
 run/main_scene.Server="res://server/server.tscn"
 
 [audio]
