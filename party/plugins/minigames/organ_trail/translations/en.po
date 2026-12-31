@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "MINIGAME_NAME"
+msgstr "ORGAN TRAIL"
+
+msgid "MINIGAME_DESCRIPTION"
+msgstr "Two operating tables. One of you is the SURGEON, one is the PATIENT (awake). He names an organ.\nSURGEON: find it (press at the right spot), cut on the mark (three times), pull it out (hold,\nlet go in the green), and put it in the right jar. PATIENT: hold the button to keep still.\nThree slips and the patient dies. First organ in its jar wins."
+
+msgid "MINIGAME_ACTION_MOVE"
+msgstr "Move"
+
+msgid "MINIGAME_ACTION_1"
+msgstr "Surgeon: use / Patient: hold still"

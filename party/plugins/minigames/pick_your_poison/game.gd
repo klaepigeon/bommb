@@ -15,6 +15,13 @@ const KINDS := {
 	"poison": ["POISON", Color(0.6, 0.9, 0.2), -2],
 	"rat": ["RAT POISON", Color(0.9, 0.1, 0.1), 0],
 }
+## what you drank stays with you on the board: [roll modifier, turns, note]
+const AFTER := {
+	"cure": [3, 1, "+3 NEXT ROLL"],
+	"tonic": [1, 2, "+1 FOR 2 ROLLS"],
+	"poison": [-2, 2, "-2 FOR 2 ROLLS"],
+	"rat": [0, 0, ""],
+}
 
 var round_n := 0
 var phase := 0          # 0 picking, 1 revealing
@@ -138,9 +145,20 @@ func server_tick(dt: float) -> void:
 						kill(who, "poison")
 					_:
 						add_score(who, KINDS[bottles[b]][2])
+						_carry(who.info.player_id, bottles[b])
 	elif phase_t >= REVEAL:
 		if round_n < ROUNDS and alive().size() > 1:
 			_new_round()
+
+
+## the board's roll modifiers live in the lobby's saved player states
+func _carry(id: int, kind: String) -> void:
+	var a: Array = AFTER[kind]
+	if a[1] <= 0:
+		return
+	for ps in lobby.playerstates:
+		if ps.info.player_id == id:
+			ps.roll_modifiers.append([a[0], a[1]])
 
 
 @rpc func _reveal(kinds: Array, who: Dictionary) -> void:
@@ -148,7 +166,7 @@ func server_tick(dt: float) -> void:
 	revealed = kinds
 	claimed = who
 	for i in kinds.size():
-		_labels[i].text = KINDS[kinds[i]][0]
+		_labels[i].text = KINDS[kinds[i]][0] + ("\n" + AFTER[kinds[i]][2] if AFTER[kinds[i]][2] != "" else "")
 		_labels[i].modulate = KINDS[kinds[i]][1]
 	for b in who:
 		for p in players:
