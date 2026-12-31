@@ -69,6 +69,87 @@ func _say(player: Node3D, text: String) -> void:
 	await dlg.dialog_finished
 
 
+# --- the Cage (red squares) ----------------------------------------------------------
+## A punishment square. The Caller doesn't decide: the Cage does. His head of dice spins
+## and whatever comes up is what happens. Mostly it hurts; once in a while it kills.
+
+const PUNISHMENTS := [
+	["a broken finger", "-2 to the next two rolls"],
+	["the collection plate", "TEETH"],
+	["a dose of something", "-1 to the next three rolls"],
+	["the drain", "TEETH, to whoever's last"],
+	["the Cage's favourite", "death"],
+]
+
+
+func punish(player: Node3D) -> void:
+	var r := rng.randi_range(0, 99)
+	var k := 0 if r < 25 else (1 if r < 55 else (2 if r < 75 else (3 if r < 92 else 4)))
+	$Controller.lobby.broadcast(_client_cage.bind(player.info.player_id, k))
+	await _client_cage(player.info.player_id, k)
+	match k:
+		0:
+			player.add_roll_modifier(-2, 2)
+			await _say(player, "THE CAGE: %s. {player}'s next two rolls are 2 short." % PUNISHMENTS[k][0].to_upper())
+		1:
+			var n := mini(player.cookies, 4 + $Controller.lobby.turn / 3)
+			player.cookies -= n
+			await _say(player, "THE CAGE: THE COLLECTION PLATE. {player} puts in %d TEETH." % n)
+		2:
+			player.add_roll_modifier(-1, 3)
+			await _say(player, "THE CAGE: A DOSE OF SOMETHING. {player} feels slow for three rolls.")
+		3:
+			var last: Node3D = null
+			for p in $Controller.players:
+				if p != player and (last == null or p.cookies < last.cookies):
+					last = p
+			var n := mini(player.cookies, 5)
+			player.cookies -= n
+			if last:
+				last.cookies += n
+			await _say(player, "THE CAGE: THE DRAIN. %d of {player}'s TEETH go to %s." % [n, last.info.name if last else "nobody"])
+		4:
+			await _say(player, "THE CAGE: ITS FAVOURITE. {player} doesn't get up.")
+			await _death(player, "cage")
+
+
+## the dice tumble over the player for a moment before the Cage decides
+@rpc func _client_cage(id: int, k: int) -> void:
+	var p: Node3D = $Controller.get_player_by_player_id(id)
+	if p == null:
+		return
+	var dice := []
+	for i in 9:
+		var d := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3.ONE * 0.22
+		d.mesh = bm
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.92, 0.88, 0.78)
+		m.emission_enabled = true
+		m.emission = Color(0.4, 0.05, 0.02) * (2.0 if k == 4 else 0.6)
+		d.material_override = m
+		add_child(d)
+		d.global_position = p.global_position + Vector3(0, 2.2, 0)
+		dice.append(d)
+	var tw := create_tween().set_parallel()
+	for i in dice.size():
+		var a := TAU * i / dice.size()
+		tw.tween_property(dice[i], "global_position", p.global_position + Vector3(cos(a) * 0.9, 1.4 + 0.4 * sin(a * 3.0), sin(a) * 0.9), 0.5)
+		tw.tween_property(dice[i], "rotation", Vector3(rng.randf() * 12, rng.randf() * 12, rng.randf() * 12), 1.4)
+	await get_tree().create_timer(1.4).timeout
+	var tw2 := create_tween().set_parallel()
+	for d in dice:
+		tw2.tween_property(d, "global_position", p.global_position + Vector3(0, 0.3, 0), 0.25)
+		tw2.tween_property(d, "scale", Vector3.ONE * 0.01, 0.25)
+	await tw2.finished
+	for d in dice:
+		d.queue_free()
+	var model: Node3D = p.get_node_or_null("Model")
+	if model and model.has_method("play_animation") and k != 4:
+		model.play_animation("hit")
+
+
 # --- deaths and ghosts --------------------------------------------------------------
 # The dead stay on the board as ghosts. A ghost doesn't roll: on its turn it scavenges,
 # haunts the leader, or, once it has enough TEETH, buys its way back into a body. The

@@ -714,14 +714,18 @@ func land_on_space(player: PlayerBoard):
 		player, player.space.trap_player, self):
 		player.space.trap = null
 
-	# Lose cookies if you land on red space.
-	match player.space.type:
+	# Lose cookies if you land on red space. (MP_ALL_RED: debug, every square punishes)
+	var space_type: int = NodeBoard.NODE_TYPES.RED if OS.get_environment("MP_ALL_RED") != "" else player.space.type
+	match space_type:
 		NodeBoard.NODE_TYPES.BLUE:
 			player.cookies += 3
 		NodeBoard.NODE_TYPES.RED:
-			player.cookies -= 3
-			if player.cookies < 0:
-				player.cookies = 0
+			if get_parent().has_method("punish"):
+				await get_parent().punish(player)
+			else:
+				player.cookies -= 3
+				if player.cookies < 0:
+					player.cookies = 0
 		NodeBoard.NODE_TYPES.GREEN:
 			if len(trigger_event.get_connections()) > 0:
 				trigger_event.emit(player, player.space)
