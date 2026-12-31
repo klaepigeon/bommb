@@ -1,0 +1,145 @@
+{
+	"_about": "Chapter 1, the town woven through the maze (docs/TOWN.md). Five citizens; every line is a placeholder for Ki or Jules. Keys: <id>_ask (first talk), <id>_hint (talk once their goal has begun to come true), <id>_thanks (the moment it does), <id>_after (talk afterwards).",
+	"_speakers": {
+		"citizen_a": {
+			"name": "CITIZEN A",
+			"color": "#c8b48a"
+		},
+		"citizen_b": {
+			"name": "CITIZEN B",
+			"color": "#b9a6c8"
+		},
+		"citizen_c": {
+			"name": "CITIZEN C",
+			"color": "#a8b890"
+		},
+		"citizen_d": {
+			"name": "CITIZEN D",
+			"color": "#c8a0a0"
+		},
+		"citizen_e": {
+			"name": "CITIZEN E",
+			"color": "#a0b4c8"
+		}
+	},
+	"citizen_a_ask": [
+		{
+			"who": "citizen_a",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_a_hint": [
+		{
+			"who": "citizen_a",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_a_thanks": [
+		{
+			"who": "citizen_a",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_a_after": [
+		{
+			"who": "citizen_a",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_b_ask": [
+		{
+			"who": "citizen_b",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_b_hint": [
+		{
+			"who": "citizen_b",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_b_thanks": [
+		{
+			"who": "citizen_b",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_b_after": [
+		{
+			"who": "citizen_b",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_c_ask": [
+		{
+			"who": "citizen_c",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_c_hint": [
+		{
+			"who": "citizen_c",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_c_thanks": [
+		{
+			"who": "citizen_c",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_c_after": [
+		{
+			"who": "citizen_c",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_d_ask": [
+		{
+			"who": "citizen_d",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_d_hint": [
+		{
+			"who": "citizen_d",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_d_thanks": [
+		{
+			"who": "citizen_d",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_d_after": [
+		{
+			"who": "citizen_d",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_e_ask": [
+		{
+			"who": "citizen_e",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_e_hint": [
+		{
+			"who": "citizen_e",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_e_thanks": [
+		{
+			"who": "citizen_e",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	],
+	"citizen_e_after": [
+		{
+			"who": "citizen_e",
+			"text": "neenor neenor neenor neenor ki or Jules have to write this later neenor neenor neenor placeholder"
+		}
+	]
+}

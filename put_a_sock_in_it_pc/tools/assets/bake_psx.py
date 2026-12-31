@@ -16,7 +16,8 @@ SRC = os.path.join(ROOT, "assets/materials")
 OUT = os.path.join(ROOT, "assets/psx")
 # big surfaces get 128 px pages; everything else 64 (the PS1 spent its 1 MB of VRAM carefully)
 SIZE = {"wallpaper": 128, "wallpaper_bed": 128, "wallpaper_flesh": 128, "parquet": 128, "tiles": 128, "metlakh": 128,
-        "plaster": 128, "concrete": 128, "stairwell": 128, "lino": 128, "rug": 128}
+        "plaster": 128, "concrete": 128, "stairwell": 128, "lino": 128, "rug": 128,
+        "cobbles": 128, "render": 128, "plinth": 128}
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) + 0.5) / 16.0 - 0.5
 
 def to15(a):

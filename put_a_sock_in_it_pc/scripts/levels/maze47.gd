@@ -20,6 +20,11 @@ const DOOR_W := 1.0
 const DOOR_H := 2.1
 const SEED := 4747
 const NAV := 0.5             # her grid
+## The town woven through it (docs/TOWN.md): street and square cells have no ceiling, cobbles,
+## façades HS tall (ochre render over a slate plinth, windows, a cornice), gas lamps.
+const HS := 6.2
+const TOWN := ["street", "square"]
+const OCHRE := [Color(1.25, 1.0, 0.62), Color(1.3, 1.2, 0.95), Color(1.15, 0.85, 0.6)]
 ## The flat gone to meat the colour of the hole.
 const BLUE := {"meat_dark": Color(0.05, 0.08, 0.26), "meat_light": Color(0.24, 0.42, 0.86), "meat_vein": Color(0.04, 0.02, 0.2),
 	"meat_glow": Vector3(0.05, 0.12, 0.45), "paint_tint": Vector3(0.62, 0.72, 1.0), "glass": Color(0.5, 0.6, 1.0, 1.0)}
@@ -72,6 +77,7 @@ func build() -> void:
 		var k := ExportedFlat.new(fl, [], true); k.meat = BLUE; world.add_child(k); kits.append(k)
 	kit = kits[1]
 	kit_home = ExportedFlat.new(0.0, [], true); world.add_child(kit_home)
+	maze.w = 12; maze.h = 10; maze.town = true
 	maze.generate_good(SEED)
 	# how far each cell is from the hole, walking: the further, the deeper the meat
 	var far := 1
@@ -96,6 +102,7 @@ func build() -> void:
 	_hiding()
 	_batteries()
 	_marta()
+	_citizens()
 	Sfx.set_room(0.85, 0.38, 0.4)
 	ambient([2.0, 5.0], func(): Sfx.play_at("drip", player.global_position + Vector3(randf_range(-3, 3), 2.3, randf_range(-3, 3)), -8.0, randf_range(0.6, 0.8)))
 	ambient([12.0, 25.0], func(): Sfx.play_at("whisper", _behind_a_wall(), -4.0, randf_range(0.7, 1.0)), 8.0)
@@ -137,6 +144,13 @@ func in_safe(p: Vector3) -> bool:
 func _surface(th: String, part: String, tier := 1) -> Array:
 	var k := th + "/" + part + "/" + str(tier)
 	if _surf.has(k): return _surf[k]
+	if th in TOWN:
+		var m: Material
+		match part:
+			"floor": m = Tex.mat("cobbles", 0.7, {"world_uv": true, "tint": Color(0.85, 0.85, 0.9) if th == "street" else Color(0.95, 0.92, 0.86)})
+			_: m = Tex.mat("render", 0.8, {"world_uv": true, "tint": OCHRE[tier % 3], "lower": "plinth", "lower_tint": Color(0.8, 0.8, 0.85), "split": 0.95})
+		_surf[k] = [m, Vector4(1, -1, 0, 0)]
+		return _surf[k]
 	var src: ExportedFlat = kit_home if th == "safe" else kits[tier]
 	var room: String = ROOMS[th]
 	var name: String = room + String({"wall": "-n", "floor": "-floor", "ceiling": "-ceiling"}[part])
@@ -187,7 +201,7 @@ func _floors() -> void:
 		for x in maze.w:
 			var c := Vector2i(x, y); var th: String = maze.theme[c]
 			_flat_face(th, "floor", x * CELL, y * CELL, (x + 1) * CELL, (y + 1) * CELL, 0.0, true)
-			_flat_face(th, "ceiling", x * CELL, y * CELL, (x + 1) * CELL, (y + 1) * CELL, H, false)
+			if not th in TOWN: _flat_face(th, "ceiling", x * CELL, y * CELL, (x + 1) * CELL, (y + 1) * CELL, H, false)
 	var fl := StaticBody3D.new(); fl.name = "MazeFloor"; world.add_child(fl); fl.set_meta("surface", "wood")
 	var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(maze.w * CELL + 4, 0.2, maze.h * CELL + 4); cs.shape = b
 	fl.add_child(cs); cs.position = Vector3(maze.w * CELL * 0.5, -0.1, maze.h * CELL * 0.5)
@@ -240,6 +254,8 @@ func _edge(a: Vector2i, b, dir := Vector2i.ZERO) -> void:
 	var spans := []              # [from, to, y0, y1]
 	if kind == "wall":
 		spans.append([s0, s1, 0.0, H])
+		if th_a in TOWN: _frontage(p0, p1, nrm_a, a.x * 31 + a.y * 7 + dir.x * 3 + dir.y)
+		if b != null and th_b in TOWN: _frontage(p0, p1, -nrm_a, (b as Vector2i).x * 31 + (b as Vector2i).y * 7 - dir.x * 3 - dir.y)
 	else:
 		var g0 := mid - along * DOOR_W * 0.5; var g1 := mid + along * DOOR_W * 0.5
 		spans.append([s0, g0, 0.0, H]); spans.append([g1, s1, 0.0, H]); spans.append([g0, g1, DOOR_H, H])
@@ -257,10 +273,37 @@ func _edge(a: Vector2i, b, dir := Vector2i.ZERO) -> void:
 		var f: Vector3 = sp[0]; var t: Vector3 = sp[1]
 		_wall_face(th_a, f + nrm_a * T * 0.5, t + nrm_a * T * 0.5, sp[2], sp[3], nrm_a)
 		if b != null: _wall_face(th_b, t - nrm_a * T * 0.5, f - nrm_a * T * 0.5, sp[2], sp[3], -nrm_a)
+		# the street side goes on up: the house fronts
+		if th_a in TOWN and sp[3] >= H: _wall_face(th_a, f + nrm_a * T * 0.5, t + nrm_a * T * 0.5, H, HS, nrm_a)
+		if b != null and th_b in TOWN and sp[3] >= H: _wall_face(th_b, t - nrm_a * T * 0.5, f - nrm_a * T * 0.5, H, HS, -nrm_a)
 		var len := (t - f).length()
 		if len > 0.01:
 			var size := Vector3(T, sp[3] - sp[2], len) if dir.x != 0 else Vector3(len, sp[3] - sp[2], T)
 			_solid((f + t) * 0.5 + Vector3(0, (sp[2] + sp[3]) * 0.5, 0), size)
+
+## The street side of an edge: a window or two in the upper storey (some lit, most dark), the
+## cornice along the top. `n` faces into the street.
+var _win_dark: Material
+var _win_lit: Material
+var _cornice: Material
+func _frontage(p0: Vector3, p1: Vector3, n: Vector3, seed_i: int) -> void:
+	if not _win_dark:
+		_win_dark = Tex.mat("black", 1.0, {"tint": Color(0.06, 0.07, 0.1)})
+		_win_lit = Tex.mat("newspaper", 1.0, {"tint": Color(1.0, 0.75, 0.4), "emission": Vector3(0.9, 0.55, 0.22)})
+		_cornice = Tex.mat("plaster", 2.0, {"tint": Color(0.95, 0.9, 0.8)})
+	var along := (p1 - p0).normalized()
+	var mid := (p0 + p1) * 0.5 + n * (T * 0.5)
+	var r := RandomNumberGenerator.new(); r.seed = seed_i
+	for y in [3.4, 4.9]:
+		if r.randf() < 0.15: continue
+		var lit := r.randf() < 0.18
+		var wpos := mid + Vector3(0, y, 0) + n * 0.015
+		var mi := Build.box(world, wpos, along.abs() * 0.9 + Vector3(0, 1.15, 0) + n.abs() * 0.02, _win_lit if lit else _win_dark, false)
+		mi.name = "Window"
+		# the frame and the sill
+		Build.box(world, wpos + Vector3(0, -0.64, 0) + n * 0.06, along.abs() * 1.15 + Vector3(0, 0.08, 0) + n.abs() * 0.14, _cornice, false)
+		Build.box(world, wpos + Vector3(0, 0.66, 0) + n * 0.04, along.abs() * 1.1 + Vector3(0, 0.12, 0) + n.abs() * 0.08, _cornice, false)
+	Build.box(world, mid + Vector3(0, HS - 0.15, 0) + n * 0.12, along.abs() * (p1 - p0).length() + Vector3(0, 0.3, 0) + n.abs() * 0.26, _cornice, false)
 
 func _soffit(th: String, g0: Vector3, g1: Vector3, n: Vector3) -> void:
 	var a := g0 - n * T * 0.5; var b := g1 - n * T * 0.5; var c := g1 + n * T * 0.5; var d := g0 + n * T * 0.5
@@ -304,8 +347,11 @@ func _posts() -> void:
 		for vx in maze.w + 1:
 			var p := Vector3(vx * CELL, 0, vy * CELL)
 			var th := ""
+			var top := H
 			for c in [Vector2i(vx - 1, vy - 1), Vector2i(vx, vy - 1), Vector2i(vx - 1, vy), Vector2i(vx, vy)]:
-				if maze.inside(c): th = maze.theme[c]; break
+				if maze.inside(c):
+					if th == "": th = maze.theme[c]
+					if maze.theme[c] in TOWN: th = maze.theme[c]; top = HS
 			# a post wherever an edge meeting here isn't open
 			var touched := false
 			var cells := [Vector2i(vx - 1, vy - 1), Vector2i(vx, vy - 1), Vector2i(vx - 1, vy), Vector2i(vx, vy)]
@@ -317,7 +363,7 @@ func _posts() -> void:
 			var hh := T * 0.5
 			for f in [[Vector3(-hh, 0, hh), Vector3(hh, 0, hh), Vector3(0, 0, 1)], [Vector3(hh, 0, -hh), Vector3(-hh, 0, -hh), Vector3(0, 0, -1)],
 					[Vector3(hh, 0, hh), Vector3(hh, 0, -hh), Vector3(1, 0, 0)], [Vector3(-hh, 0, -hh), Vector3(-hh, 0, hh), Vector3(-1, 0, 0)]]:
-				_wall_face(th, p + f[0], p + f[1], 0.0, H, f[2])
+				_wall_face(th, p + f[0], p + f[1], 0.0, top, f[2])
 			_solid(p + Vector3(0, H * 0.5, 0), Vector3(T, H, T))
 
 func _commit() -> void:
@@ -335,7 +381,7 @@ func _furniture() -> void:
 		for x in maze.w:
 			var c := Vector2i(x, y)
 			var th: String = maze.theme[c]
-			if c == maze.start or c == maze.exit or th == "safe" or not FURN.has(th): continue
+			if c == maze.start or c == maze.exit or th == "safe" or th in TOWN or not FURN.has(th): continue
 			if maze.exits_of(c) > 2 or rng.randf() > 0.7: continue
 			var list: Array = FURN[th]
 			_place_piece(kits[int(_tier[c])], String(list[rng.randi() % list.size()]), c, rng)
@@ -366,8 +412,44 @@ func _lights() -> void:
 	for y in maze.h:
 		for x in maze.w:
 			var c := Vector2i(x, y)
+			if maze.theme[c] in TOWN:
+				if (x * 3 + y * 5) % 4 == 0: gas_lamps.append(_gas_lamp(c, (x * 7 + y) % 9 == 0))
+				continue
 			if maze.theme[c] == "safe" or (x + 2 * y) % 3 != 0: continue
 			_bulb(centre(c, H - 0.32), Color("a9c2ff"), 1.1, 5.0)
+	_dome()
+
+## A gas lamp on an iron post, against the cell's wall. `out`: unlit (a citizen's dark corner;
+## anyone can light it again: LampPost.light()).
+var gas_lamps: Array = []
+func _gas_lamp(c: Vector2i, out := false) -> GasLamp:
+	var side := Vector2i(0, 0)
+	for d in Maze.DIRS:
+		var n: Vector2i = c + d
+		if not maze.inside(n) or _edge_kind(c, n) == "wall": side = d; break
+	var at := centre(c) + Vector3(side.x, 0, side.y) * (CELL * 0.5 - 0.45)
+	var g := GasLamp.make(world, at, not out)
+	_solid(at + Vector3(0, 1.5, 0), Vector3(0.14, 3.0, 0.14))
+	return g
+
+## The church dome over the roofs, always the same distance away however far he walks.
+var dome: Node3D
+func _dome() -> void:
+	dome = Node3D.new(); dome.name = "Dome"; world.add_child(dome)
+	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.disable_fog = true
+	m.albedo_color = Color("0b1030")
+	var drum := MeshInstance3D.new(); var cy := CylinderMesh.new(); cy.top_radius = 9.0; cy.bottom_radius = 9.0; cy.height = 10.0; cy.radial_segments = 12
+	drum.mesh = cy; drum.material_override = m; dome.add_child(drum)
+	var cap := MeshInstance3D.new(); var sp := SphereMesh.new(); sp.radius = 9.6; sp.height = 14.0; sp.radial_segments = 12; sp.rings = 6
+	cap.mesh = sp; cap.material_override = m; cap.position.y = 6.0; dome.add_child(cap)
+	var spire := MeshInstance3D.new(); var sc := CylinderMesh.new(); sc.top_radius = 0.0; sc.bottom_radius = 0.9; sc.height = 7.0; sc.radial_segments = 6
+	spire.mesh = sc; spire.material_override = m; spire.position.y = 16.0; dome.add_child(spire)
+	var gl := StandardMaterial3D.new(); gl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; gl.disable_fog = true
+	gl.albedo_color = Color(0.85, 0.65, 0.3)
+	var cross := MeshInstance3D.new(); var bx := BoxMesh.new(); bx.size = Vector3(0.25, 2.4, 0.25); cross.mesh = bx; cross.material_override = gl
+	cross.position.y = 20.6; dome.add_child(cross)
+	var arm := MeshInstance3D.new(); var ba := BoxMesh.new(); ba.size = Vector3(1.4, 0.22, 0.22); arm.mesh = ba; arm.material_override = gl
+	arm.position.y = 21.1; dome.add_child(arm)
 
 func _bulb(at: Vector3, col: Color, energy: float, range_m: float) -> Fitting:
 	var f := Fitting.make(world, at, col, energy, range_m, "steady", false)
@@ -375,6 +457,160 @@ func _bulb(at: Vector3, col: Color, energy: float, range_m: float) -> Fitting:
 	f.add_glow(g, Vector3(col.r, col.g, col.b) * 1.3)
 	Build.box(world, at + Vector3(0, (H - at.y) * 0.5 + 0.035, 0), Vector3(0.01, H - at.y - 0.07, 0.01), Tex.mat("black"), false)
 	return f
+
+# ------------------------------------------------------------------ the citizens (docs/TOWN.md)
+## Five people stranded in the town, each wanting one state of the world (WorldGoal). Their
+## goals are spread along the way from the hole to 48's door; 48's door only opens once all five
+## have been helped. What each is given to work with is raw material, not an answer: heavy
+## crates and light ones, a lamp that's out, a high shelf, a doorway.
+const CITIZENS := ["citizen_a", "citizen_b", "citizen_c", "citizen_d", "citizen_e"]
+const NEEDED := 5
+var citizens: Array = []
+var _cit_cells := {}
+
+func _citizens() -> void:
+	var rng := RandomNumberGenerator.new(); rng.seed = SEED + 5
+	var dist := {}
+	var far := 1
+	var cand := []
+	for y in maze.h:
+		for x in maze.w:
+			var c := Vector2i(x, y)
+			if c == maze.start or c == maze.exit or maze.safe.has(c): continue
+			dist[c] = maze.route(maze.start, c).size(); far = maxi(far, dist[c])
+			cand.append(c)
+	# kinds: which want a street, which a room
+	var plan := [["citizen_a", "light", true], ["citizen_b", "away", false], ["citizen_c", "weight", false],
+		["citizen_d", "blocked", false], ["citizen_e", "delivered", false]]
+	var fr := [0.18, 0.34, 0.5, 0.66, 0.82]
+	for i in plan.size():
+		var want_town: bool = plan[i][2]
+		var best = null; var bs := 1e9
+		for c in cand:
+			if _cit_cells.has(c): continue
+			var near_used := false
+			for u in _cit_cells: if absi((u as Vector2i).x - c.x) + absi((u as Vector2i).y - c.y) < 3: near_used = true
+			if near_used: continue
+			var is_town: bool = maze.theme[c] in TOWN
+			if is_town != want_town: continue
+			if plan[i][1] == "blocked" and maze.exits_of(c) != 1: continue
+			var score := absf(float(dist[c]) / float(far) - fr[i]) + (0.0 if maze.exits_of(c) == 1 else 0.08)
+			if score < bs: bs = score; best = c
+		if best == null:
+			for c in cand:
+				if not _cit_cells.has(c) and (plan[i][1] != "blocked" or maze.exits_of(c) == 1): best = c; break
+		_cit_cells[best] = plan[i][0]
+		_citizen(plan[i][0], plan[i][1], best, rng)
+
+## Where a person stands in a cell: against a wall, facing in.
+func _stand_spot(c: Vector2i) -> Array:
+	for d in Maze.DIRS:
+		var n: Vector2i = c + d
+		if not maze.inside(n) or _edge_kind(c, n) == "wall":
+			var at := centre(c) + Vector3(d.x, 0, d.y) * (CELL * 0.5 - 0.55)
+			return [at, atan2(float(d.x), float(d.y))]
+	return [centre(c), 0.0]
+
+func _crate(at: Vector3, heavy: bool) -> Prop:
+	var size := Vector3(0.8, 0.75, 0.8) if heavy else Vector3(0.6, 0.5, 0.6)
+	var p := Prop.make(world, at + Vector3(0, size.y * 0.5 + 0.02, 0), size, Tex.mat("wood_light", 2.0, {"tint": Color(0.75, 0.62, 0.45) if heavy else Color(0.95, 0.85, 0.65)}),
+		"heavy crate" if heavy else "crate", 45.0 if heavy else 12.0, 0.8)
+	p.liftable = not heavy
+	p.set_meta("surface", "wood")
+	return p
+
+func _citizen(id: String, kind: String, c: Vector2i, rng: RandomNumberGenerator) -> void:
+	var st := _stand_spot(c)
+	var at: Vector3 = st[0]; var face: float = st[1]
+	var g: WorldGoal
+	match kind:
+		"light":
+			# the lamp in their street is out; they want light where they stand
+			var along := Vector3(cos(face), 0, -sin(face))     # along their wall
+			var lp := at + along * 1.1
+			var lamp := GasLamp.make(world, lp, false); gas_lamps.append(lamp)
+			_solid(lp + Vector3(0, 1.5, 0), Vector3(0.14, 3.0, 0.14))
+			var to_mid := (centre(c) - at).normalized()
+			g = WorldGoal.light(at + Vector3(0, 1.0, 0) + to_mid * 0.35, 7.0, 8.0)
+		"away":
+			g = WorldGoal.away(at, 14.0, 10.0, 5.0)
+		"weight":
+			# an iron plate in the floor that wants 120 kg on it; crates about, heavy and light
+			var plate_at := centre(c)
+			Build.box(world, plate_at + Vector3(0, 0.015, 0), Vector3(1.3, 0.03, 1.3), Tex.mat("rust", 2.0), false)
+			g = WorldGoal.weight(plate_at, Vector3(1.3, 1.6, 1.3), 120.0)
+			var spots := _cells_near(c, 3)
+			for k in 5:
+				var cc: Vector2i = spots[k % spots.size()]
+				_crate(centre(cc) + Vector3(rng.randf_range(-0.7, 0.7), 0, rng.randf_range(-0.7, 0.7)), k < 2)
+		"blocked":
+			# their one way in, filled with anything solid
+			var n: Vector2i = c
+			for d in Maze.DIRS:
+				if maze.inside(c + d) and maze.is_open(c, c + d): n = c + d; break
+			var dir := n - c
+			var edge_mid := centre(c) + Vector3(dir.x, 0, dir.y) * CELL * 0.5
+			var across := Vector3(absf(dir.y), 0, absf(dir.x))
+			var wide := DOOR_W if _edge_kind(c, n) != "open" else CELL - T
+			g = WorldGoal.blocked(edge_mid, across, wide, DOOR_H if _edge_kind(c, n) != "open" else H, 0.5)
+			for k in 3: _crate(centre(c) + Vector3(rng.randf_range(-0.8, 0.8), 0, rng.randf_range(-0.8, 0.8)), k < 2)
+		"delivered":
+			# something of theirs on a high shelf a few cells off
+			var spots := _cells_near(c, 6, 3).filter(func(x): return _has_wall(x))
+			if spots.is_empty(): spots = _cells_near(c, 8, 1).filter(func(x): return _has_wall(x))
+			var sc: Vector2i = spots[0]
+			var sh := _stand_spot(sc)
+			var shelf_at: Vector3 = sh[0] + Vector3(0, 2.2, 0)
+			Build.box(world, shelf_at, Vector3(0.9, 0.06, 0.9) * Vector3(1, 1, 0.5).rotated(Vector3.UP, float(sh[1])).abs(), Tex.mat("wood", 2.0), true)
+			var item := PSXProp.make("radio_b")
+			var body := LedgeProp.new(); body.label = "radio"; body.mass = 3.0; body.loud = 0.9
+			world.add_child(body); body.global_position = shelf_at + Vector3(0, 0.2, 0)
+			var ab := PSXProp.bounds(item)
+			var k := 0.32 / maxf(0.01, maxf(ab.size.x, ab.size.z))
+			item.scale = Vector3.ONE * k; item.position = -ab.get_center() * k
+			body.add_child(item)
+			var cs := CollisionShape3D.new(); var bs := BoxShape3D.new(); bs.size = ab.size * k; cs.shape = bs; body.add_child(cs)
+			body.freeze = true
+			for j in 2: _crate(centre(sc) + Vector3(rng.randf_range(-0.6, 0.6), 0, rng.randf_range(-0.6, 0.6)), false)
+			g = WorldGoal.delivered(body, at, 1.6)
+	var cit := Citizen.make(self, id, at, face, g)
+	g.level = self
+	world.add_child(g)
+	world.add_child(cit)
+	cit.helped.connect(_on_helped)
+	citizens.append(cit)
+	_solids.append(Rect2(at.x - 0.3, at.z - 0.3, 0.6, 0.6))
+
+func _has_wall(c: Vector2i) -> bool:
+	for d in Maze.DIRS:
+		if not maze.inside(c + d) or _edge_kind(c, c + d) == "wall": return true
+	return false
+
+## Cells within `r` steps of c (walking), at least `min_r` away, nearest first; not safe rooms.
+func _cells_near(c: Vector2i, r: int, min_r := 0) -> Array:
+	var out := []
+	var seen := {c: 0}
+	var q := [c]
+	while not q.is_empty():
+		var x: Vector2i = q.pop_front()
+		var dx: int = seen[x]
+		if dx >= min_r and not maze.safe.has(x) and x != maze.start and x != maze.exit: out.append(x)
+		if dx >= r: continue
+		for n in maze.neighbours(x):
+			if not seen.has(n): seen[n] = dx + 1; q.append(n)
+	if out.is_empty(): out.append(c)
+	return out
+
+func helped_count() -> int:
+	var n := 0
+	for id in CITIZENS: if Game.flag("town_" + id): n += 1
+	return n
+
+func _on_helped(_c: Citizen) -> void:
+	if helped_count() >= NEEDED and exit_door and exit_door.locked:
+		exit_door.locked = false
+		exit_door.set_open(true, 1.2)
+		Sfx.play_at("door_unlock" if Sfx.GEN.has("door_unlock") else "click", exit_door.global_position, 0.0)
 
 # ------------------------------------------------------------------ safe rooms
 func _safe_rooms() -> void:
@@ -417,7 +653,8 @@ func _exit() -> void:
 	exit_door = Door.new(); exit_door.width = DOOR_W - 0.06; exit_door.height = DOOR_H - 0.03; exit_door.locked = true
 	exit_door.style = "padded"; exit_door.conv = kit_home.conv
 	exit_door.leaf_opts = {"number": 48, "outside": 1.0, "vinyl": Color("4e3a2c")}
-	exit_door.open_angle = -1.3; exit_door.is_open = true
+	exit_door.open_angle = -1.3
+	exit_door.is_open = helped_count() >= NEEDED; exit_door.locked = not exit_door.is_open
 	world.add_child(exit_door); exit_door.position = Vector3(ex + T * 0.5, 0, z + (DOOR_W - 0.06) * 0.5); exit_door.rotation.y = PI * 0.5
 	Build.box(world, Vector3(ex + 1.6, 1.2, z), Vector3(0.1, 2.4, 1.8), Tex.mat("plaster", 1.0, {"emission": Vector3(2.0, 1.7, 1.2)}), false)
 	Build.box(world, Vector3(ex + 0.8, -0.05, z), Vector3(1.6, 0.1, 1.4), Tex.mat("parquet", 1.0), true)
@@ -611,6 +848,8 @@ func _come_out() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	# the dome keeps its distance (north-east of him, always)
+	if dome and player: dome.global_position = Vector3(player.global_position.x + 38.0, 14.0, player.global_position.z - 62.0)
 	if not marta or _ending: return
 	# safe rooms: where he is
 	var c := cell_of(player.global_position)

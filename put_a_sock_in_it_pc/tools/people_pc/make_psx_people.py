@@ -121,7 +121,7 @@ def make(name, spec):
         aimg = bpy.data.images.new(name + "_hair_a", SIZE * 4, SIZE * 4)
         ha = bake_from(hair, "EMIT", aimg)[..., :1]
         if os.environ.get("PSX_DEBUG"): np.save(os.environ["PSX_DEBUG"] + "/" + name + "_hc.npy", hc); np.save(os.environ["PSX_DEBUG"] + "/" + name + "_ha.npy", ha)
-        ha = np.clip((ha - 0.15) * 1.6, 0, 1)
+        ha = np.clip((ha - 0.45) * 4.0, 0, 1)   # hard-edged hanks, the way they were painted (soft edges smear dark over the face)
         px[..., :3] = px[..., :3] * (1 - ha) + hc[..., :3] * ha
     # down to a PlayStation page: SIZE px, 15-bit colour, ordered dither
     sm = px.reshape(SIZE, 4, SIZE, 4, 4).mean(axis=(1, 3))

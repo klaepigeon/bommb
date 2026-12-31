@@ -22,6 +22,9 @@ var safe: Array = []        # cells
 var cracked: Array = []     # [cell, cell] pairs: a cracked wall between them
 var path: Array = []        # start .. exit
 var rng := RandomNumberGenerator.new()
+## The town woven through it (docs/TOWN.md): "street" and "square" cells among the flat's rooms,
+## so a lane turns a corner into her kitchen.
+var town := false
 
 static func key(a: Vector2i, b: Vector2i) -> String:
 	if a.x > b.x or (a.x == b.x and a.y > b.y): var t := a; a = b; b = t
@@ -47,7 +50,8 @@ func exits_of(c: Vector2i) -> int:
 func generate_good(seed: int) -> int:
 	for s in range(seed, seed + 200):
 		generate(s)
-		if safe.size() == 3 and path.size() >= 24 and path.size() <= 40 and cracked.size() == 2: return s
+		var lo := int((w + h) * 1.5); var hi := int(w * h * 0.62)
+		if safe.size() == 3 and path.size() >= lo and path.size() <= hi and cracked.size() == 2: return s
 	generate(seed)
 	return seed
 
@@ -145,6 +149,7 @@ func _zones() -> void:
 	theme = {}
 	var seeds := []
 	var themes := ["living", "kitchen", "bath", "child", "bedroom", "storage"]
+	if town: themes += ["street", "street", "street", "square"]
 	for i in themes.size():
 		seeds.append([Vector2i(rng.randi_range(0, w - 1), rng.randi_range(0, h - 1)), themes[i]])
 	for y in h:
@@ -157,8 +162,16 @@ func _zones() -> void:
 			theme[c] = best
 	# the corridors of the way through mostly hall
 	for i in path.size():
-		if i % 3 != 0: theme[path[i]] = "hall"
+		if i % 3 != 0: theme[path[i]] = ("street" if (i / 5) % 2 == 0 else "hall") if town else "hall"
 	for c in safe: theme[c] = "safe"
+	# the square is a square: its cells open onto each other
+	if town:
+		for y in h:
+			for x in w:
+				var c := Vector2i(x, y)
+				for d in [Vector2i(1, 0), Vector2i(0, 1)]:
+					var n: Vector2i = c + d
+					if inside(n) and theme[c] == "square" and theme[n] == "square": open[key(c, n)] = true
 
 ## Walls that, opened, would save the most walking along the route.
 func _cracks() -> void:

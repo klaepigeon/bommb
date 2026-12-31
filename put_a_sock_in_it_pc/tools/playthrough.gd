@@ -122,6 +122,9 @@ func _initialize() -> void:
 	_check(F2.marta.state != "chase" or not F2.marta.can_see_player(), "she can't see him or follow him into the safe room")
 	# to 48's door
 	F2.marta.active = false
+	# (the citizens: their own test, tools/town_test.gd; here they're taken as helped)
+	for cid in F2.CITIZENS: game.set_flag("town_" + cid)
+	F2._on_helped(null)
 	var ex: Vector2i = F2.maze.exit
 	_tp(F2, F2.centre(ex), Vector3(F2.maze.w * F2.CELL + 1.5, 1.2, F2.centre(ex).z))
 	await _wait(1.0)

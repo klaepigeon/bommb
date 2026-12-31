@@ -35,6 +35,13 @@ func _ready() -> void:
 	continuous_cd = true
 	body_entered.connect(_hit)
 
+## Hit hard by a thrown thing. Things put up out of reach (`struck_wakes`) come down: knocked off
+## a shelf is as good as fetched.
+func struck(by: Node, _speed: float) -> void:
+	if not get_meta("struck_wakes", false): return
+	wake()
+	if by is RigidBody3D: apply_central_impulse((by as RigidBody3D).linear_velocity * (by as RigidBody3D).mass * 0.6 + Vector3.UP * mass * 0.8)
+
 ## (picked up: a thing that brings something back to him is a memory point, once)
 func on_picked(_p = null) -> void:
 	if has_meta("memory_item") and not Game.flag("mem_" + String(get_meta("memory_item"))):
@@ -83,7 +90,16 @@ static func from_export(n: Node3D, ex: Dictionary) -> Prop:
 func _hit(_b: Node) -> void:
 	var sp := linear_velocity.length()
 	var now := Time.get_ticks_msec() / 1000.0
-	if sp > 2.0 and now - _last_hit > 0.25:
+	if sp > 1.5 and now - _last_hit > 0.25:
 		_last_hit = now
 		Sfx.play_at("bullet_hit" if loud > 0.6 else "thud", global_position, -10.0 + sp * 1.5, randf_range(1.2, 1.6))
 		Game.make_noise(global_position, clampf(loud * sp / 6.0, 0.1, 1.0))
+	# a hard hit on something that cares (a lantern, a thing on a ledge): the same hook for every
+	# thrown thing, so any throw that lands is a solution (docs/TOWN.md). Not rate-limited like
+	# the sound: grazing the shelf first mustn't swallow hitting the thing on it.
+	if sp > 1.5:
+		var t: Node = _b
+		for i in 3:
+			if t == null or t.has_method("struck"): break
+			t = t.get_parent()
+		if t and t.has_method("struck"): t.struck(self, sp)

@@ -591,6 +591,13 @@ func _define() -> void:
 		GEN["v_marta%d" % i] = [0.24, _marta_voice(i)]
 		GEN["v_super%d" % i] = [0.15, _voice(74.0 + i * 5.0, 0.15, 0.3, 0.8, 0.55)]     # (low, breathy, close)
 		GEN["v_stigmata%d" % i] = [0.17, _voice(92.0 - i * 3.0, 0.17, 0.12, 1.0, 0.75)]  # (a whisper with a voice in it)
+		# the town's citizens (Chapter 1, behind the hole): an old man, a woman, a big younger man,
+		# a girl, a heavy older man
+		GEN["v_citizen_a%d" % i] = [0.14, _voice(98.0 + i * 6.0, 0.14, 0.18, 0.9, 0.7)]
+		GEN["v_citizen_b%d" % i] = [0.12, _voice(190.0 + i * 12.0, 0.12, 0.3, 0.5, 1.0)]
+		GEN["v_citizen_c%d" % i] = [0.11, _voice(88.0 + i * 7.0, 0.11, 0.45, 0.35, 0.9)]
+		GEN["v_citizen_d%d" % i] = [0.1, _voice(240.0 + i * 15.0, 0.1, 0.25, 0.45, 1.2)]
+		GEN["v_citizen_e%d" % i] = [0.15, _voice(80.0 + i * 4.0, 0.15, 0.35, 0.6, 0.6)]
 
 func _board() -> Callable:
 	return func(d):
