@@ -27,7 +27,7 @@ stream = ExtResource("4")
 bus = &"Music"
 
 [node name="TextureRect" type="TextureRect" parent="."]
-self_modulate = Color(0.184314, 0.729412, 0.85098, 1)
+self_modulate = Color(0.32, 0.06, 0.05, 1)
 material = SubResource("1")
 layout_mode = 0
 anchor_right = 1.0
@@ -39,7 +39,7 @@ stretch_mode = 1
 layout_mode = 0
 anchor_right = 1.0
 offset_bottom = 105.0
-color = Color(0, 0.180392, 0.623529, 0.882353)
+color = Color(0.28, 0.02, 0.02, 0.92)
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
