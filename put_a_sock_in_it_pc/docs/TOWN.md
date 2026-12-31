@@ -36,7 +36,7 @@ never how it came about. There is no intended answer in the code.
 | citizen_b (room) | **away**: Marta further than 14 m for 10 s, with Kurt beside them | lure her with a thrown bottle or a gunshot elsewhere; wound her; lead her off and double back; wait it out |
 | citizen_c (room) | **weight**: 120 kg on the iron plate | Kurt (80) plus a heavy crate; five crates without him; anything heavy enough |
 | citizen_d (dead end) | **blocked**: their one way in at least half filled | shove the heavy crates in; stack the light ones; anything solid |
-| citizen_e (room) | **delivered**: their radio, on a high shelf a few cells off, brought to them | stack crates and mantle up; knock it down with a thrown thing; shoot it down; then carry or throw it over |
+| citizen_e (room) | **delivered**: their radio, hung 3.9 m up a house front a few cells off, brought to them | climb on a crate, barrel or cart and take it; knock it down with a thrown thing; shoot it down; then carry or throw it over |
 
 The goals cover any means because the systems do:
 - `Prop` is real physics: lifted, thrown, pushed, stacked.
@@ -52,6 +52,26 @@ Marta is bound by the same physics (`MartaHunter._lean_on_things`):
   noise gets.
 - So a barricade buys time, not safety, and the slam tells everything nearby where she is.
 - A citizen's goal latches once met, so her breaking in later doesn't undo the help.
+
+Her map of the maze (`Maze47.nav_grid`) used to close every doorway. Two causes:
+- The lintel over each door was counted as a floor-plan solid.
+- Doorways are 1 m wide and centred between the grid's 0.5 m points, so with a 0.28 m wall
+  margin no point fell inside one.
+
+She could reach 2 of 120 cells. With both fixed she reaches all of them except the safe rooms,
+which are closed to her on purpose. `tools/nav_check.gd` flood-fills her grid and reports what
+she can reach, so this can't come back unnoticed.
+
+The street clutter is all tools as well:
+- Barrels: 35 kg, roll when knocked over.
+- Sacks: 25 kg, carried, quiet when they land.
+- Handcarts: 70 kg, shoved, and Kurt can stand on one.
+- A dry fountain in the square: solid, so she paths round it.
+
+Citizen E's radio hangs from an iron bracket at 3.9 m on a house front. It was on a 2.2 m shelf
+first, but Kurt reaches 2.1 m from eye height (1.62 m), so he could take it from the floor and
+there was no puzzle. Now it's out of reach from the cobbles and in reach from anything he stands
+on, and it hangs in the open, so throws and shots still work.
 
 The town's light is also measured:
 - Lit windows spill warm light onto the cobbles. They're kept under the shadow threshold.
@@ -77,6 +97,7 @@ placeholder.
 - Every goal is met by one set of means.
 - 48's door opens.
 - On a fresh load, the same goals are met by other means: the torch instead of the lamp, crates
-  without Kurt, shot off the shelf instead of knocked off.
+  without Kurt, shot down instead of knocked down.
+- The radio is out of reach from the cobbles; on a crate, after a mantle, he takes it.
 - Marta shoves a light crate out of her way. A real barricade holds her at first, then she slams
   it.

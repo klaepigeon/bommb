@@ -116,6 +116,7 @@ func _initialize() -> void:
 	await _until(func(): return c.is_helped(), 25.0, "weight: crates alone on the plate work too")
 	e = _cit("citizen_e")
 	radio = e.goal.params.thing
+	await _climb_for(radio)
 	# shot down: the pistol's impulse (as Pistol does: wake + impulse)
 	var from: Vector3 = L.centre(L.cell_of(radio.global_position)) + Vector3(0, 1.6, 0)
 	radio.shot(radio.global_position, (radio.global_position - from).normalized())
@@ -145,19 +146,65 @@ func _marta_and_things(d) -> void:
 	await _until(func(): return cr.global_position.distance_to(at0) > 0.4, 12.0, "Marta shoves a light crate in her way (it's not a ghost to her)")
 	# citizen_d's barricade: she doesn't walk through it, she has to slam it
 	var out_dir: Vector3 = d.goal.global_position - d.global_position; out_dir.y = 0; out_dir = out_dir.normalized()
+	# a proper barricade: a heavy crate in the doorway, two more braced behind it (whatever pass 1
+	# left there moved off first). Loose crates she just shoves into the room, as she should.
+	for old in _crates_near(d.goal.global_position, 2.5): old.global_position = L.centre(L.maze.start) + Vector3(randf_range(-1, 1), 3.0, randf_range(-1, 1))
+	for j in 3:
+		L._crate(d.goal.global_position - out_dir * (0.05 + j * 0.82) - Vector3(0, d.goal.global_position.y, 0), true)
+	for i in 30: await physics_frame
 	var slams := [0]
 	var on_noise := func(pos: Vector3, loud: float): if loud >= 1.0 and pos.distance_to(d.goal.global_position) < 3.0: slams[0] += 1
 	game.noise.connect(on_noise)
 	m.global_position = d.goal.global_position + out_dir * 2.2; m.global_position.y = 0.0
 	m.set_state("investigate"); m.go_to(d.global_position)
-	var t0 := Time.get_ticks_msec(); var through := false
+	# (she's kept on it, the way a chase keeps her on him: re-targeted every second)
+	var t0 := Time.get_ticks_msec(); var through := false; var last := -1
 	while Time.get_ticks_msec() - t0 < 2500:
 		await physics_frame
 		if m.global_position.distance_to(d.global_position) < 1.0: through = true
 	_check(not through, "the barricade holds her at first")
-	await _until(func(): return slams[0] > 0, 20.0, "held up, she slams it (a loud noise at the doorway)")
+	await _until(func():
+		var sec := int((Time.get_ticks_msec() - t0) / 1000)
+		if sec != last:
+			last = sec
+			if m.state != "investigate" or m._pi >= m._path.size(): m.set_state("investigate"); m.go_to(d.global_position)
+		return slams[0] > 0, 25.0, "held up by a braced barricade, she slams it (a loud noise at the doorway)")
+	if slams[0] == 0: printerr("  (she ended at ", m.global_position, ", state ", m.state, "; citizen at ", d.global_position, ")")
 	game.noise.disconnect(on_noise)
 	m.active = false
+
+## The climbing solution: out of reach from the cobbles; a crate under it, a mantle, stand, take it.
+func _climb_for(radio) -> void:
+	var p = L.player
+	var hang: Vector3 = radio.global_position
+	var cc: Vector3 = L.centre(L.cell_of(hang))
+	var away: Vector3 = Vector3(cc.x - hang.x, 0, cc.z - hang.z).normalized()   # from the wall into the street
+	# right under it: he can see it but not reach it
+	p.global_position = Vector3(hang.x, 0.05, hang.z) + away * 0.45
+	p.crouching = false
+	for i in 20: _aim(p, hang); await physics_frame
+	_check(p.target != radio, "the radio is out of reach from the cobbles (%.2f m above his eyes)" % (hang.y - p.cam.global_position.y))
+	# a crate under it (the one he'd have carried over), and up he goes
+	var cr = L._crate(Vector3(hang.x, 0, hang.z) + away * 0.35, false)
+	for i in 20: await physics_frame
+	p.global_position = Vector3(cr.global_position.x, 0.05, cr.global_position.z) + away * 0.75
+	for i in 10: _aim(p, Vector3(cr.global_position.x, 0.4, cr.global_position.z)); await physics_frame
+	p._yaw = atan2(away.x, away.z); p._pitch = 0.0; p._apply_view()
+	p.stamina = 4.0
+	for i in 5: await physics_frame
+	p._try_mantle()
+	for i in 90: await physics_frame
+	_check(p.global_position.y > 0.4, "he mantles onto the crate (feet at %.2f)" % p.global_position.y)
+	p.crouching = false
+	for i in 30: _aim(p, hang); await physics_frame
+	_check(p.target == radio, "standing on it, the radio's in reach")
+	if p.target == radio: p._interact()
+	for i in 5: await physics_frame
+	_check(p.held == radio, "and he takes it down")
+	if p.held: p.drop_held()
+	p.global_position = L.centre(L.maze.start) + Vector3(0, 0.05, 0)
+	for i in 10: await physics_frame
+	radio.global_position = hang; radio.linear_velocity = Vector3.ZERO; radio.freeze = true
 
 func _aim(p: Node3D, at: Vector3) -> void:
 	var d: Vector3 = at - p.cam.global_position

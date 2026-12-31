@@ -67,6 +67,8 @@ const SHOVE_CHASE := 620.0
 const SLAM_AFTER := 3.5
 var _blocked := 0.0
 var _pushing := false
+var _since_push := 9.0      # (contact flickers as what she leans on shifts: a short memory)
+var _leaning: Array[RigidBody3D] = []
 
 func _ready() -> void:
 	# the world (1) and the furniture (32): what Kurt piles up is in her way too (docs/TOWN.md)
@@ -387,8 +389,9 @@ func _follow(delta: float, speed: float) -> bool:
 	velocity = d.normalized() * speed * surge
 	velocity.y = -2.0
 	var before := global_position
+	var want := d.normalized()       # (velocity after the slide is what's left of it: ~0 against a crate)
 	move_and_slide()
-	_lean_on_things(delta, velocity.normalized())
+	_lean_on_things(delta, want)
 	# caught on something the grid doesn't know (a chair someone moved): after a moment, give up
 	# on this point and make for the next one
 	if global_position.distance_to(before) < speed * delta * 0.2:
@@ -415,12 +418,30 @@ func _lean_on_things(delta: float, dir: Vector3) -> void:
 		rb.sleeping = false
 		rb.apply_impulse(push * f * delta, col.get_position() - rb.global_position)
 		pushing = true
-	_pushing = pushing
-	if not pushing:
-		_blocked = maxf(0.0, _blocked - delta * 2.0)
+	# resting against something the slide doesn't report (it settled; she's not moving into it any
+	# more): a short look ahead, low, the way she's trying to go
+	if not pushing and dir.length() > 0.1:
+		var from := global_position + Vector3(0, 0.5, 0)
+		var q := PhysicsRayQueryParameters3D.create(from, from + Vector3(dir.x, 0, dir.z).normalized() * 0.7, 32, [get_rid()])
+		var r := get_world_3d().direct_space_state.intersect_ray(q)
+		var rb2 := r.get("collider") as RigidBody3D if not r.is_empty() else null
+		if rb2 and not rb2.freeze:
+			var f2 := SHOVE_CHASE if state in ["chase", "search"] else SHOVE
+			rb2.sleeping = false
+			rb2.apply_impulse(Vector3(dir.x, 0, dir.z).normalized() * f2 * delta, (r.position as Vector3) - rb2.global_position)
+			hit.append(rb2); pushing = true
+	if pushing:
+		_since_push = 0.0; _leaning = hit
+	else:
+		_since_push += delta
+	_pushing = _since_push < 0.25
+	if not _pushing:
+		_blocked = maxf(0.0, _blocked - delta)
 		return
 	_blocked += delta
 	if _blocked < SLAM_AFTER: return
+	hit = []
+	for b in _leaning: if is_instance_valid(b): hit.append(b)
 	# she throws herself at it: everything she's touching jumps, and the whole place hears
 	_blocked = 0.0
 	for rb in hit:

@@ -107,6 +107,10 @@ func _pc_shadows() -> void:
 		lt.shadow_blur = 1.5
 		lt.light_size = 0.08            # (a bulb, not a point: soft contact shadows)
 		lt.shadow_bias = 0.03; lt.shadow_normal_bias = 1.0
+		# a budget for a mid-range card (an RTX 3050): soft shadows only near him. They fade out
+		# smoothly from 16 m (no popping), and lights themselves from 32 m, well inside the fog
+		lt.distance_fade_enabled = true
+		lt.distance_fade_begin = 32.0; lt.distance_fade_shadow = 16.0; lt.distance_fade_length = 6.0
 
 func set_cutscene(on: bool) -> void:
 	cutscene = on

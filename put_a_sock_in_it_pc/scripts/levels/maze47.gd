@@ -108,8 +108,10 @@ func build() -> void:
 	_ammo()
 	_hiding()
 	_batteries()
+	_fountain()
 	_marta()
 	_citizens()
+	_street_clutter()
 	Sfx.set_room(0.85, 0.38, 0.4)
 	ambient([2.0, 5.0], func(): Sfx.play_at("drip", player.global_position + Vector3(randf_range(-3, 3), 2.3, randf_range(-3, 3)), -8.0, randf_range(0.6, 0.8)))
 	ambient([12.0, 25.0], func(): Sfx.play_at("whisper", _behind_a_wall(), -4.0, randf_range(0.7, 1.0)), 8.0)
@@ -201,6 +203,9 @@ func _flat_face(th: String, part: String, x0: float, z0: float, x1: float, z1: f
 func _solid(centre_p: Vector3, size: Vector3, surface := "wood") -> void:
 	var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = size; cs.shape = b
 	_walls.add_child(cs); cs.position = centre_p
+	# her grid is a floor plan: only what stands on the floor is in her way. (A lintel over a
+	# doorway used to count, and closed every doorway in the maze to her.)
+	if centre_p.y - size.y * 0.5 > 0.5: return
 	_solids.append(Rect2(centre_p.x - size.x * 0.5, centre_p.z - size.z * 0.5, size.x, size.z))
 
 func _floors() -> void:
@@ -476,6 +481,7 @@ func _bulb(at: Vector3, col: Color, energy: float, range_m: float) -> Fitting:
 ## goals are spread along the way from the hole to 48's door; 48's door only opens once all five
 ## have been helped. What each is given to work with is raw material, not an answer: heavy
 ## crates and light ones, a lamp that's out, a high shelf, a doorway.
+const HANG_Y := 3.9        # citizen_e's radio, on its bracket
 const CITIZENS := ["citizen_a", "citizen_b", "citizen_c", "citizen_d", "citizen_e"]
 const NEEDED := 5
 var citizens: Array = []
@@ -523,6 +529,112 @@ func _stand_spot(c: Vector2i) -> Array:
 			var at := centre(c) + Vector3(d.x, 0, d.y) * (CELL * 0.5 - 0.55)
 			return [at, atan2(float(d.x), float(d.y))]
 	return [centre(c), 0.0]
+
+# ------------------------------------------------------------------ the town's things
+## What's lying about the streets: barrels, sacks, handcarts. Dressing, and every one of them a
+## tool (docs/TOWN.md): weight for a plate, a barricade, something to climb, something to throw.
+func _street_clutter() -> void:
+	var rng := RandomNumberGenerator.new(); rng.seed = SEED + 6
+	var skip := {maze.start: true, maze.exit: true}
+	for cz in citizens: skip[cell_of(cz.global_position)] = true
+	for y in maze.h:
+		for x in maze.w:
+			var c := Vector2i(x, y)
+			if skip.has(c) or not (maze.theme[c] in TOWN) or rng.randf() > 0.5: continue
+			# against a wall of the cell, never in the middle of the way
+			var walls := []
+			for d in Maze.DIRS:
+				if not maze.inside(c + d) or _edge_kind(c, c + d) == "wall": walls.append(d)
+			if walls.is_empty(): continue
+			var d: Vector2i = walls[rng.randi() % walls.size()]
+			var out := Vector3(d.x, 0, d.y); var side := Vector3(-d.y, 0, d.x)
+			var base := centre(c) + out * (CELL * 0.5 - 0.5) + side * rng.randf_range(-0.8, 0.8)
+			match rng.randi() % 5:
+				0, 1: _barrel(base, rng.randf() < 0.2)
+				2:
+					_sack(base); _sack(base + side * 0.5 + Vector3(0, 0, 0))
+					if rng.randf() < 0.5: _sack(base + side * 0.25 + Vector3(0, 0.36, 0))
+				3: _handcart(base - out * 0.15, atan2(side.x, side.z))
+				4:
+					_barrel(base, false); _crate(base + side * 0.75, false)
+
+## A barrel: 35 kg, too heavy to carry, rolls if it goes over. One in five lies on its side.
+func _barrel(at: Vector3, fallen: bool) -> Prop:
+	var p := Prop.new(); p.label = "barrel"; p.mass = 35.0; p.loud = 0.75; p.liftable = false
+	var mi := MeshInstance3D.new(); var cy := CylinderMesh.new()
+	cy.top_radius = 0.27; cy.bottom_radius = 0.27; cy.height = 0.86; cy.radial_segments = 8; cy.rings = 1
+	mi.mesh = cy; mi.material_override = Tex.mat("wood", 2.0, {"tint": Color(0.7, 0.55, 0.4)}); p.add_child(mi)
+	for hy in [-0.3, 0.3]:
+		var hoop := MeshInstance3D.new(); var hc := CylinderMesh.new()
+		hc.top_radius = 0.285; hc.bottom_radius = 0.285; hc.height = 0.05; hc.radial_segments = 8; hc.rings = 1
+		hoop.mesh = hc; hoop.material_override = Tex.mat("rust", 1.0); hoop.position.y = hy; p.add_child(hoop)
+	var cs := CollisionShape3D.new(); var sh := CylinderShape3D.new(); sh.radius = 0.28; sh.height = 0.86
+	cs.shape = sh; p.add_child(cs)
+	p.set_meta("surface", "wood")
+	world.add_child(p)
+	if fallen:
+		p.global_position = at + Vector3(0, 0.29, 0); p.rotation = Vector3(0, randf() * TAU, PI * 0.5)
+	else:
+		p.global_position = at + Vector3(0, 0.45, 0)
+	return p
+
+## A sack of something: 25 kg, carried, quiet when it lands.
+func _sack(at: Vector3) -> Prop:
+	var p := Prop.make(world, at + Vector3(0, 0.19, 0), Vector3(0.48, 0.34, 0.62),
+		Tex.mat("fabric", 1.0, {"tint": Color(0.85, 0.72, 0.5)}), "sack", 25.0, 0.15)
+	p.rotation.y = randf_range(-0.5, 0.5)
+	p.set_meta("surface", "cloth")
+	return p
+
+## A handcart: 70 kg on two wheels. Shoved, not carried; it blocks a doorway, and a man can stand on it.
+func _handcart(at: Vector3, yaw: float) -> Prop:
+	var p := Prop.new(); p.label = "handcart"; p.mass = 70.0; p.loud = 0.8; p.liftable = false
+	var wood := Tex.mat("wood", 2.0, {"tint": Color(0.8, 0.65, 0.45)})
+	var bed := MeshInstance3D.new(); bed.mesh = Build.box_mesh(Vector3(1.2, 0.08, 0.75)); bed.material_override = wood
+	bed.position.y = 0.2; p.add_child(bed)
+	for sx in [-1.0, 1.0]:
+		var side := MeshInstance3D.new(); side.mesh = Build.box_mesh(Vector3(1.2, 0.3, 0.05)); side.material_override = wood
+		side.position = Vector3(0, 0.37, 0.35 * sx); p.add_child(side)
+		var wheel := MeshInstance3D.new(); var wc := CylinderMesh.new()
+		wc.top_radius = 0.36; wc.bottom_radius = 0.36; wc.height = 0.06; wc.radial_segments = 8; wc.rings = 1
+		wheel.mesh = wc; wheel.material_override = Tex.mat("metal", 1.0, {"tint": Color(0.35, 0.3, 0.28)})
+		wheel.rotation.x = PI * 0.5; wheel.position = Vector3(0.1, -0.08, 0.42 * sx); p.add_child(wheel)
+		var handle := MeshInstance3D.new(); handle.mesh = Build.box_mesh(Vector3(0.7, 0.05, 0.05)); handle.material_override = wood
+		handle.position = Vector3(-0.9, 0.3, 0.3 * sx); handle.rotation.z = 0.25; p.add_child(handle)
+	var cs := CollisionShape3D.new(); var sh := BoxShape3D.new(); sh.size = Vector3(1.25, 0.8, 0.85)
+	cs.shape = sh; cs.position.y = 0.0; p.add_child(cs)
+	p.set_meta("surface", "wood")
+	world.add_child(p); p.global_position = at + Vector3(0, 0.44, 0); p.rotation.y = yaw
+	return p
+
+## A dry fountain in the square: a stone basin and a column. Solid (she paths round it), and
+## its rim is a step up for anyone who wants to see over the crowd that isn't there.
+func _fountain() -> void:
+	for y in maze.h:
+		for x in maze.w:
+			var c := Vector2i(x, y)
+			if maze.theme[c] != "square" or c == maze.start or c == maze.exit: continue
+			var open_sq := 0
+			for d in Maze.DIRS:
+				if maze.inside(c + d) and maze.theme[c + d] == "square" and maze.is_open(c, c + d): open_sq += 1
+			if open_sq < 2: continue
+			var at := centre(c)
+			var stone := Tex.mat("plinth", 1.0, {"tint": Color(0.85, 0.85, 0.82)})
+			var basin := MeshInstance3D.new(); var bc := CylinderMesh.new()
+			bc.top_radius = 0.75; bc.bottom_radius = 0.8; bc.height = 0.5; bc.radial_segments = 8; bc.rings = 1
+			basin.mesh = bc; basin.material_override = stone; world.add_child(basin); basin.global_position = at + Vector3(0, 0.25, 0)
+			var dry := MeshInstance3D.new(); var dc := CylinderMesh.new()
+			dc.top_radius = 0.66; dc.bottom_radius = 0.66; dc.height = 0.02; dc.radial_segments = 8; dc.rings = 1
+			dry.mesh = dc; dry.material_override = Tex.mat("grime", 1.0); world.add_child(dry); dry.global_position = at + Vector3(0, 0.46, 0)
+			var col := MeshInstance3D.new(); var cc := CylinderMesh.new()
+			cc.top_radius = 0.14; cc.bottom_radius = 0.2; cc.height = 1.5; cc.radial_segments = 6; cc.rings = 1
+			col.mesh = cc; col.material_override = stone; world.add_child(col); col.global_position = at + Vector3(0, 0.95, 0)
+			var bowl := MeshInstance3D.new(); var bw := CylinderMesh.new()
+			bw.top_radius = 0.42; bw.bottom_radius = 0.12; bw.height = 0.22; bw.radial_segments = 8; bw.rings = 1
+			bowl.mesh = bw; bowl.material_override = stone; world.add_child(bowl); bowl.global_position = at + Vector3(0, 1.72, 0)
+			_solid(at + Vector3(0, 0.25, 0), Vector3(1.45, 0.5, 1.45), "stone")
+			_solid(at + Vector3(0, 1.0, 0), Vector3(0.35, 1.6, 0.35), "stone")
+			return
 
 func _crate(at: Vector3, heavy: bool) -> Prop:
 	var size := Vector3(0.8, 0.75, 0.8) if heavy else Vector3(0.6, 0.5, 0.6)
@@ -572,16 +684,24 @@ func _citizen(id: String, kind: String, c: Vector2i, rng: RandomNumberGenerator)
 			g = WorldGoal.blocked(edge_mid, across, wide, DOOR_H if _edge_kind(c, n) != "open" else H, 0.5)
 			for k in 3: _crate(centre(c) + Vector3(rng.randf_range(-0.8, 0.8), 0, rng.randf_range(-0.8, 0.8)), k < 2)
 		"delivered":
-			# something of theirs on a high shelf a few cells off
-			var spots := _cells_near(c, 6, 3).filter(func(x): return _has_wall(x))
+			# something of theirs hung high on a house front a few cells off: out of his reach from the
+			# cobbles (3.9 m; he reaches 2.1 from 1.62), in it from anything he stands on, and in the
+			# open, so a throw or a shot can bring it down (docs/TOWN.md)
+			var is_street := func(x: Vector2i) -> bool: return maze.theme[x] in TOWN and _has_wall(x) and x != maze.exit
+			var spots := _cells_near(c, 6, 3).filter(is_street)
+			if spots.is_empty(): spots = _cells_near(c, 12, 1).filter(is_street)
 			if spots.is_empty(): spots = _cells_near(c, 8, 1).filter(func(x): return _has_wall(x))
 			var sc: Vector2i = spots[0]
 			var sh := _stand_spot(sc)
-			var shelf_at: Vector3 = sh[0] + Vector3(0, 2.2, 0)
-			Build.box(world, shelf_at, Vector3(0.9, 0.06, 0.9) * Vector3(1, 1, 0.5).rotated(Vector3.UP, float(sh[1])).abs(), Tex.mat("wood", 2.0), true)
+			var wall_dir := Vector3(sin(float(sh[1])), 0, cos(float(sh[1])))      # toward the wall
+			var hang_at: Vector3 = (sh[0] as Vector3) + Vector3(0, HANG_Y, 0)
+			var iron := Tex.mat("metal", 1.0, {"tint": Color(0.3, 0.28, 0.27)})
+			var arm_c := hang_at + Vector3(0, 0.42, 0) + wall_dir * 0.3
+			Build.box(world, arm_c, (wall_dir.abs() * 0.62 + Vector3(0, 0.05, 0) + Vector3(1, 0, 1) * 0.05), iron, false)
+			Build.box(world, hang_at + Vector3(0, 0.3, 0), Vector3(0.02, 0.22, 0.02), iron, false)
 			var item := PSXProp.make("radio_b")
 			var body := LedgeProp.new(); body.label = "radio"; body.mass = 3.0; body.loud = 0.9
-			world.add_child(body); body.global_position = shelf_at + Vector3(0, 0.2, 0)
+			world.add_child(body); body.global_position = hang_at
 			var ab := PSXProp.bounds(item)
 			var k := 0.32 / maxf(0.01, maxf(ab.size.x, ab.size.z))
 			item.scale = Vector3.ONE * k; item.position = -ab.get_center() * k
@@ -768,8 +888,11 @@ func nav_grid() -> AStarGrid2D:
 			var p := Vector2((x + 0.5) * NAV, (y + 0.5) * NAV)
 			var solid := maze.safe.has(Vector2i(floori(p.x / CELL), floori(p.y / CELL)))
 			if not solid:
+				# (0.2, not her full 0.3 radius: doorways are 1 m wide and centred between the grid's
+				# points, so any wider a margin leaves no point in a doorway, and every door in the maze
+				# was closed to her. She slides off a jamb she brushes.)
 				for r in _solids:
-					if (r as Rect2).grow(0.28).has_point(p): solid = true; break
+					if (r as Rect2).grow(0.2).has_point(p): solid = true; break
 			if solid: g.set_point_solid(Vector2i(x, y), true)
 	return g
 
